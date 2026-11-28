@@ -91,7 +91,7 @@ function kartaDanych({ ikona: ik, tytul, wiersze, zrodlo, klucz }) {
     <h2 class="karta-tytul" id="dane-${klucz}"><span class="kolko">${ikona(ik)}</span>${tytul}</h2>
     ${listaDanych(wiersze)}
     <p class="zrodlo">${ikona('rejestr', 'ik-mala')}${zrodlo}</p>
-    <button class="link" data-akcja="zglos-blad-danych" data-arg="${klucz}">Zgłoś błąd w danych</button>
+    <button class="link" data-akcja="zglos-blad-danych" data-arg="${klucz}" aria-describedby="dane-${klucz}">Zgłoś błąd w danych</button>
   </section>`;
 }
 
@@ -137,7 +137,7 @@ EKRANY['800-wniosek'] = {
         <h2 class="karta-tytul" id="dane-wyplata"><span class="kolko">${ikona('swiadczenie')}</span>Ile dostaniesz</h2>
         <p class="kwota-duza liczby">${kwota(sw.pierwszaWyplata)}</p>
         <p>Pierwsza wypłata za listopad 2026 r., liczona od dnia narodzin Zofii.</p>
-        <p>Potem 800 zł co miesiąc do ${dataSlownie(sw.okresDo)}</p>
+        <p>Potem ${kwota(sw.kwota)} co miesiąc do ${dataSlownie(sw.okresDo)}</p>
         <p class="drugorzedny-tekst">ZUS planuje pierwszy przelew do ${dataSlownie(sw.planowanyPrzelew)}</p>
       </section>
 
@@ -210,18 +210,14 @@ AKCJE['zapisz-konto-800'] = (arg, form) => {
   komunikat(`Zapisaliśmy konto ${ibanMaska(wynik.iban)}.`);
 };
 
+/* wszystkie błędy naraz; fokus na pierwszym polu z błędem */
 AKCJE['do-potwierdzenia-800'] = () => {
   const f = Formularz800;
-  if (f.edycjaKonta) {
-    f.bladKonta = f.bladKonta || 'Zapisz nowy numer konta albo wybierz „Anuluj”.';
+  if (f.edycjaKonta) f.bladKonta = f.bladKonta || 'Zapisz nowy numer konta albo wybierz „Anuluj”.';
+  if (!f.oswiadczenie) f.bladOswiadczenia = 'Zaznacz potwierdzenie opieki nad dzieckiem, aby wysłać wniosek.';
+  if (f.edycjaKonta || !f.oswiadczenie) {
     App.render();
-    $('#konto-800')?.focus();
-    return;
-  }
-  if (!f.oswiadczenie) {
-    f.bladOswiadczenia = 'Zaznacz potwierdzenie opieki nad dzieckiem, aby wysłać wniosek.';
-    App.render();
-    $('#oswiadczenie-800')?.focus();
+    $(f.edycjaKonta ? '#konto-800' : '#oswiadczenie-800')?.focus();
     return;
   }
   f.bladWysylki = false;
@@ -250,7 +246,7 @@ EKRANY['800-potwierdz'] = {
           `Numer konta z końcówką <span class="liczby">${esc(konto800().slice(-4))}</span>`,
           'Oświadczenie: Zofia mieszka z Tobą i jest na Twoim utrzymaniu'
         ],
-        skutek: `ZUS sprawdzi wniosek i zdecyduje o 800+ na Zofię. Gdy ZUS przyzna świadczenie, dostaniesz ${kwota(sw.pierwszaWyplata)} za listopad. Potem 800 zł co miesiąc.`
+        skutek: `ZUS sprawdzi wniosek i zdecyduje o 800+ na Zofię. Gdy ZUS przyzna świadczenie, dostaniesz ${kwota(sw.pierwszaWyplata)} za listopad. Potem ${kwota(sw.kwota)} co miesiąc.`
       })}
       <div class="przyciski odstep-gora">
         <button class="przycisk glowny" data-akcja="wyslij-800" data-arg="biometria">${ikona('faceid')}${Formularz800.bladWysylki ? 'Spróbuj ponownie' : 'Potwierdź biometrią i wyślij'}</button>

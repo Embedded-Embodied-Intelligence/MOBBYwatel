@@ -3,7 +3,7 @@
 
 const Stan = (() => {
   const KLUCZ = 'mobywatel-prototyp:stan';
-  const WERSJA = 2;
+  const WERSJA = 3;
   const sluchacze = [];
   let stan = null;
 
@@ -20,7 +20,7 @@ const Stan = (() => {
       wniosek800: 'gotowy',            // gotowy | wyslany
       konto800: null,                  // IBAN zmieniony we wniosku (domyślnie konto Marty)
       demo: {},                        // przełączniki z Panelu pokazu, np. { bladZus: true }
-      wniosekDowod: { status: 'brak', wizyta: { ...WNIOSEK_DOWOD.wizyta }, poWizycie: false },
+      wniosekDowod: { status: 'brak', wizyta: { ...WNIOSEK_DOWOD.wizyta }, poWizycie: false },   // status: brak | wyslany; wizyta: null = bez rezerwacji
       upowaznienie: null,              // { od, dla, zakres[], do, status, dziennik[] }
       dzialamWImieniu: null,           // 'halina', gdy Ewa działa w imieniu mamy
       dziennikDostepu: DZIENNIK_DOSTEPU.map((w) => w.id),
@@ -45,6 +45,8 @@ const Stan = (() => {
   function powiadom() { sluchacze.forEach((fn) => fn(stan)); }
 
   stan = wczytaj();
+  /* zegar pokazu z poprzedniego dnia stałby na 23:59: po 12 h zaczyna od 10:14 (reszta stanu bez zmian) */
+  if (!(Date.now() - stan.startPokazu < 12 * 3600000)) stan.startPokazu = Date.now();
   zapisz();   /* zapis od razu zastępuje stan ze starszej wersji prototypu */
 
   /* ?osoba=jan w adresie wybiera osobę (jak we wzorcu) */

@@ -359,9 +359,13 @@ function sprawdzIban(wpisany) {
 const Weryfikacja = (() => {
   const krotko = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* w trakcie weryfikacji nieaktywne są aplikacja i Panel pokazu (nie da się wtedy zmienić osoby) */
+  const zablokuj = (tak) => { $('#aplikacja').inert = tak; $('#panel-pokazu').inert = tak; };
+
   function biometria(poSukcesie) {
     const warstwa = $('#weryfikacja');
-    $('#aplikacja').inert = true;
+    const osoba = Stan.dane.osoba;
+    zablokuj(true);
     warstwa.innerHTML = `<div class="faceid" role="dialog" aria-modal="true" aria-labelledby="faceid-tekst">
       <div class="faceid-okno">
         <svg class="faceid-znak" viewBox="0 0 64 64" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
@@ -381,19 +385,21 @@ const Weryfikacja = (() => {
       if (t) t.textContent = 'Potwierdzone';
       oglos('Potwierdzone.');
     }, t1);
-    setTimeout(() => { zamknij(); poSukcesie(); }, t2);
+    setTimeout(() => { zamknij(); if (Stan.dane.osoba === osoba) poSukcesie(); }, t2);
   }
 
   function zamknij() {
     $('#weryfikacja').innerHTML = '';
-    $('#aplikacja').inert = false;
+    zablokuj(false);
   }
 
   /* kod PIN w arkuszu; w pokazie każdy kod z 4–8 cyfr jest poprawny */
   let bladPinu = '';
   function pin({ przycisk, poSukcesie }) {
     bladPinu = '';
+    const osoba = Stan.dane.osoba;
     AKCJE['pin-zatwierdz'] = (arg, form) => {
+      if (Stan.dane.osoba !== osoba) { Arkusz.zamknij(); return; }
       const wartosc = form.querySelector('input').value.trim();
       if (!/^\d{4,8}$/.test(wartosc)) {
         bladPinu = 'Kod PIN ma od 4 do 8 cyfr. Wpisz go jeszcze raz.';

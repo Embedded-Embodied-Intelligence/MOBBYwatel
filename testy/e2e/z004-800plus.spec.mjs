@@ -86,7 +86,7 @@ test.describe('P1 / 1.2: gotowy wniosek', () => {
     await expect(e).toContainText('91041241824');
     await expect(e.locator('[data-akcja=zglos-blad-danych]')).toHaveCount(2);
     await expect(e.locator('.kwota-duza')).toHaveText(/^506,70\szł$/);
-    await expect(e).toContainText(/800\szł co miesiąc do 31\smaja 2027/);
+    await expect(e).toContainText(/800,00\szł co miesiąc do 31\smaja 2027/);
     await expect(e).toContainText(/20\sgrudnia 2026/);
     await expect(e.locator('.konto-numer')).toHaveText(/PL\s77\s1020\s••••\s••••\s••••\s5678/);
     await expect(e.locator('#oswiadczenie-800')).not.toBeChecked();
@@ -158,6 +158,18 @@ test.describe('P1 / 1.2: gotowy wniosek', () => {
     await page.locator('[data-akcja=do-potwierdzenia-800]').click();
     await expect(h1(page)).toHaveText('Potwierdź wysłanie wniosku');
     await expect(page.locator('.potwierdzenie')).toContainText('5678');
+    bezBledow(z);
+  });
+
+  test('dwa błędy naraz (konto w edycji + brak oświadczenia): oba widoczne, fokus na pierwszym', async ({ page }) => {
+    const z = obserwuj(page);
+    await zaladuj(page);
+    await doWniosku(page);
+    await page.locator('[data-akcja=zmien-konto-800]').click();
+    await page.locator('[data-akcja=do-potwierdzenia-800]').click();
+    await expect(page.locator('#konto-800-blad')).toBeVisible();
+    await expect(page.locator('#oswiadczenie-800-blad')).toBeVisible();
+    await expect(page.locator('#konto-800')).toBeFocused();
     bezBledow(z);
   });
 
