@@ -35,7 +35,8 @@ Punkty kontrolne (**PK**) to miejsca, w których koordynator powinien zrobić pr
 - **Gotowe gdy:** wszystkie checkboxy P1 przechodzą w teście e2e.
 
 ### Z-005 P4: wymiana dowodu (Jan)
-- **Status:** W TOKU
+- **Status:** DO PRZEGLĄDU
+- **Notatka:** raport `raporty/006-Z-005.md`
 - **Notatka:** przy okazji zrób 3 drobne zmiany z `uwagi/005-Z-004.md` (etykiety potwierdzenia, status „ZUS sprawdza wniosek”, termin ZUS)
 - **Zakres:** SPEC 7/P4, AUDYT B2 ekrany 4.1–4.4, plik .ics generowany lokalnie, przełącznik „Pokaż: po wizycie”.
 

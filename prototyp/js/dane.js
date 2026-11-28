@@ -145,12 +145,9 @@ const KOLEJNOSC_OSOB = ['marta', 'halina', 'ewa', 'kacper', 'jan'];
 /* Wymiana dowodu (Jan, przepływ 4) */
 const WNIOSEK_DOWOD = {
   nrWniosku: 'RDO/1261/2026/31904',
-  urzad: 'Urząd Miasta Krakowa', urzadKrotko: 'UM Kraków',
-  adresUrzedu: 'al. Powstania Warszawskiego 10, Kraków', stanowisko: 'stanowisko 4',
   wizyta: { urzad: 'powstania', data: '02.12.2026', godzina: '09:20' },
   terminOstateczny: '28.12.2026',
-  koszt: 0,
-  kodPuk: true
+  koszt: 0
 };
 
 /* punkty Urzędu Miasta Krakowa, w których złożysz odciski palców (przepływ 4) */

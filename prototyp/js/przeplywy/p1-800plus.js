@@ -29,8 +29,8 @@ function kartyStart800(osoba, s) {
     return [{
       id: '800plus', ton: 'info', ikona: 'swiadczenie', rodzaj: 'Sprawa w toku',
       tytul: '800+ dla Zofii',
-      stan: { typ: 'info', tekst: 'W weryfikacji ZUS' },
-      tresc: `Wysłałaś wniosek ${esc((sprawa?.wyslano || '').replace(', ', ' o '))}. ZUS sprawdza go zwykle do 5 dni roboczych. ZUS planuje pierwszy przelew, ${kwota(sw.pierwszaWyplata)}, do ${dataSlownie(sw.planowanyPrzelew)}`,
+      stan: { typ: 'info', tekst: 'ZUS sprawdza wniosek' },
+      tresc: `Wysłałaś wniosek ${esc((sprawa?.wyslano || '').replace(', ', ' o '))}. Zwykle trwa to kilka dni. ZUS planuje pierwszy przelew, ${kwota(sw.pierwszaWyplata)}, do ${dataSlownie(sw.planowanyPrzelew)}`,
       przycisk: { tekst: 'Zobacz postęp sprawy', akcja: 'otworz-sprawe', arg: '800plus' }
     }];
   }
@@ -284,7 +284,7 @@ function etapy800(sprawa) {
   const sw = SWIADCZENIE_800;
   return [
     { tytul: 'Wniosek wysłany', stan: 'gotowe', opis: esc(sprawa.wyslano) },
-    { tytul: 'Weryfikacja w ZUS', stan: 'trwa', opis: 'Zwykle do 5 dni roboczych.' },
+    { tytul: 'ZUS sprawdza wniosek', stan: 'trwa', opis: 'Zwykle kilka dni. ZUS ma na to do 2 miesięcy.' },
     { tytul: 'Informacja o przyznaniu', stan: 'czeka', opis: 'Wyślemy Ci powiadomienie w aplikacji.' },
     { tytul: `Pierwszy przelew, ${kwota(sw.pierwszaWyplata)}`, stan: 'czeka', opis: `Planowany do ${sw.planowanyPrzelew}.` }
   ];
@@ -312,7 +312,7 @@ AKCJE['na-start'] = () => Nav.doPoczatku('start');
 DEFINICJE_SPRAW['800plus'] = {
   ikona: 'swiadczenie',
   tytul: '800+ dla Zofii',
-  etap: () => 'Weryfikacja w ZUS',
+  etap: () => 'ZUS sprawdza wniosek',
   numer: SWIADCZENIE_800.nrSprawy,
   urzad: ZUS_NAZWA,
   etapy: etapy800

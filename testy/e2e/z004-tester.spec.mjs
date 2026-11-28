@@ -217,7 +217,7 @@ for (const prosciej of [false, true]) {
       await page.locator('#ekran [data-akcja=wstecz]').click();
       await expect(h1(page)).toHaveText('Dzień dobry, Marto');
       await expect(page.locator('#ekran [data-akcja=wstecz]')).toHaveCount(0);
-      await expect(karta800(page)).toContainText('W weryfikacji ZUS');
+      await expect(karta800(page)).toContainText('ZUS sprawdza wniosek');
       await expect(karta800(page)).toContainText(/506,70\szł/);
       await expect(karta800(page)).toContainText(/20\sgrudnia 2026|20\.12\.2026/);
       await expect(karta800(page).locator('.przycisk.glowny')).toHaveCount(1);

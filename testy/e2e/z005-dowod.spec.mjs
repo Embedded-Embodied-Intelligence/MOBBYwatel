@@ -76,7 +76,7 @@ test.describe('P4 / 4.2: wniosek', () => {
 
     // podpis osobisty (domyślnie tak) i wizyta domyślna
     await expect(page.locator('#podpis-dowod')).toBeChecked();
-    await expect(page.locator('.wizyta')).toContainText(/środa, 2\sgrudnia 2026\sr., godz.\s09:20/);
+    await expect(page.locator('.wizyta')).toContainText(/środa, 2\sgrudnia 2026\sr., godz.\s9:20/);
     await expect(page.locator('.wizyta')).toContainText('al. Powstania Warszawskiego 10');
     await expect(ekran(page)).toContainText(/28\sgrudnia 2026/);
     bezBledow(z);
@@ -89,12 +89,12 @@ test.describe('P4 / 4.2: wniosek', () => {
     await page.locator('[data-akcja=zmien-termin-dowod]').click();
     await expect(h1(page)).toHaveText('Zmień urząd lub termin');
     await expect(page.locator('[data-akcja=wybierz-urzad-dowod][data-arg=powstania]')).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('[data-akcja=zapisz-termin-dowod][aria-current=true]')).toHaveText('09:20');
+    await expect(page.locator('[data-akcja=zapisz-termin-dowod][aria-current=true]')).toHaveText('9:20');
     await zrzut(page, 'Z-005-4-2-termin.png');
 
     await page.locator('[data-akcja=wybierz-dzien-dowod][data-arg="04.12.2026"]').click();
     await expect(ekran(page)).toContainText('Brak wolnych godzin online w tym dniu.');
-    await expect(ekran(page)).toContainText('28.12.2026');
+    await expect(ekran(page)).toContainText(/Masz czas do 28\sgrudnia 2026/);
     await zrzut(page, 'Z-005-4-2-termin-brak.png');
 
     await page.locator('[data-akcja=wybierz-urzad-dowod][data-arg=zgody]').click();
@@ -122,13 +122,13 @@ test.describe('P4 / 4.3–4.4: podsumowanie, wysyłka, oś czasu', () => {
     await page.locator('[data-akcja=do-potwierdzenia-dowod]').click();
     await expect(h1(page)).toHaveText('Potwierdź wniosek o nowy dowód');
     const dl = page.locator('#ekran dl.dane').first();
-    await expect(dl).toContainText('UM Kraków');
+    await expect(dl).toContainText('Urząd Miasta Krakowa, al. Powstania Warszawskiego 10');
     await expect(dl).toContainText('0 zł');
     await expect(dl).toContainText('Tak');
     await expect(dl).toContainText('02.12.2026, 09:20');
-    await expect(page.locator('.uwaga-blok')).toContainText('Produkcja dowodu ruszy dopiero po złożeniu odcisków palców.');
-    await expect(page.locator('.uwaga-blok')).toContainText(/28\sgrudnia 2026\sr., wniosek wygaśnie/);
-    await expect(page.locator('.potwierdzenie h3')).toHaveText(['Odbiorca', 'Kanał', 'Przekazywane dane', 'Skutek']);
+    await expect(page.locator('.uwaga-blok')).toContainText(/Złóż odciski palców do 28\sgrudnia 2026\sr\./);
+    await expect(page.locator('.uwaga-blok')).toContainText('wniosek wygaśnie');
+    await expect(page.locator('.potwierdzenie h3')).toHaveText(['Odbiorca', 'Jak wyślemy', 'Jakie dane przekażemy', 'Co się stanie potem']);
     await zrzut(page, 'Z-005-4-3-potwierdzenie.png');
     await zrzutCalegoEkranu(page, 'Z-005-4-3-potwierdzenie-calosc.png');
 
@@ -141,9 +141,9 @@ test.describe('P4 / 4.3–4.4: podsumowanie, wysyłka, oś czasu', () => {
     await expect(etapy.locator('h3')).toHaveText([/Wniosek wysłany/, /Złóż odciski palców w\surzędzie/, /Produkcja dokumentu/, /Gotowy do odbioru/]);
     await expect(etapy.nth(0)).toContainText('Gotowe');
     await expect(etapy.nth(1)).toContainText('Trwa');
-    await expect(etapy.nth(1)).toContainText('02.12.2026, 09:20');
+    await expect(etapy.nth(1)).toContainText(/środa, 2\sgrudnia 2026\sr., godz.\s9:20/);
     await expect(etapy.nth(1)).toContainText('stanowisko 4');
-    await expect(etapy.nth(1)).toContainText('Termin ostateczny: 28.12.2026');
+    await expect(etapy.nth(1)).toContainText(/Termin ostateczny: 28\sgrudnia 2026/);
     await expect(etapy.nth(1).locator('[data-akcja=kalendarz-dowod]')).toHaveText(/Dodaj wizytę do\skalendarza/);
     await expect(etapy.nth(1).locator('[data-akcja=zmien-termin-dowod]')).toHaveText(/Zmień termin/);
     await expect(etapy.nth(3)).toContainText('Czeka');
@@ -178,15 +178,19 @@ test.describe('P4 / 4.3–4.4: podsumowanie, wysyłka, oś czasu', () => {
       page.locator('[data-akcja=kalendarz-dowod]').click()
     ]);
     expect(plik.suggestedFilename()).toBe('wizyta-dowod-2026-12-02.ics');
-    const tresc = readFileSync(await plik.path(), 'utf8');
+    const surowa = readFileSync(await plik.path(), 'utf8');
+    // wiersze najwyżej 75 bajtów (RFC 5545); do sprawdzenia treści sklejamy kontynuacje
+    for (const w of surowa.split('\r\n')) expect(Buffer.byteLength(w)).toBeLessThanOrEqual(75);
+    const tresc = surowa.replace(/\r\n /g, '');
     expect(tresc).toContain('BEGIN:VCALENDAR\r\n');
     expect(tresc).toContain('DTSTART:20261202T082000Z');
     expect(tresc).toContain('DTEND:20261202T083000Z');
     expect(tresc).toContain('SUMMARY:Odciski palców do nowego dowodu');
     expect(tresc).toContain('LOCATION:Urząd Miasta Krakowa\\, al. Powstania Warszawskiego 10\\, Kraków');
     expect(tresc).toContain('TRIGGER:-P1D');
+    expect(tresc).toContain('SEQUENCE:0');
     expect(tresc).toContain('END:VCALENDAR');
-    await expect(page.locator('#komunikat')).toContainText('Pobrano plik z wizytą');
+    await expect(page.locator('#komunikat')).toContainText('Plik z wizytą jest w Pobranych');
     bezBledow(z);
   });
 
@@ -200,10 +204,10 @@ test.describe('P4 / 4.3–4.4: podsumowanie, wysyłka, oś czasu', () => {
     await page.locator('[data-akcja=wybierz-dzien-dowod][data-arg="03.12.2026"]').click();
     await page.locator('[data-akcja=zapisz-termin-dowod]', { hasText: '11:30' }).click();
     await expect(h1(page)).toHaveText('Wniosek o nowy dowód wysłany');
-    await expect(page.locator('.os-czasu > li').nth(1)).toContainText('03.12.2026, 11:30');
+    await expect(page.locator('.os-czasu > li').nth(1)).toContainText(/czwartek, 3\sgrudnia 2026\sr., godz.\s11:30/);
     await expect(page.locator('#komunikat')).toContainText(/Zmieniliśmy termin wizyty na czwartek, 3\sgrudnia/);
     await page.locator('[data-akcja=na-start]').click();
-    await expect(kartaDowodu(page)).toContainText(/czwartek, 3\sgrudnia 2026\sr., godz.\s11:30/);
+    await expect(kartaDowodu(page)).toContainText(/w\sczwartek, 3\sgrudnia 2026\sr., o\s11:30/);
     bezBledow(z);
   });
 
@@ -223,7 +227,9 @@ test.describe('P4 / 4.3–4.4: podsumowanie, wysyłka, oś czasu', () => {
     await page.keyboard.press('Escape');
     const etapy = page.locator('.os-czasu > li');
     for (let i = 0; i < 4; i++) await expect(etapy.nth(i)).toContainText('Gotowe');
-    await expect(etapy.nth(3)).toContainText(/gotowy do odbioru w\sUM Kraków \(z\skodem PUK\)/);
+    await expect(etapy.nth(3)).toContainText(/Odbierz go w\sUrzędzie Miasta Krakowa/);
+    await expect(etapy.nth(3)).toContainText('kod PUK');
+    await expect(etapy.nth(1).locator('h3')).toHaveText(/Odciski palców złożone/);
     await expect(page.locator('[data-akcja=kalendarz-dowod]')).toHaveCount(0);
     await zrzutCalegoEkranu(page, 'Z-005-4-4-po-wizycie.png');
     await page.locator('[data-akcja=na-start]').click();

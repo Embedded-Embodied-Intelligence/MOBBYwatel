@@ -187,12 +187,12 @@ test.describe('P1 / 1.2: gotowy wniosek', () => {
 });
 
 test.describe('P1 / 1.3–1.4: potwierdzenie, biometria, sukces', () => {
-  test('blok Odbiorca / Kanał / Przekazywane dane / Skutek; biometria; sukces z osią czasu', async ({ page }) => {
+  test('blok Odbiorca / Jak wyślemy / Jakie dane przekażemy / Co się stanie potem; biometria; sukces z osią czasu', async ({ page }) => {
     const z = obserwuj(page);
     await zaladuj(page);
     await doPotwierdzenia(page);
     const p = page.locator('.potwierdzenie');
-    await expect(p.locator('h3')).toHaveText(['Odbiorca', 'Kanał', 'Przekazywane dane', 'Skutek']);
+    await expect(p.locator('h3')).toHaveText(['Odbiorca', 'Jak wyślemy', 'Jakie dane przekażemy', 'Co się stanie potem']);
     await expect(p).toContainText('Zakład Ubezpieczeń Społecznych (ZUS)');
     await expect(p).toContainText('PESEL Zofii');
     await expect(p).toContainText(/506,70\szł/);
@@ -210,7 +210,7 @@ test.describe('P1 / 1.3–1.4: potwierdzenie, biometria, sukces', () => {
     await expect(ekran(page)).toContainText('ZUS/SW/2026/084921');
     const etapy = page.locator('.os-czasu > li');
     await expect(etapy).toHaveCount(4);
-    await expect(etapy.locator('h3')).toHaveText([/Wniosek wysłany/, /Weryfikacja\sw\sZUS/, /Informacja\so\sprzyznaniu/, /Pierwszy przelew, 506,70\szł/]);
+    await expect(etapy.locator('h3')).toHaveText([/Wniosek wysłany/, /ZUS sprawdza wniosek/, /Informacja\so\sprzyznaniu/, /Pierwszy przelew, 506,70\szł/]);
     await expect(etapy.nth(0)).toContainText('Gotowe');
     await expect(etapy.nth(0)).toContainText(/28\.11\.2026, 10:1\d/);
     await expect(etapy.nth(1)).toContainText('Trwa');
@@ -223,8 +223,8 @@ test.describe('P1 / 1.3–1.4: potwierdzenie, biometria, sukces', () => {
     await page.locator('#ekran button.wstecz').click();
     await expect(h1(page)).toHaveText('Dzień dobry, Marto');
 
-    // karta na Start: status „W weryfikacji ZUS”
-    await expect(karta800(page)).toContainText('W weryfikacji ZUS');
+    // karta na Start: status „ZUS sprawdza wniosek” (D-18)
+    await expect(karta800(page)).toContainText('ZUS sprawdza wniosek');
     await expect(karta800(page).locator('.przycisk.glowny')).toHaveText('Zobacz postęp sprawy');
     await expect(karta800(page).locator('.link')).toHaveCount(0);
     await zrzut(page, 'Z-004-1-4-start-po.png');
@@ -233,7 +233,7 @@ test.describe('P1 / 1.3–1.4: potwierdzenie, biometria, sukces', () => {
     await idzZakladka(page, 'sprawy');
     const wiersz = page.locator('#ekran [data-akcja=otworz-sprawe][data-arg="800plus"]');
     await expect(wiersz).toContainText('800+ dla Zofii');
-    await expect(wiersz).toContainText('Weryfikacja w ZUS');
+    await expect(wiersz).toContainText('ZUS sprawdza wniosek');
     await zrzut(page, 'Z-004-1-4-sprawy.png');
     await wiersz.click();
     await expect(h1(page)).toHaveText('800+ dla Zofii');

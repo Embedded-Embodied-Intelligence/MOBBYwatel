@@ -281,7 +281,7 @@ const komunikat = (() => {
   };
 })();
 
-/* ---------- potwierdzenie przed wysłaniem: Odbiorca / Kanał / Przekazywane dane / Skutek ---------- */
+/* ---------- potwierdzenie przed wysłaniem: Odbiorca / Jak wyślemy / Jakie dane przekażemy / Co się stanie potem (D-17) ---------- */
 function potwierdzenie({ odbiorca, kanal, dane, skutek }) {
   const wiersz = (ik, etykieta, tresc) => `<div class="potw-wiersz">
       <span class="kolko">${ikona(ik)}</span>
@@ -289,9 +289,9 @@ function potwierdzenie({ odbiorca, kanal, dane, skutek }) {
     </div>`;
   return `<section class="karta potwierdzenie" aria-label="Co wyślesz">
     ${wiersz('urzad', 'Odbiorca', `<p>${odbiorca}</p>`)}
-    ${wiersz('klodka', 'Kanał', `<p>${kanal}</p>`)}
-    ${wiersz('rejestr', 'Przekazywane dane', `<ul>${dane.map((d) => `<li>${d}</li>`).join('')}</ul>`)}
-    ${wiersz('ok', 'Skutek', `<p>${skutek}</p>`)}
+    ${wiersz('klodka', 'Jak wyślemy', `<p>${kanal}</p>`)}
+    ${wiersz('rejestr', 'Jakie dane przekażemy', `<ul>${dane.map((d) => `<li>${d}</li>`).join('')}</ul>`)}
+    ${wiersz('ok', 'Co się stanie potem', `<p>${skutek}</p>`)}
   </section>`;
 }
 
@@ -327,8 +327,9 @@ function banerSukcesu({ tytul, tresc }) {
 }
 
 /* ---------- komunikat o błędzie w treści ekranu (ikona + tekst + kolor) ---------- */
-function bladBlok({ tytul, tresc, akcja = '' }) {
-  return `<div class="blad-blok" role="alert">
+/* alarm = false, gdy błąd ogłasza już oglos() (blok nie jest ogłaszany ponownie przy każdym renderowaniu) */
+function bladBlok({ tytul, tresc, akcja = '', alarm = true }) {
+  return `<div class="blad-blok"${alarm ? ' role="alert"' : ''}>
     <span class="kolko" aria-hidden="true">${ikona('blad')}</span>
     <div><p class="blad-tytul">${tytul}</p>${tresc ? `<p>${tresc}</p>` : ''}${akcja}</div>
   </div>`;
@@ -425,3 +426,42 @@ const Weryfikacja = (() => {
 
   return { biometria, pin };
 })();
+
+/* ---------- plik kalendarza .ics (generowany lokalnie, bez serwera) ----------
+   Czas: Europe/Warsaw. Pokaz obejmuje tylko terminy od listopada do marca, czyli czas zimowy (UTC+1). */
+function pobierzKalendarz({ plik, uid, sekwencja = 0, data, godzina, minuty = 15, tytul, miejsce = '', opis = '', przypomnienie = '' }) {
+  const [d, m, r] = data.split('.').map(Number);
+  const [g, min] = godzina.split(':').map(Number);
+  const poczatek = new Date(Date.UTC(r, m - 1, d, g - 1, min));
+  const koniec = new Date(poczatek.getTime() + minuty * 60000);
+  const utc = (t) => t.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  const tekst = (t) => t.replace(/[\;,]/g, (c) => `\\${c}`);
+  /* RFC 5545: wiersze najwyżej 75 bajtów, kontynuacja od spacji */
+  const zawin = (linia) => {
+    const bajty = new TextEncoder();
+    const wynik = [];
+    let biezacy = '';
+    for (const znak of linia) {
+      if (bajty.encode(biezacy + znak).length > (wynik.length ? 74 : 75)) { wynik.push(biezacy); biezacy = ''; }
+      biezacy += znak;
+    }
+    wynik.push(biezacy);
+    return wynik.join('\r\n ');
+  };
+  const linie = [
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Prototyp konkursowy//mObywatel//PL', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+    'BEGIN:VEVENT', `UID:${uid}`, `SEQUENCE:${sekwencja}`, `DTSTAMP:${utc(Czas.teraz())}`,
+    `DTSTART:${utc(poczatek)}`, `DTEND:${utc(koniec)}`, `SUMMARY:${tekst(tytul)}`,
+    ...(miejsce ? [`LOCATION:${tekst(miejsce)}`] : []), ...(opis ? [`DESCRIPTION:${tekst(opis)}`] : []),
+    ...(przypomnienie ? ['BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', `DESCRIPTION:${tekst(przypomnienie)}`, 'END:VALARM'] : []),
+    'END:VEVENT', 'END:VCALENDAR', ''
+  ];
+  const url = URL.createObjectURL(new Blob([linie.map(zawin).join('\r\n')], { type: 'text/calendar;charset=utf-8' }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = plik;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
