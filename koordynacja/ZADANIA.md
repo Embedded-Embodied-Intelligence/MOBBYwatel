@@ -14,7 +14,7 @@ Punkty kontrolne (**PK**) to miejsca, w których koordynator powinien zrobić pr
   `grep` z SPEC 9.3 (część o zasobach) nic nie znajduje.
 
 ### Z-002 Dane i stan
-- **Status:** W TOKU
+- **Status:** DO PRZEGLĄDU
 - **Zakres:** `js/dane.js` (5 person + Zofia, dokładnie AUDYT B5, każda persona 2–4 dokumenty), `js/stan.js`
   (localStorage w try/catch, stan współdzielony między personami, „Zacznij pokaz od nowa”), zamrożona data demo 28.11.2026 10:14.
 - **Gotowe gdy:** prosty test jednostkowy (Node lub w przeglądarce) sprawdza sumy kontrolne PESEL/dowodów/IBAN z `dane.js`
