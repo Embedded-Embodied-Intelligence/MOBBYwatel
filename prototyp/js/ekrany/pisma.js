@@ -34,7 +34,7 @@ EKRANY.pismo = {
     return `
       <h1 class="tytul" tabindex="-1">${esc(p.tytul)}</h1>
       <div class="karta">${listaDanych(wiersze)}</div>
-      <div class="karta pismo-tresc odstep-gora">${p.tresc.map((a) => `<p>${esc(a)}</p>`).join('')}</div>
+      <div class="karta pismo-tresc odstep-gora">${p.tresc.map((a) => `<p>${esc(a)}</p>`).join('')}${p.podpis ? `<p class="pismo-podpis">${esc(p.podpis)}</p>` : ''}</div>
       ${p.id === 'um-lublin' ? `<div class="przyciski odstep-gora">
         <button class="przycisk glowny" data-akcja="wyjasnij-pismo" data-arg="${p.id}">${ikona('asystent')}Wyjaśnij prostym językiem</button>
       </div>` : ''}`;

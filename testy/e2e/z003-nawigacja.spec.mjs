@@ -226,7 +226,8 @@ test.describe('Z-003/2: menu osoby', () => {
       await zamknijArkuszCzekaj(page);
       await expect(h1(page)).toHaveText(`Dzień dobry, ${OSOBY[id].wolacz}`);
       await expect(h1(page)).toBeFocused();
-      await expect(page.locator('#pasek [data-akcja=menu-osoby]')).toContainText(`Osoba: ${OSOBY[id].imie}`);
+      await expect(page.locator('#pasek [data-akcja=menu-osoby]')).toHaveAccessibleName(`${OSOBY[id].imie} ${OSOBY[id].nazwisko}. Zmień osobę w pokazie`);
+      await expect(page.locator('#pasek [data-akcja=menu-osoby]')).toHaveText(OSOBY[id].imie[0]);
       expect(new URL(page.url()).searchParams.get('osoba')).toBe(id);
       await expect(page.locator('#komunikat')).toHaveText(`Teraz widzisz aplikację ${OSOBY[id].dopelniacz}.`);
       const skrot = page.locator('#ekran [data-akcja=otworz-dokument]');
@@ -701,7 +702,7 @@ test.describe('Z-003/10: Pisma', () => {
     await expect(h1(page)).toHaveText('Pisma');
     await expect(page.locator('#ekran [data-akcja=otworz-pismo]')).toContainText('Nowe');
     await page.locator('#ekran [data-akcja=otworz-pismo][data-arg=um-lublin]').click();
-    await expect(h1(page)).toHaveText('Decyzja w sprawie dodatku osłonowego');
+    await expect(h1(page)).toHaveText('Decyzja w sprawie podatku od nieruchomości na 2026 r.');
     await expect(pisma.locator('.licznik-nowych')).toHaveCount(0);
     await expect(page.locator('#pasek [data-akcja=pisma]')).not.toHaveAccessibleName(/now/);
     await expect(page.locator('#pasek [data-akcja=pisma]')).toHaveAccessibleName('Pisma');
@@ -725,7 +726,7 @@ test.describe('Z-003/10: Pisma', () => {
     const z = obserwuj(page);
     await zaladuj(page, 'halina');
     await page.locator('#ekran .karta-sprawy .przycisk.glowny[data-akcja=otworz-pismo]').click();
-    await expect(h1(page)).toHaveText('Decyzja w sprawie dodatku osłonowego');
+    await expect(h1(page)).toHaveText('Decyzja w sprawie podatku od nieruchomości na 2026 r.');
     await expect(page.locator('#pasek [data-akcja=pisma] .licznik-nowych')).toHaveCount(0);
     for (const id of ['marta', 'ewa', 'kacper', 'jan']) {
       await wybierzOsobe(page, id);
@@ -803,8 +804,8 @@ test.describe('Z-003/12: Zacznij pokaz od nowa', () => {
 
     await expect(h1(page)).toHaveText('Dzień dobry, Marto');
     await expect(h1(page)).toBeFocused();
-    await expect(page.locator('#pasek')).toContainText('Osoba: Marta');
-    await expect(page.locator('#komunikat')).toHaveText('Pokaz zaczyna się od nowa. Osoba: Marta Kowalczyk.');
+    await expect(page.locator('#pasek [data-akcja=menu-osoby]')).toHaveAccessibleName('Marta Kowalczyk. Zmień osobę w pokazie');
+    await expect(page.locator('#komunikat')).toHaveText('Pokaz zaczyna się od nowa. Widzisz aplikację Marty Kowalczyk.');
     await expect(page.locator('#telefon')).toHaveAttribute('data-mode', 'zwykly');
     await expect(prosciejBtn(page)).toHaveAttribute('aria-pressed', 'false');
     expect(new URL(page.url()).search).toBe('');
@@ -1035,7 +1036,7 @@ test.describe('Z-003/15: ekran zastępczy dla przepływów z kolejnych zadań', 
     await page.locator('#ekran [data-akcja=wyjasnij-pismo]').click();
     await expect(h1(page)).toHaveText(ZASTEPCZY);
     await page.locator('#ekran button.wstecz').click();
-    await expect(h1(page)).toHaveText('Decyzja w sprawie dodatku osłonowego');
+    await expect(h1(page)).toHaveText('Decyzja w sprawie podatku od nieruchomości na 2026 r.');
     bezBledow(z);
   });
 });

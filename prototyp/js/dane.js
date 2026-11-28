@@ -49,7 +49,7 @@ const OSOBY = {
         dowodOsobisty: 'CZE 148219', waznyDo: '18.06.2031' },
       { id: 'prawojazdy', rodzaj: 'prawojazdy', nazwa: 'mPrawo jazdy', forma: 'n', kategorie: 'B', waznyDo: '19.01.2033' },
       { id: 'pojazd', rodzaj: 'pojazd', nazwa: 'Pojazd', forma: 'n', rejestracja: 'WA 4829K', model: 'Toyota Yaris, 2019',
-        ocDo: '03.04.2027', przegladDo: '21.09.2027' }
+        ocDo: '03.04.2027', stanTechnicznyDo: '21.09.2027' }
     ],
     pisma: [
       { id: 'usc-zofia', nadawca: 'Urząd Stanu Cywilnego m.st. Warszawy', data: '13.11.2026', przeczytane: true,
@@ -74,14 +74,17 @@ const OSOBY = {
       { id: 'emeryt', rodzaj: 'emeryt', nazwa: 'Legitymacja emeryta-rencisty', forma: 'f', organ: 'ZUS', waznyDo: 'bezterminowo' }
     ],
     pisma: [
-      { id: 'um-lublin', nadawca: 'Urząd Miasta Lublin', nadawcaDopelniacz: 'Urzędu Miasta Lublin', data: '27.11.2026', przeczytane: false,
-        numer: 'MOPS/DO/2026/7714', kanal: 'e-Doręczenia',
-        tytul: 'Decyzja w sprawie dodatku osłonowego',
+      { id: 'um-lublin', nadawca: 'Urząd Miasta Lublin', nadawcaDopelniacz: 'Urzędu Miasta Lublin', data: '26.11.2026', przeczytane: false,
+        numer: 'FN-PN.3120.4417.2026', kanal: 'e-Doręczenia',
+        tytul: 'Decyzja w sprawie podatku od nieruchomości na 2026 r.',
+        doplata: 86, terminDoplaty: '10.12.2026', powierzchniaPrzed: '48,20', powierzchniaPo: '52,70',
         tresc: [
-          'Na podstawie przepisów o dodatku osłonowym, po rozpatrzeniu wniosku z dnia 30.10.2026 r., orzeka się o przyznaniu Pani Halinie Wiśniewskiej dodatku osłonowego w wysokości 1\u00a0150,00\u00a0zł.',
-          'Świadczenie zostanie przekazane na rachunek bankowy wskazany we wniosku w terminie do dnia 15.12.2026 r.',
+          'Na podstawie przepisów ustawy z dnia 12 stycznia 1991 r. o podatkach i opłatach lokalnych oraz ustawy z dnia 29 sierpnia 1997 r. – Ordynacja podatkowa, po przeprowadzeniu postępowania podatkowego, Prezydent Miasta Lublin zmienia decyzję ustalającą wymiar podatku od nieruchomości na rok 2026 wydaną dla Pani Haliny Wiśniewskiej.',
+          'W związku z aktualizacją danych ewidencji gruntów i budynków powierzchnia użytkowa lokalu mieszkalnego stanowiąca podstawę opodatkowania uległa zmianie z 48,20\u00a0m² na 52,70\u00a0m², co skutkuje podwyższeniem wysokości zobowiązania podatkowego.',
+          'Kwotę dopłaty w wysokości 86,00\u00a0zł należy uiścić w terminie 14\u00a0dni od dnia doręczenia niniejszej decyzji, tj. do dnia 10.12.2026 r., przelewem na indywidualny rachunek podatkowy albo w kasie Urzędu Miasta Lublin.',
           'Od niniejszej decyzji przysługuje odwołanie do Samorządowego Kolegium Odwoławczego w Lublinie, za pośrednictwem Prezydenta Miasta Lublin, w terminie 14\u00a0dni od dnia jej doręczenia.'
-        ] }
+        ],
+        podpis: 'Z upoważnienia Prezydenta Miasta Lublin · Wydział Finansowy, Referat Podatku od Nieruchomości' }
     ]
   },
 
@@ -97,7 +100,7 @@ const OSOBY = {
       { id: 'nauczyciel', rodzaj: 'nauczyciel', nazwa: 'Legitymacja nauczyciela', forma: 'f', szkola: 'Szkoła Podstawowa nr 7 w Lublinie', waznyDo: '31.08.2027' },
       { id: 'prawojazdy', rodzaj: 'prawojazdy', nazwa: 'mPrawo jazdy', forma: 'n', kategorie: 'B', waznyDo: '07.05.2034' },
       { id: 'pojazd', rodzaj: 'pojazd', nazwa: 'Pojazd', forma: 'n', rejestracja: 'LU 5903C', model: 'Škoda Octavia, 2017',
-        ocDo: '14.06.2027', przegladDo: '02.06.2027' }
+        ocDo: '14.06.2027', stanTechnicznyDo: '02.06.2027' }
     ],
     pisma: []
   },
@@ -115,7 +118,7 @@ const OSOBY = {
         album: '194820', waznyDo: '31.03.2027' },
       { id: 'prawojazdy', rodzaj: 'prawojazdy', nazwa: 'mPrawo jazdy', forma: 'n', kategorie: 'B', waznyDo: '19.07.2039' },
       { id: 'pojazd', rodzaj: 'pojazd', nazwa: 'Pojazd', forma: 'n', rejestracja: 'GD 2081X', model: 'Volkswagen Polo, 2012',
-        ocDo: '30.11.2027', przegladDo: '08.03.2027' }
+        ocDo: '30.11.2027', stanTechnicznyDo: '08.03.2027' }
     ],
     pisma: []
   },
@@ -131,7 +134,7 @@ const OSOBY = {
         dowodOsobisty: 'CDJ 889540', waznyDo: '15.01.2027' },
       { id: 'prawojazdy', rodzaj: 'prawojazdy', nazwa: 'mPrawo jazdy', forma: 'n', kategorie: 'B, C', waznyDo: '11.03.2036' },
       { id: 'pojazd', rodzaj: 'pojazd', nazwa: 'Pojazd', forma: 'n', rejestracja: 'KR 7142M', model: 'Volvo XC60, 2021',
-        ocDo: '17.08.2027', przegladDo: '17.08.2027' }
+        ocDo: '17.08.2027', stanTechnicznyDo: '17.08.2027' }
     ],
     pisma: []
   }
@@ -151,7 +154,7 @@ const WNIOSEK_DOWOD = {
 
 /* Upoważnienie rodzinne (Halina → Ewa, przepływ 2) */
 const UPOWAZNIENIE = {
-  nr: 'PEL/2026/003819',
+  nr: 'UPW/2026/003819',
   od: 'halina', dla: 'ewa',
   waznyDo: '30.11.2027',
   zakresy: [
@@ -167,10 +170,10 @@ const DZIENNIK_DOSTEPU = [
   { id: 'gdansk', kategoria: 'urzedy', rejestr: 'Rejestr PESEL', instytucja: 'Urząd Miejski w Gdańsku',
     jednostka: 'Wydział Spraw Obywatelskich', data: '24.11.2026', godzina: '11:08',
     cel: 'Obsługa Twojego wniosku o Kartę Mieszkańca', zakres: 'imię, nazwisko, adres zameldowania' },
-  { id: 'warta', kategoria: 'urzedy', rejestr: 'Centralna Ewidencja Pojazdów (CEPiK)', instytucja: 'Towarzystwo Ubezpieczeń Warta',
+  { id: 'ubezpieczyciel', kategoria: 'urzedy', rejestr: 'Centralna Ewidencja Pojazdów (CEPiK)', instytucja: 'Ubezpieczenia Bałtyckie S.A.',
     jednostka: 'Obsługa ubezpieczeń komunikacyjnych', data: '14.11.2026', godzina: '16:42',
     cel: 'Wycena polisy OC na Twoje zapytanie', zakres: 'dane pojazdu GD 2081X, historia ubezpieczenia OC' },
-  { id: 'millennium', kategoria: 'pesel', rejestr: 'Rejestr zastrzeżeń numerów PESEL', instytucja: 'Bank Millennium S.A.',
+  { id: 'bank', kategoria: 'pesel', rejestr: 'Rejestr zastrzeżeń numerów PESEL', instytucja: 'Bank Pomorski S.A.',
     jednostka: 'Weryfikacja klienta', data: '02.11.2026', godzina: '09:15',
     cel: 'Sprawdzenie zastrzeżenia PESEL (numer zastrzeżony)', zakres: 'informacja, czy numer PESEL jest zastrzeżony' }
 ];

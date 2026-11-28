@@ -32,7 +32,7 @@ function daneDokumentu(dok, os) {
     case 'pojazd': return {
       zrodlo: 'Centralna Ewidencja Pojazdów',
       wiersze: [['Pojazd', dok.model], ['Numer rejestracyjny', dok.rejestracja], [rodz(os, 'Właścicielka', 'Właściciel'), imie],
-        ['Ubezpieczenie OC', `ważne do ${dok.ocDo}`], ['Przegląd techniczny', `ważny do ${dok.przegladDo}`]] };
+        ['Ubezpieczenie OC', `ważne do ${dok.ocDo}`], ['Badanie techniczne', `ważne do ${dok.stanTechnicznyDo}`]] };
     case 'student': return {
       zrodlo: dok.uczelnia,
       wiersze: [['Imię i nazwisko', imie], ['Uczelnia', dok.uczelnia], ['Numer albumu', dok.album], ['Ważna do', dok.waznyDo]] };

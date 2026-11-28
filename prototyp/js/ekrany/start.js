@@ -29,7 +29,7 @@ function kartyNaStart(osoba, s) {
       karty.push({
         id: 'pismo-lublin', ton: 'info', ikona: 'pisma', rodzaj: 'Nowe pismo',
         tytul: `Nowa decyzja z ${pismo.nadawcaDopelniacz}`,
-        tresc: `Decyzja dotyczy dodatku osłonowego. Przeczytaj ją albo poproś o wyjaśnienie prostym językiem.`,
+        tresc: 'Decyzja dotyczy podatku od nieruchomości na 2026 r. Przeczytaj ją albo poproś o wyjaśnienie prostym językiem.',
         przycisk: { tekst: 'Przeczytaj pismo', akcja: 'otworz-pismo', arg: pismo.id }
       });
     }

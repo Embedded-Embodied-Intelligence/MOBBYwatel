@@ -32,7 +32,8 @@ test('brak odwołań do zasobów wzorca, Google Fonts i zewnętrznych adresów',
 });
 
 test('brak danych z badań w UI (SPEC 9.3)', () => {
-  const zakazane = /(Skąd to wiemy|OECD|GUS\b|NN\/g|Bain|Eurostat|badani)/i;
+  // D-15: „badanie techniczne” (pojazdu) to termin urzędowy, nie dane z badań
+  const zakazane = /(Skąd to wiemy|OECD|GUS\b|NN\/g|Bain|Eurostat|badani(?!(e|a|u|em)? techniczn))/i;
   for (const p of tekstowe) {
     const linie = readFileSync(p, 'utf8').split('\n');
     linie.forEach((l, i) => assert.ok(!zakazane.test(l), `${relative(KATALOG, p)}:${i + 1}: ${l.trim().slice(0, 120)}`));

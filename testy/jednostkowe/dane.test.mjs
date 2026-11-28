@@ -153,13 +153,27 @@ test('dowód Jana: wygasa 15.01.2027, za 48 dni; wizyta śr. 02.12.2026 09:20; t
 });
 
 test('upoważnienie Haliny dla Ewy, e-recepta, pismo i dziennik dostępu Kacpra', () => {
-  assert.equal(D.UPOWAZNIENIE.nr, 'PEL/2026/003819');
+  assert.equal(D.UPOWAZNIENIE.nr, 'UPW/2026/003819');
   assert.equal(D.UPOWAZNIENIE.waznyDo, '30.11.2027');
   assert.equal(D.UPOWAZNIENIE.zakresy.length, 3);
   assert.deepEqual({ ...D.OSOBY.halina.eRecepta }, { kod: '4829', lek: 'Betaloc ZOK 50 mg', lekarz: 'dr A. Kowalska', data: '26.11.2026' });
-  assert.equal(D.OSOBY.halina.pisma[0].numer, 'MOPS/DO/2026/7714');
+  const pismo = D.OSOBY.halina.pisma[0];
+  assert.equal(pismo.numer, 'FN-PN.3120.4417.2026');
+  assert.equal(pismo.nadawca, 'Urząd Miasta Lublin');
+  assert.equal(pismo.kanal, 'e-Doręczenia');
+  assert.equal(pismo.data, '26.11.2026');
+  assert.equal(pismo.doplata, 86);
+  assert.equal(pismo.terminDoplaty, '10.12.2026');
+  assert.equal(D.dniOdPokazu(pismo.terminDoplaty) - D.dniOdPokazu(pismo.data), 14, 'dopłata w 14 dni od doręczenia');
+  assert.match(pismo.tresc.join(' '), /podatku od nieruchomości/);
+  assert.match(pismo.tresc.join(' '), /48,20\u00a0m² na 52,70\u00a0m²/);
+  assert.match(pismo.tresc.join(' '), /86,00\u00a0zł/);
+  assert.match(pismo.tresc.join(' '), /10\.12\.2026/);
+  assert.doesNotMatch(pismo.tresc.join(' '), /osłonow|MOPS/);
   assert.deepEqual(Array.from(D.DZIENNIK_DOSTEPU).map((w) => `${w.data} ${w.godzina}`), ['24.11.2026 11:08', '14.11.2026 16:42', '02.11.2026 09:15']);
   assert.deepEqual(Array.from(D.DZIENNIK_DOSTEPU).map((w) => w.rejestr), ['Rejestr PESEL', 'Centralna Ewidencja Pojazdów (CEPiK)', 'Rejestr zastrzeżeń numerów PESEL']);
+  // D-11: fikcyjne nazwy firm zamiast prawdziwych
+  assert.deepEqual(Array.from(D.DZIENNIK_DOSTEPU).map((w) => w.instytucja), ['Urząd Miejski w Gdańsku', 'Ubezpieczenia Bałtyckie S.A.', 'Bank Pomorski S.A.']);
   assert.equal(D.NR_ZGLOSZENIA_UODO, 'UODO/2026/11842');
 });
 

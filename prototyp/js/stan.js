@@ -3,7 +3,7 @@
 
 const Stan = (() => {
   const KLUCZ = 'mobywatel-prototyp:stan';
-  const WERSJA = 1;
+  const WERSJA = 2;
   const sluchacze = [];
   let stan = null;
 
@@ -43,6 +43,7 @@ const Stan = (() => {
   function powiadom() { sluchacze.forEach((fn) => fn(stan)); }
 
   stan = wczytaj();
+  zapisz();   /* zapis od razu zastępuje stan ze starszej wersji prototypu */
 
   /* ?osoba=jan w adresie wybiera osobę (jak we wzorcu) */
   try {

@@ -200,7 +200,7 @@ test.describe('Z-001: telefon 390×844', () => {
     expect(przewijanie.sw).toBeLessThanOrEqual(390);
 
     await expect(page.locator('#pasek')).toBeVisible();
-    await expect(page.locator('#pasek')).toContainText('Osoba: Marta');
+    await expect(page.locator('#pasek [data-akcja=menu-osoby]')).toHaveAccessibleName('Marta Kowalczyk. Zmień osobę w pokazie');
     await expect(page.locator('#ekran h1')).toBeVisible();
     await expect(page.locator('#ekran h1')).toHaveText('Dzień dobry, Marto');
 
@@ -282,7 +282,7 @@ test.describe('Z-001: okno prywatne', () => {
     const z = obserwuj(page);
     await zaladuj(page);
     await expect(page.locator('#ekran h1')).toHaveText('Dzień dobry, Marto');
-    await expect(page.locator('#pasek')).toContainText('Osoba: Marta');
+    await expect(page.locator('#pasek [data-akcja=menu-osoby]')).toHaveAccessibleName('Marta Kowalczyk. Zmień osobę w pokazie');
     bezBledow(z);
     await inny.close();
     await prywatny.close();

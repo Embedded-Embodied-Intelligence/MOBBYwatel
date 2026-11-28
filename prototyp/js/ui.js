@@ -227,7 +227,7 @@ const Arkusz = (() => {
       warstwa.classList.add('zamykanie');
       setTimeout(sprzataj, 180);
     } else sprzataj();
-    const cel = powrot && $(powrot, $('#aplikacja'));
+    const cel = powrot && ($(powrot, $('#aplikacja')) || $(powrot, $('#panel-pokazu')));
     if (cel) cel.focus({ preventScroll: true });
     if (poZamknieciu) poZamknieciu();
   }

@@ -6,12 +6,15 @@ const App = {
     const telefon = $('#telefon');
     const aplikacja = $('#aplikacja');
     const ekran = $('#ekran');
+    const panel = $('#panel-pokazu');
     const zachowany = fokus ? null : (aplikacja.contains(document.activeElement) ? kluczFokusu(document.activeElement) : null);
+    const wPanelu = panel.contains(document.activeElement) ? kluczFokusu(document.activeElement) : null;
     const przewin = przewiniecie ?? (fokus ? 0 : ekran.scrollTop);
 
     telefon.dataset.mode = Stan.prosciej() ? 'prosciej' : 'zwykly';
     renderPasek();
     renderNawigacja();
+    renderPanel();
 
     const wpis = Nav.biezacy();
     const def = EKRANY[wpis.ekran] || EKRANY.brak;
@@ -28,11 +31,12 @@ const App = {
 
     if (fokus === 'tytul' && !Arkusz.otwarty) $('h1', ekran)?.focus({ preventScroll: true });
     else if (zachowany) $(zachowany, aplikacja)?.focus({ preventScroll: true });
+    if (wPanelu) $(wPanelu, panel)?.focus({ preventScroll: true });
     Arkusz.odswiez();
   }
 };
 
-/* ---------- górny pasek: osoba (kontrolka pokazu) · Prościej · Pisma ---------- */
+/* ---------- górny pasek: awatar (otwiera Panel pokazu) · Prościej · Pisma ---------- */
 function liczbaNowychPism(osoba) {
   return osoba.pisma.filter((p) => !p.przeczytane && !Stan.dane.przeczytanePisma.includes(`${osoba.id}:${p.id}`)).length;
 }
@@ -42,10 +46,8 @@ function renderPasek() {
   const prosciej = Stan.prosciej();
   const nowe = liczbaNowychPism(os);
   $('#pasek').innerHTML = `
-    <button class="osoba-wybor" data-akcja="menu-osoby" aria-haspopup="dialog" aria-label="Osoba: ${esc(os.imie)}, zmień osobę w pokazie">
+    <button class="awatar" data-akcja="menu-osoby" aria-haspopup="dialog" aria-label="${esc(os.imie)} ${esc(os.nazwisko)}. Zmień osobę w pokazie">
       <span class="inicjal" aria-hidden="true">${esc(os.imie[0])}</span>
-      <span class="tekst">Osoba: ${esc(os.imie)}</span>
-      ${ikona('rozwin')}
     </button>
     <span class="pasek-akcje">
       <button class="pasek-przycisk" data-akcja="prosciej" aria-pressed="${prosciej}">${ikona('prosciej')}<span>Prościej</span></button>
@@ -60,31 +62,63 @@ function renderNawigacja() {
     </button>`).join('');
 }
 
-/* ---------- kontrolki pokazu ---------- */
-function trescMenuOsoby() {
+/* ---------- Panel pokazu: na desktopie obok ramki, na telefonie w arkuszu otwieranym awatarem (D-14) ----------
+   Przełączniki stanów demo dopisują przepływy: KONTROLKI_POKAZU.push((osoba) => HTML lub ''). */
+const KONTROLKI_POKAZU = [];
+
+function kontrolkiPokazu() {
+  return KONTROLKI_POKAZU.map((fn) => fn(Stan.osoba())).filter(Boolean).join('');
+}
+
+/* w panelu (wąska kolumna) rola jest w osobnym wierszu, a bieżącą osobę oznacza ikona zamiast pigułki */
+function listaOsob(wPanelu = false) {
   const aktywna = Stan.dane.osoba;
-  return `
-    <p class="drugorzedny-tekst">Wybierz osobę, której aplikację chcesz zobaczyć. Zapamiętamy, co zrobisz u każdej osoby.</p>
-    <ul class="lista">${KOLEJNOSC_OSOB.map((id) => {
+  return `<ul class="lista lista-osob">${KOLEJNOSC_OSOB.map((id) => {
       const o = OSOBY[id];
       const teraz = id === aktywna;
       return `<li><button class="wiersz" data-akcja="wybierz-osobe" data-arg="${id}"${teraz ? ' aria-current="true"' : ''}>
         <span class="kolko inicjal-osoby" aria-hidden="true">${esc(o.imie[0])}</span>
-        <span class="tekst"><b>${esc(o.imie)} ${esc(o.nazwisko)}</b><small>${latSlownie(o.wiek)}, ${esc(o.miasto)} · ${esc(o.opisPokazu)}</small></span>
-        ${teraz ? `<span class="status-pill info">${ikona('osoba')}<span>Teraz</span></span>` : ikona('dalej')}
+        <span class="tekst"><b>${esc(o.imie)} ${esc(o.nazwisko)}</b>${wPanelu
+          ? `<small>${latSlownie(o.wiek)}, ${esc(o.miasto)}</small><small>${esc(o.opisPokazu)}</small>`
+          : `<small>${latSlownie(o.wiek)}, ${esc(o.miasto)} · ${esc(o.opisPokazu)}</small>`}</span>
+        ${teraz ? (wPanelu ? ikona('ok', 'ton-info') : `<span class="status-pill info">${ikona('osoba')}<span>Teraz</span></span>`) : (wPanelu ? '' : ikona('dalej'))}
       </button></li>`;
-    }).join('')}</ul>
-    <div class="przyciski odstep-gora">
+    }).join('')}</ul>`;
+}
+
+function przyciskiPokazu() {
+  return `<div class="przyciski odstep-gora">
       <button class="przycisk drugi" data-akcja="pokaz-od-nowa">${ikona('od_nowa')}Zacznij pokaz od nowa</button>
       <button class="przycisk drugi" data-akcja="o-prototypie">${ikona('oPrototypie')}O prototypie</button>
     </div>`;
 }
 
+function trescMenuOsoby() {
+  const kontrolki = kontrolkiPokazu();
+  return `
+    <p class="drugorzedny-tekst">Wybierz osobę, której aplikację chcesz zobaczyć. Zapamiętamy, co zrobisz u każdej osoby.</p>
+    ${listaOsob()}
+    ${kontrolki ? `<div class="kontrolki-pokazu odstep-gora">${kontrolki}</div>` : ''}
+    ${przyciskiPokazu()}`;
+}
+
+function renderPanel() {
+  const kontrolki = kontrolkiPokazu();
+  $('#panel-pokazu').innerHTML = `
+    <h2 id="panel-pokazu-tytul">Panel pokazu</h2>
+    <p class="panel-opis">Tu sterujesz pokazem. To nie jest część aplikacji.</p>
+    <h3>Czyją aplikację widzisz</h3>
+    ${listaOsob(true)}
+    ${kontrolki ? `<h3>Stan pokazu</h3><div class="kontrolki-pokazu">${kontrolki}</div>` : ''}
+    ${przyciskiPokazu()}`;
+}
+
 AKCJE['menu-osoby'] = () => Arkusz.otworz({ tytul: 'Osoba w pokazie', dopisek: 'Panel pokazu', tresc: trescMenuOsoby });
 
-AKCJE['wybierz-osobe'] = (id) => {
+AKCJE['wybierz-osobe'] = (id, el) => {
   if (!OSOBY[id]) return;
   const zmiana = id !== Stan.dane.osoba;
+  const zPanelu = !!el?.closest('#panel-pokazu');   /* sprawdzamy przed renderem, który podmienia przycisk */
   Nav.resetuj();
   Stan.zmien((s) => { s.osoba = id; s.dzialamWImieniu = null; });
   try {
@@ -93,7 +127,8 @@ AKCJE['wybierz-osobe'] = (id) => {
     history.replaceState(null, '', adres);
   } catch (e) { /* adres bez zmian */ }
   Arkusz.zamknij();
-  $('h1', $('#ekran'))?.focus({ preventScroll: true });
+  /* z Panelu pokazu fokus zostaje w panelu; z arkusza przechodzi na nagłówek ekranu */
+  if (!zPanelu) $('h1', $('#ekran'))?.focus({ preventScroll: true });
   if (zmiana) komunikat(`Teraz widzisz aplikację ${OSOBY[id].dopelniacz}.`);
 };
 
@@ -114,7 +149,7 @@ AKCJE['pokaz-od-nowa-tak'] = () => {
   try { history.replaceState(null, '', location.pathname); } catch (e) { /* adres bez zmian */ }
   Arkusz.zamknij();
   $('h1', $('#ekran'))?.focus({ preventScroll: true });
-  komunikat('Pokaz zaczyna się od nowa. Osoba: Marta Kowalczyk.');
+  komunikat('Pokaz zaczyna się od nowa. Widzisz aplikację Marty Kowalczyk.');
 };
 
 AKCJE['o-prototypie'] = () => { Arkusz.zamknij(); Nav.idz('o-prototypie'); };
@@ -132,7 +167,7 @@ AKCJE['wszystkie-dokumenty'] = () => Nav.doPoczatku('dokumenty');
 /* ---------- delegacja zdarzeń ---------- */
 document.addEventListener('click', (e) => {
   const el = e.target.closest('[data-akcja]');
-  if (!el || !$('#telefon').contains(el)) return;
+  if (!el || !($('#telefon').contains(el) || $('#panel-pokazu').contains(el))) return;
   e.preventDefault();
   if (el.getAttribute('aria-disabled') === 'true') return;
   const akcja = AKCJE[el.dataset.akcja];
