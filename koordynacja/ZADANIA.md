@@ -59,6 +59,7 @@ Punkty kontrolne (**PK**) to miejsca, w których koordynator powinien zrobić pr
 
 ### Z-010 Publikacja
 - **Status:** DO ZROBIENIA
+- **Notatka:** sposób publikacji wybierze człowiek na końcu (opcje: własny VPS z subdomeną i nginx + Let's Encrypt, GitHub Pages, strona zgłoszenia we Framerze z wbudowanym prototypem). Nie zaczynaj Z-010 przed decyzją — po Z-009 ustaw ZABLOKOWANE.
 - **Zakres:** workflow GitHub Actions publikujący `prototyp/` na GitHub Pages (albo instrukcja dla Netlify/Cloudflare Pages).
   Włączenie hostingu w ustawieniach robi **człowiek** — przygotuj instrukcję krok po kroku w raporcie i ustaw `ZABLOKOWANE`.
 - **Gotowe gdy:** człowiek potwierdzi publiczny adres https działający w oknie prywatnym.
