@@ -18,3 +18,5 @@
 | D-14 | 2026-11-28 | Panel pokazu poza ramką telefonu na desktopie (≥ 900 px); w aplikacji tylko awatar | Sterowanie pokazem nie może udawać funkcji produktu |
 | D-15 | 2026-11-28 | „badanie techniczne” (termin urzędowy) z wyjątkiem w teście czystości | Poprawność wobec jury |
 | D-16 | 2026-11-28 | Dopłata w piśmie Haliny: 6,00 zł zamiast 86 zł | Realna stawka podatku od lokali mieszkalnych (~1,25 zł/m²) |
+| D-17 | 2026-11-28 | Etykiety potwierdzenia: Odbiorca · Jak wyślemy · Jakie dane przekażemy · Co się stanie potem | Prosty język; ta sama przejrzystość |
+| D-18 | 2026-11-28 | Jedna nazwa statusu 800+: „ZUS sprawdza wniosek”; bez obietnicy „5 dni” | Spójność; nie obiecujemy terminu, którego ZUS nie gwarantuje |

@@ -28,7 +28,7 @@ Punkty kontrolne (**PK**) to miejsca, w których koordynator powinien zrobić pr
 - **Gotowe gdy:** zrzuty Start każdej persony w obu trybach w `koordynacja/zrzuty/`.
 
 ### Z-004 P1: proaktywne 800+ (Marta) — **PK2**
-- **Status:** DO PRZEGLĄDU
+- **Status:** ZAAKCEPTOWANE
 - **Notatka:** raport `raporty/005-Z-004.md`
 - **Zakres:** SPEC 7/P1, AUDYT B2 ekrany 1.1–1.4. Zbuduj tu wspólne komponenty: karta potwierdzenia z blokiem
   Odbiorca/Kanał/Dane/Skutek + Face ID/PIN, oś czasu sprawy. Użyjesz ich w P2–P4.
@@ -36,6 +36,7 @@ Punkty kontrolne (**PK**) to miejsca, w których koordynator powinien zrobić pr
 
 ### Z-005 P4: wymiana dowodu (Jan)
 - **Status:** W TOKU
+- **Notatka:** przy okazji zrób 3 drobne zmiany z `uwagi/005-Z-004.md` (etykiety potwierdzenia, status „ZUS sprawdza wniosek”, termin ZUS)
 - **Zakres:** SPEC 7/P4, AUDYT B2 ekrany 4.1–4.4, plik .ics generowany lokalnie, przełącznik „Pokaż: po wizycie”.
 
 ### Z-006 P3: dziennik dostępu + kod 18+ (Kacper)
