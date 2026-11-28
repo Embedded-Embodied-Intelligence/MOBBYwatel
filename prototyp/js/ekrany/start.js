@@ -29,7 +29,7 @@ function kartyNaStart(osoba, s) {
     karty.push({
       id: 'dziennik', ton: 'info', ikona: 'oko', rodzaj: 'Twoje dane',
       tytul: 'Urząd sprawdził Twoje dane',
-      tresc: `${dataKrotko(ostatni.data)} ${ostatni.instytucja} sprawdził Twoje dane w rejestrze PESEL. Zobacz, w jakim celu.`.replace(/^./, (c) => c.toUpperCase()),
+      tresc: `${dataKrotko(ostatni.data)} ${ostatni.instytucja} ${ostatni.forma === 'mn' ? 'sprawdziły' : 'sprawdził'} Twoje dane: ${ostatni.rejestr}. Zobacz, w jakim celu.`.replace(/^./, (c) => c.toUpperCase()),
       przycisk: { tekst: 'Zobacz, kto sprawdzał', akcja: 'start-dziennik' }
     });
   }

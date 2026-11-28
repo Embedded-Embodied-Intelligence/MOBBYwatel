@@ -989,11 +989,8 @@ test.describe('Z-003/15: ekran zastępczy dla przepływów z kolejnych zadań', 
   // przepływy już zbudowane (800+ w Z-004) mają własne testy; tu zostają tylko te z kolejnych zadań
   const PRZYPADKI = [
     { osoba: 'marta', zakladka: 'start', cel: (p) => p.locator('#ekran [data-akcja=asystent]'), opis: 'pole „Znajdź sprawę lub zapytaj”', h1Przed: 'Dzień dobry, Marto' },
-    { osoba: 'kacper', zakladka: 'start', cel: (p) => p.locator('#ekran .karta-sprawy .przycisk.glowny'), opis: '„Zobacz, kto sprawdzał” (Kacper, Start)', h1Przed: 'Dzień dobry, Kacprze' },
     { osoba: 'halina', zakladka: 'start', cel: (p) => p.locator('#ekran .karta-sprawy .przycisk.glowny', { hasText: 'Upoważnij bliską osobę' }), opis: '„Upoważnij bliską osobę” (Halina, Start)', h1Przed: 'Dzień dobry, Halino' },
     { osoba: 'halina', zakladka: 'sprawy', cel: (p) => p.locator('#ekran [data-akcja=start-upowaznienie]'), opis: '„Upoważnij bliską osobę” (Halina, Sprawy)', h1Przed: 'Sprawy' },
-    { osoba: 'kacper', zakladka: 'prywatnosc', cel: (p) => p.locator('#ekran [data-akcja=start-dziennik]'), opis: '„Kto sprawdzał Twoje dane” (Prywatność)', h1Przed: 'Prywatność' },
-    { osoba: 'kacper', zakladka: 'prywatnosc', cel: (p) => p.locator('#ekran [data-akcja=start-18plus]'), opis: '„Potwierdź tylko wiek 18+” (Prywatność)', h1Przed: 'Prywatność' }
   ];
   for (const pr of PRZYPADKI) {
     test(`${pr.opis} → „${ZASTEPCZY}”, Wróć i Wstecz wracają`, async ({ page }) => {

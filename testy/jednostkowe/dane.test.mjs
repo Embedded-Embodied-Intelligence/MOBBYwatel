@@ -179,7 +179,7 @@ test('upoważnienie Haliny dla Ewy, e-recepta, pismo i dziennik dostępu Kacpra'
   assert.match(pismo.tresc.join(' '), /10\.12\.2026/);
   assert.doesNotMatch(pismo.tresc.join(' '), /osłonow|MOPS/);
   assert.deepEqual(Array.from(D.DZIENNIK_DOSTEPU).map((w) => `${w.data} ${w.godzina}`), ['24.11.2026 11:08', '14.11.2026 16:42', '02.11.2026 09:15']);
-  assert.deepEqual(Array.from(D.DZIENNIK_DOSTEPU).map((w) => w.rejestr), ['Rejestr PESEL', 'Centralna Ewidencja Pojazdów (CEPiK)', 'Rejestr zastrzeżeń numerów PESEL']);
+  assert.deepEqual(Array.from(D.DZIENNIK_DOSTEPU).map((w) => w.rejestr), ['Rejestr PESEL', 'Centralna Ewidencja Pojazdów i Kierowców (CEPiK)', 'Rejestr zastrzeżeń numerów PESEL']);
   // D-11: fikcyjne nazwy firm zamiast prawdziwych
   assert.deepEqual(Array.from(D.DZIENNIK_DOSTEPU).map((w) => w.instytucja), ['Urząd Miejski w Gdańsku', 'Ubezpieczenia Bałtyckie S.A.', 'Bank Pomorski S.A.']);
   assert.equal(D.NR_ZGLOSZENIA_UODO, 'UODO/2026/11842');

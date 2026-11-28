@@ -110,6 +110,7 @@ const OSOBY = {
     miasto: 'Gdańsk', opisPokazu: 'Sprawdza, kto zaglądał do jego danych',
     pesel: '06260562719', dataUrodzenia: '05.06.2006', miejsceUrodzenia: 'Gdańsk',
     peselZastrzezonyOd: '14.08.2026',
+    adresDoreczen: 'AE:PL-06260-56271-ZIELI-06',
     prosciejNaStart: false,
     dokumenty: [
       { id: 'mdowod', rodzaj: 'mdowod', nazwa: 'mDowód', forma: 'm', numer: 'MDW 830945',
@@ -194,15 +195,15 @@ const UPOWAZNIENIE = {
 
 /* Dziennik dostępu (Kacper, przepływ 3) */
 const DZIENNIK_DOSTEPU = [
-  { id: 'gdansk', kategoria: 'urzedy', rejestr: 'Rejestr PESEL', instytucja: 'Urząd Miejski w Gdańsku',
+  { id: 'gdansk', forma: 'm', kategoria: 'urzedy', rejestr: 'Rejestr PESEL', instytucja: 'Urząd Miejski w Gdańsku',
     jednostka: 'Wydział Spraw Obywatelskich', data: '24.11.2026', godzina: '11:08',
     cel: 'Obsługa Twojego wniosku o Kartę Mieszkańca', zakres: 'imię, nazwisko, adres zameldowania' },
-  { id: 'ubezpieczyciel', kategoria: 'urzedy', rejestr: 'Centralna Ewidencja Pojazdów (CEPiK)', instytucja: 'Ubezpieczenia Bałtyckie S.A.',
+  { id: 'ubezpieczyciel', forma: 'mn', kategoria: 'urzedy', rejestr: 'Centralna Ewidencja Pojazdów i Kierowców (CEPiK)', instytucja: 'Ubezpieczenia Bałtyckie S.A.',
     jednostka: 'Obsługa ubezpieczeń komunikacyjnych', data: '14.11.2026', godzina: '16:42',
     cel: 'Wycena polisy OC na Twoje zapytanie', zakres: 'dane pojazdu GD 2081X, historia ubezpieczenia OC' },
-  { id: 'bank', kategoria: 'pesel', rejestr: 'Rejestr zastrzeżeń numerów PESEL', instytucja: 'Bank Pomorski S.A.',
+  { id: 'bank', forma: 'm', kategoria: 'pesel', rejestr: 'Rejestr zastrzeżeń numerów PESEL', instytucja: 'Bank Pomorski S.A.',
     jednostka: 'Weryfikacja klienta', data: '02.11.2026', godzina: '09:15',
-    cel: 'Sprawdzenie zastrzeżenia PESEL (numer zastrzeżony)', zakres: 'informacja, czy numer PESEL jest zastrzeżony' }
+    cel: 'Sprawdzenie przed zawarciem umowy, na przykład kredytu', zakres: 'informacja, czy numer PESEL jest zastrzeżony (wynik: zastrzeżony)' }
 ];
 
 const NR_ZGLOSZENIA_UODO = 'UODO/2026/11842';

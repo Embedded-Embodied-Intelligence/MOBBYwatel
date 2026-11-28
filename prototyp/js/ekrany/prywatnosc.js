@@ -15,7 +15,7 @@ EKRANY.prywatnosc = {
 
     return `
       <h1 class="tytul" tabindex="-1">Prywatność</h1>
-      <p class="podtytul">Sprawdź, kto zaglądał do Twoich danych. Pokazuj tylko to, co trzeba.</p>
+      <p class="podtytul">Sprawdź, kto zaglądał do Twoich danych. Pokaż tylko wiek, bez reszty danych.</p>
 
       <ul class="lista">
         <li><button class="wiersz" data-akcja="start-dziennik">
