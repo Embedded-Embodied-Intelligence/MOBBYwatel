@@ -36,7 +36,7 @@ Punkty kontrolne (**PK**) to miejsca, w których koordynator powinien zrobić pr
 
 ### Z-005 P4: wymiana dowodu (Jan)
 - **Status:** ZAAKCEPTOWANE
-- **Notatka:** przy okazji zrób 3 drobne zmiany z `uwagi/005-Z-004.md` (etykiety potwierdzenia, status „ZUS sprawdza wniosek”, termin ZUS)
+- **Notatka:** zmiany z uwag 005 wprowadzone (raport 006)
 - **Zakres:** SPEC 7/P4, AUDYT B2 ekrany 4.1–4.4, plik .ics generowany lokalnie, przełącznik „Pokaż: po wizycie”.
 
 ### Z-006 P3: dziennik dostępu + kod 18+ (Kacper)
