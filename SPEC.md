@@ -100,7 +100,7 @@ albo inicjały. Każda persona ma też 2–4 dokumenty w zakładce Dokumenty, ż
 
 **Dolna nawigacja (zawsze widoczna, 4 zakładki, ikona + podpis):** Start · Dokumenty · Sprawy · Prywatność.
 
-**Górny pasek:** przełącznik persony („Osoba: Marta ▾”, z resetem pokazu) · przełącznik **Prościej** (ikona + podpis, `aria-pressed`) ·
+**Górny pasek:** awatar z inicjałem otwierający Panel pokazu (D-14) · przełącznik **Prościej** (ikona + podpis, `aria-pressed`) ·
 skrzynka (pisma).
 
 | Zakładka | Zawartość |

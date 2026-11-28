@@ -21,8 +21,7 @@ Punkty kontrolne (**PK**) to miejsca, w których koordynator powinien zrobić pr
   oraz liczniki 76 i 48 dni i kwotę 506,70 zł.
 
 ### Z-003 Nawigacja, Start, przełącznik persony, tryb „Prościej” — **PK1**
-- **Status:** DO PRZEGLĄDU
-- **Notatka:** poprawki P1–P3 w `uwagi/003-Z-003.md`; raport `raporty/004-Z-003.md`
+- **Status:** ZAAKCEPTOWANE; raport `raporty/004-Z-003.md`
 - **Zakres:** SPEC rozdz. 6: dolna nawigacja 4 zakładek, górny pasek, puste-ale-ładne szkielety Dokumenty/Sprawy/Prywatność,
   Start z sekcją *Do załatwienia* (karty z danych), Dokumenty z *Uporządkuj* (W górę / W dół, aria-live), przełącznik „Prościej”,
   ekran „O prototypie”. Halina startuje w „Prościej”.
@@ -44,6 +43,7 @@ Punkty kontrolne (**PK**) to miejsca, w których koordynator powinien zrobić pr
 
 ### Z-007 P2: „Pomagam mamie” (Halina ↔ Ewa) — **PK3**
 - **Status:** DO ZROBIENIA
+- **Notatka:** na początku zmień dopłatę w piśmie Haliny na 6,00 zł (D-16, `uwagi/004-Z-003.md`)
 - **Zakres:** SPEC 7/P2, AUDYT B2 ekrany 2.1–2.4. Najtrudniejsze zadanie: stan dzielony przez dwie persony,
   dziennik działań, cofnięcie, stan bez upoważnienia.
 

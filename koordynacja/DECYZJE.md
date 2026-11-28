@@ -17,3 +17,4 @@
 | D-13 | 2026-11-28 | Numer upoważnienia `UPW/…` | W UI wszędzie „upoważnienie” |
 | D-14 | 2026-11-28 | Panel pokazu poza ramką telefonu na desktopie (≥ 900 px); w aplikacji tylko awatar | Sterowanie pokazem nie może udawać funkcji produktu |
 | D-15 | 2026-11-28 | „badanie techniczne” (termin urzędowy) z wyjątkiem w teście czystości | Poprawność wobec jury |
+| D-16 | 2026-11-28 | Dopłata w piśmie Haliny: 6,00 zł zamiast 86 zł | Realna stawka podatku od lokali mieszkalnych (~1,25 zł/m²) |
