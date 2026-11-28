@@ -104,9 +104,9 @@ function renderPanel() {
   $('#panel-pokazu').innerHTML = `
     <h2 id="panel-pokazu-tytul">Panel pokazu</h2>
     <p class="panel-opis">Tu sterujesz pokazem. To nie jest część aplikacji.</p>
-    <h3>Czyją aplikację widzisz</h3>
+    <h3>Osoba w pokazie</h3>
     ${listaOsob(true)}
-    ${kontrolki ? `<h3>Stan pokazu</h3><div class="kontrolki-pokazu">${kontrolki}</div>` : ''}
+    ${kontrolki ? `<h3>Ustawienia pokazu</h3><div class="kontrolki-pokazu">${kontrolki}</div>` : ''}
     ${przyciskiPokazu()}`;
 }
 
@@ -146,7 +146,7 @@ AKCJE['pokaz-od-nowa-tak'] = () => {
   try { history.replaceState(null, '', location.pathname); } catch (e) { /* adres bez zmian */ }
   Arkusz.zamknij();
   $('h1', $('#ekran'))?.focus({ preventScroll: true });
-  komunikat('Pokaz zaczyna się od nowa. Widzisz aplikację Marty Kowalczyk.');
+  komunikat('Pokaz zaczął się od nowa. Widzisz aplikację Marty Kowalczyk.');
 };
 
 AKCJE['o-prototypie'] = () => { Arkusz.zamknij(); Nav.idz('o-prototypie'); };

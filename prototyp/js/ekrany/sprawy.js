@@ -58,7 +58,7 @@ EKRANY.sprawa = {
     return `
       <h1 class="tytul" tabindex="-1">${esc(def.tytul)}</h1>
       <p class="podtytul">${status('info', `Teraz: ${esc(def.etap(sp))}`)}</p>
-      <div class="karta">${listaDanych([['Urząd', def.urzad], ['Numer sprawy', def.numer], ['Wysłano', sp.wyslano]])}</div>
+      <div class="karta">${listaDanych([['Prowadzi sprawę', def.urzad], ['Numer sprawy', def.numer], ['Data wysłania', sp.wyslano]])}</div>
       <h2 class="sekcja">Postęp sprawy</h2>
       <div class="karta">${osCzasu(def.etapy(sp))}</div>
       ${def.dodatki ? def.dodatki(sp) : ''}`;

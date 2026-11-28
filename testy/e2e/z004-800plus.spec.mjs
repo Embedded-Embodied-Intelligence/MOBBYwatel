@@ -86,15 +86,15 @@ test.describe('P1 / 1.2: gotowy wniosek', () => {
     await expect(e).toContainText('91041241824');
     await expect(e.locator('[data-akcja=zglos-blad-danych]')).toHaveCount(2);
     await expect(e.locator('.kwota-duza')).toHaveText(/^506,70\szł$/);
-    await expect(e).toContainText(/800,00\szł co miesiąc do 31\smaja 2027/);
-    await expect(e).toContainText('20.12.2026');
-    await expect(e.locator('.konto-numer')).toHaveText(/PL 77 1020 •••• •••• •••• 5678/);
+    await expect(e).toContainText(/800\szł co miesiąc do 31\smaja 2027/);
+    await expect(e).toContainText(/20\sgrudnia 2026/);
+    await expect(e.locator('.konto-numer')).toHaveText(/PL\s77\s1020\s••••\s••••\s••••\s5678/);
     await expect(e.locator('#oswiadczenie-800')).not.toBeChecked();
     await zrzut(page, 'Z-004-1-2-wniosek.png');
     await zrzutCalegoEkranu(page, 'Z-004-1-2-wniosek-calosc.png');
 
     await e.locator('[data-akcja=zglos-blad-danych][data-arg=dziecko]').click();
-    await expect(arkusz(page)).toContainText('Urząd Stanu Cywilnego');
+    await expect(arkusz(page)).toContainText('Urzędzie Stanu Cywilnego');
     await page.keyboard.press('Escape');
     await expect(arkusz(page)).toHaveCount(0);
     bezBledow(z);
@@ -128,7 +128,7 @@ test.describe('P1 / 1.2: gotowy wniosek', () => {
 
     await pole.fill('1234 5678');
     await page.locator('.edycja-konta [type=submit]').click();
-    await expect(page.locator('#konto-800-blad')).toHaveText(/Ten numer konta jest niepełny\. Wpisz 26\scyfr bez spacji\./);
+    await expect(page.locator('#konto-800-blad')).toHaveText(/Ten numer konta jest niepełny\. Wpisz wszystkie 26\scyfr\./);
     await expect(pole).toHaveAttribute('aria-invalid', 'true');
     await expect(pole).toHaveValue('1234 5678');
     await expect(pole).toBeFocused();
@@ -151,7 +151,7 @@ test.describe('P1 / 1.2: gotowy wniosek', () => {
     await pole.fill(POPRAWNY_IBAN);
     await page.locator('.edycja-konta [type=submit]').click();
     await expect(page.locator('#konto-800')).toHaveCount(0);
-    await expect(page.locator('.konto-numer')).toHaveText(/PL 62 1140 •••• •••• •••• 5678/);
+    await expect(page.locator('.konto-numer')).toHaveText(/PL\s62\s1140\s••••\s••••\s••••\s5678/);
     await expect(page.locator('[data-akcja=zmien-konto-800]')).toBeFocused();
     expect((await stan(page)).konto800).toBe('PL62114020040000370212345678');
 
@@ -168,7 +168,7 @@ test.describe('P1 / 1.2: gotowy wniosek', () => {
     await page.locator('[data-akcja=zmien-konto-800]').click();
     await page.locator('#konto-800').fill('123');
     await page.locator('[data-akcja=anuluj-konto-800]').click();
-    await expect(page.locator('.konto-numer')).toHaveText(/PL 77 1020/);
+    await expect(page.locator('.konto-numer')).toHaveText(/PL\s77\s1020/);
     await expect(page.locator('[data-akcja=zmien-konto-800]')).toBeFocused();
     bezBledow(z);
   });
@@ -271,7 +271,7 @@ test.describe('P1 / 1.3–1.4: potwierdzenie, biometria, sukces', () => {
     await doPotwierdzenia(page);
     await page.locator('[data-akcja=wyslij-800][data-arg=biometria]').click();
     await expect(page.locator('.blad-blok')).toContainText('System ZUS chwilowo nie odpowiada.', { timeout: 4000 });
-    await expect(page.locator('.blad-blok')).toContainText('Zapisaliśmy Twój wniosek jako szkic.');
+    await expect(page.locator('.blad-blok')).toContainText('Twoje dane zostają na tym ekranie.');
     await expect(h1(page)).toHaveText('Potwierdź wysłanie wniosku');
     await expect(page.locator('[data-akcja=wyslij-800][data-arg=biometria]')).toHaveText(/Spróbuj ponownie/);
     expect((await stan(page)).wniosek800).toBe('gotowy');

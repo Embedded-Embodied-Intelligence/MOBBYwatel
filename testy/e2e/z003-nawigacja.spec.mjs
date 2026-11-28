@@ -805,7 +805,7 @@ test.describe('Z-003/12: Zacznij pokaz od nowa', () => {
     await expect(h1(page)).toHaveText('Dzień dobry, Marto');
     await expect(h1(page)).toBeFocused();
     await expect(page.locator('#pasek [data-akcja=menu-osoby]')).toHaveAccessibleName('Marta Kowalczyk. Zmień osobę w pokazie');
-    await expect(page.locator('#komunikat')).toHaveText('Pokaz zaczyna się od nowa. Widzisz aplikację Marty Kowalczyk.');
+    await expect(page.locator('#komunikat')).toHaveText('Pokaz zaczął się od nowa. Widzisz aplikację Marty Kowalczyk.');
     await expect(page.locator('#telefon')).toHaveAttribute('data-mode', 'zwykly');
     await expect(prosciejBtn(page)).toHaveAttribute('aria-pressed', 'false');
     expect(new URL(page.url()).search).toBe('');

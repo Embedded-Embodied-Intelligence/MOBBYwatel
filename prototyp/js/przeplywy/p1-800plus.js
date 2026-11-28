@@ -30,7 +30,7 @@ function kartyStart800(osoba, s) {
       id: '800plus', ton: 'info', ikona: 'swiadczenie', rodzaj: 'Sprawa w toku',
       tytul: '800+ dla Zofii',
       stan: { typ: 'info', tekst: 'W weryfikacji ZUS' },
-      tresc: `Wysłałaś wniosek ${esc(sprawa?.wyslano || '')}. ZUS sprawdza go zwykle do 5 dni roboczych. Pierwszy przelew, ${kwota(sw.pierwszaWyplata)}, planujemy do ${sw.planowanyPrzelew}.`,
+      tresc: `Wysłałaś wniosek ${esc((sprawa?.wyslano || '').replace(', ', ' o '))}. ZUS sprawdza go zwykle do 5 dni roboczych. ZUS planuje pierwszy przelew, ${kwota(sw.pierwszaWyplata)}, do ${dataSlownie(sw.planowanyPrzelew)}`,
       przycisk: { tekst: 'Zobacz postęp sprawy', akcja: 'otworz-sprawe', arg: '800plus' }
     }];
   }
@@ -39,7 +39,7 @@ function kartyStart800(osoba, s) {
   return [{
     id: '800plus', ton: 'info', ikona: 'swiadczenie', rodzaj: 'Nowe świadczenie',
     tytul: '800+ dla Zofii — gotowe do wysłania',
-    tresc: `Urząd Stanu Cywilnego nadał Zofii numer PESEL. ZUS może wypłacać Ci 800 zł miesięcznie. Potwierdź wniosek do ${dataSlownie(sw.terminWyrownania)}, aby dostać wyrównanie od dnia narodzin.`,
+    tresc: `Urząd Stanu Cywilnego nadał Zofii numer PESEL. Zakład Ubezpieczeń Społecznych (ZUS) może wypłacać Ci 800 zł miesięcznie. Potwierdź wniosek do ${dataSlownie(sw.terminWyrownania)}, aby dostać wyrównanie od dnia narodzin.`,
     licznik: `${zostalo(dni)} · do ${sw.terminWyrownania}`,
     przycisk: { tekst: 'Sprawdź i potwierdź', akcja: 'start-800' },
     link: { tekst: 'Nie chcę składać wniosku teraz', akcja: 'ukryj-800' }
@@ -51,7 +51,7 @@ function ukryteNaStart(osoba, s) {
   if (osoba.id !== 'marta' || s.wniosek800 === 'wyslany' || !(s.ukryteKarty.marta || []).includes('800plus')) return '';
   return `<div class="karta ukryte-sprawy">
     <span class="kolko">${ikona('oko')}</span>
-    <p>Ukryłaś sprawę <b>800+ dla Zofii</b>. Wniosek złożysz do ${SWIADCZENIE_800.terminWyrownania}.</p>
+    <p>Ukryłaś sprawę <b>800+ dla Zofii</b>. Wyślij wniosek do ${dataSlownie(SWIADCZENIE_800.terminWyrownania)}, aby dostać wyrównanie.</p>
     <button class="przycisk drugi" data-akcja="przywroc-800">Pokaż sprawę znowu</button>
   </div>`;
 }
@@ -125,20 +125,20 @@ EKRANY['800-wniosek'] = {
 
     return `
       <h1 class="tytul" tabindex="-1">Sprawdź dane do 800+</h1>
-      <p class="podtytul">Wpisaliśmy dane z rejestrów za Ciebie. Sprawdź je i numer konta. Potem potwierdź wniosek.</p>
+      <p class="podtytul">Wpisaliśmy za Ciebie dane z rejestrów. Sprawdź je i numer konta, a potem potwierdź wniosek.</p>
 
       ${kartaDanych({ ikona: 'dziecko', tytul: 'Dziecko', klucz: 'dziecko', zrodlo: 'Dane z Urzędu Stanu Cywilnego',
         wiersze: [['Imię i nazwisko', `${z.imie} ${z.nazwisko}`], ['PESEL', z.pesel], ['Data urodzenia', z.dataUrodzenia]] })}
 
-      ${kartaDanych({ ikona: 'osoba', tytul: 'Ty, jako rodzic', klucz: 'rodzic', zrodlo: 'Dane z rejestru PESEL',
+      ${kartaDanych({ ikona: 'osoba', tytul: 'Rodzic (Ty)', klucz: 'rodzic', zrodlo: 'Dane z rejestru PESEL',
         wiersze: [['Imię i nazwisko', `${os.imie} ${os.nazwisko}`], ['PESEL', os.pesel]] })}
 
       <section class="karta karta-danych wyplata" aria-labelledby="dane-wyplata">
         <h2 class="karta-tytul" id="dane-wyplata"><span class="kolko">${ikona('swiadczenie')}</span>Ile dostaniesz</h2>
         <p class="kwota-duza liczby">${kwota(sw.pierwszaWyplata)}</p>
-        <p>Pierwsza wypłata za listopad 2026 r., od 12 listopada.</p>
-        <p>Potem ${kwota(sw.kwota)} co miesiąc do ${dataSlownie(sw.okresDo)}</p>
-        <p class="drugorzedny-tekst">Pierwszy przelew planujemy do ${sw.planowanyPrzelew}.</p>
+        <p>Pierwsza wypłata za listopad 2026 r., liczona od dnia narodzin Zofii.</p>
+        <p>Potem 800 zł co miesiąc do ${dataSlownie(sw.okresDo)}</p>
+        <p class="drugorzedny-tekst">ZUS planuje pierwszy przelew do ${dataSlownie(sw.planowanyPrzelew)}</p>
       </section>
 
       <section class="karta karta-danych" aria-labelledby="dane-konto">
@@ -165,12 +165,12 @@ EKRANY['800-wniosek'] = {
 AKCJE['zglos-blad-danych'] = (klucz) => {
   const dziecko = klucz === 'dziecko';
   Arkusz.otworz({
-    tytul: 'Zgłoś błąd w danych',
+    tytul: 'Dane się nie zgadzają?',
     tresc: () => `
       <p>${dziecko
-        ? 'Dane Zofii pochodzą z aktu urodzenia. Błąd poprawi Urząd Stanu Cywilnego m.st. Warszawy.'
-        : 'Twoje dane pochodzą z rejestru PESEL. Błąd poprawi urząd gminy, w której mieszkasz.'}</p>
-      <p>Po poprawce dane zmienią się tu same. Wtedy wyślesz wniosek o 800+. Masz na to czas do ${SWIADCZENIE_800.terminWyrownania}.</p>
+        ? 'Dane Zofii pochodzą z aktu urodzenia. Poproś o poprawkę w Urzędzie Stanu Cywilnego w Warszawie.'
+        : 'Twoje dane pochodzą z rejestru PESEL. Poproś o poprawkę w urzędzie gminy, w której mieszkasz.'}</p>
+      <p>Po poprawce dane zmienią się tu same. Wtedy wyślij wniosek o 800+. Zrób to do ${dataSlownie(SWIADCZENIE_800.terminWyrownania)}, aby dostać wyrównanie.</p>
       <div class="przyciski">
         <button class="przycisk glowny" data-akcja="zamknij-arkusz">Rozumiem</button>
       </div>`
@@ -235,11 +235,11 @@ EKRANY['800-potwierdz'] = {
     const sw = SWIADCZENIE_800;
     const blad = Formularz800.bladWysylki ? bladBlok({
       tytul: 'System ZUS chwilowo nie odpowiada.',
-      tresc: 'Zapisaliśmy Twój wniosek jako szkic. Spróbuj ponownie za chwilę.'
+      tresc: 'Twoje dane zostają na tym ekranie. Spróbuj ponownie za chwilę.'
     }) : '';
     return `
       <h1 class="tytul" tabindex="-1">Potwierdź wysłanie wniosku</h1>
-      <p class="podtytul">Wyślesz wniosek o 800+ do ZUS. Przekażemy Twój PESEL, PESEL Zofii oraz wybrany numer konta.</p>
+      <p class="podtytul">Wyślesz wniosek o 800+ do Zakładu Ubezpieczeń Społecznych (ZUS). Sprawdź, jakie dane przekażemy.</p>
       ${blad}
       ${potwierdzenie({
         odbiorca: ZUS_NAZWA,
@@ -248,9 +248,9 @@ EKRANY['800-potwierdz'] = {
           `Twoje imię, nazwisko i PESEL`,
           `Imię, nazwisko i PESEL Zofii`,
           `Numer konta z końcówką <span class="liczby">${esc(konto800().slice(-4))}</span>`,
-          'Oświadczenie: Zofia mieszka z Tobą'
+          'Oświadczenie: Zofia mieszka z Tobą i jest na Twoim utrzymaniu'
         ],
-        skutek: `ZUS sprawdzi wniosek i przyzna 800+ na Zofię. Dostaniesz ${kwota(sw.pierwszaWyplata)} za listopad, potem ${kwota(sw.kwota)} co miesiąc.`
+        skutek: `ZUS sprawdzi wniosek i zdecyduje o 800+ na Zofię. Gdy ZUS przyzna świadczenie, dostaniesz ${kwota(sw.pierwszaWyplata)} za listopad. Potem 800 zł co miesiąc.`
       })}
       <div class="przyciski odstep-gora">
         <button class="przycisk glowny" data-akcja="wyslij-800" data-arg="biometria">${ikona('faceid')}${Formularz800.bladWysylki ? 'Spróbuj ponownie' : 'Potwierdź biometrią i wyślij'}</button>
@@ -306,7 +306,7 @@ EKRANY['800-sukces'] = {
       })}
       <h2 class="sekcja">Co dalej</h2>
       <div class="karta">${osCzasu(etapy800(sprawa))}</div>
-      <button class="przycisk glowny odstep-gora" data-akcja="na-start">Wróć na ekran główny</button>`;
+      <button class="przycisk glowny odstep-gora" data-akcja="na-start">Wróć na ekran Start</button>`;
   }
 };
 

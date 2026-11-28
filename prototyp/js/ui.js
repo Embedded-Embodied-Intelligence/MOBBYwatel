@@ -51,10 +51,10 @@ const latSlownie = (n) => odmiana(n, 'rok', 'lata', 'lat');
 /* forma zależna od płci osoby: rodz(osoba, 'upoważniłaś', 'upoważniłeś') */
 const rodz = (osoba, k, m) => (osoba.plec === 'K' ? k : m);
 
-/* PL77102010260000000012345678 → „PL 77 1020 •••• •••• •••• 5678” */
+/* PL77102010260000000012345678 → „PL 77 1020 •••• •••• •••• 5678” (twarde spacje: numer się nie łamie) */
 function ibanMaska(iban) {
   const cyfry = iban.replace(/\D/g, '');
-  return `PL ${cyfry.slice(0, 2)} ${cyfry.slice(2, 6)} •••• •••• •••• ${cyfry.slice(-4)}`;
+  return ['PL', cyfry.slice(0, 2), cyfry.slice(2, 6), '••••', '••••', '••••', cyfry.slice(-4)].join('\u00a0');
 }
 
 /* ---------- status: zawsze ikona + tekst + kolor ---------- */
@@ -344,8 +344,8 @@ const atrybutyBledu = (id, tekst) => (tekst ? ` aria-invalid="true" aria-describ
 function sprawdzIban(wpisany) {
   const cyfry = String(wpisany).replace(/[\s-]/g, '').replace(/^PL/i, '');
   if (!cyfry) return { blad: 'Wpisz numer konta. Ma 26 cyfr.' };
-  if (/\D/.test(cyfry)) return { blad: 'Numer konta ma tylko cyfry. Usuń litery i inne znaki.' };
-  if (cyfry.length < 26) return { blad: 'Ten numer konta jest niepełny. Wpisz 26 cyfr bez spacji.' };
+  if (/\D/.test(cyfry)) return { blad: 'Numer konta składa się tylko z cyfr. Usuń litery i inne znaki.' };
+  if (cyfry.length < 26) return { blad: 'Ten numer konta jest niepełny. Wpisz wszystkie 26 cyfr.' };
   if (cyfry.length > 26) return { blad: 'Ten numer konta ma za dużo cyfr. Wpisz 26 cyfr.' };
   const przestawione = `${cyfry.slice(2)}2521${cyfry.slice(0, 2)}`;
   let reszta = 0;
@@ -369,7 +369,7 @@ const Weryfikacja = (() => {
           <g class="twarz"><path d="M24 25v4M40 25v4M32 25v10h-3M25 42c4 3.5 10 3.5 14 0"/></g>
           <path class="ptaszek" d="m20 33 8 8 16-17"/>
         </svg>
-        <p id="faceid-tekst" tabindex="-1">Patrz na ekran</p>
+        <p id="faceid-tekst" tabindex="-1">Spójrz na ekran</p>
       </div>
     </div>`;
     $('#faceid-tekst').focus({ preventScroll: true });
