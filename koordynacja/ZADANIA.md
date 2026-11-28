@@ -29,7 +29,7 @@ Punkty kontrolne (**PK**) to miejsca, w których koordynator powinien zrobić pr
 - **Gotowe gdy:** zrzuty Start każdej persony w obu trybach w `koordynacja/zrzuty/`.
 
 ### Z-004 P1: proaktywne 800+ (Marta) — **PK2**
-- **Status:** DO ZROBIENIA
+- **Status:** W TOKU
 - **Zakres:** SPEC 7/P1, AUDYT B2 ekrany 1.1–1.4. Zbuduj tu wspólne komponenty: karta potwierdzenia z blokiem
   Odbiorca/Kanał/Dane/Skutek + Face ID/PIN, oś czasu sprawy. Użyjesz ich w P2–P4.
 - **Gotowe gdy:** wszystkie checkboxy P1 przechodzą w teście e2e.
