@@ -35,8 +35,7 @@ Punkty kontrolne (**PK**) to miejsca, w których koordynator powinien zrobić pr
 - **Gotowe gdy:** wszystkie checkboxy P1 przechodzą w teście e2e.
 
 ### Z-005 P4: wymiana dowodu (Jan)
-- **Status:** DO PRZEGLĄDU
-- **Notatka:** raport `raporty/006-Z-005.md`
+- **Status:** ZAAKCEPTOWANE
 - **Notatka:** przy okazji zrób 3 drobne zmiany z `uwagi/005-Z-004.md` (etykiety potwierdzenia, status „ZUS sprawdza wniosek”, termin ZUS)
 - **Zakres:** SPEC 7/P4, AUDYT B2 ekrany 4.1–4.4, plik .ics generowany lokalnie, przełącznik „Pokaż: po wizycie”.
 
@@ -57,6 +56,7 @@ Punkty kontrolne (**PK**) to miejsca, w których koordynator powinien zrobić pr
 
 ### Z-009 Pełny pokaz, audyt i szlif — **PK4**
 - **Status:** DO ZROBIENIA
+- **Notatka:** uwzględnij drobne punkty odłożone do Z-009 w `uwagi/` (m.in. 006 pkt 1: komunikaty pokazu w panelu przy ≥ 900 px)
 - **Zakres:** test e2e całego 3-minutowego pokazu (AUDYT B6) od „Zacznij pokaz od nowa”; podagenci:
   `audytor-dostepnosci` i `redaktor-jezyka`; poprawki; SPEC rozdz. 9 w całości.
 
