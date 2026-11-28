@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4F6F9">
+<meta name="description" content="Prototyp konkursowy: mObywatel, który przychodzi sam. Dane są fikcyjne.">
+<title>mObywatel — prototyp konkursowy</title>
+<link rel="icon" href="assets/znak.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="phone" id="telefon">
+  <div class="island" aria-hidden="true"></div>
+  <div class="status" aria-hidden="true">
+    <span id="zegar">10:14</span>
+    <span class="sig">
+      <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx=".8"/><rect x="4.6" y="4.8" width="3" height="6.2" rx=".8"/><rect x="9.2" y="2.4" width="3" height="8.6" rx=".8"/><rect x="13.8" y="0" width="3" height="11" rx=".8"/></svg>
+      <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.1-1.2A10.3 10.3 0 0 0 8 .5 10.3 10.3 0 0 0 .9 3.4L2 4.6a8.6 8.6 0 0 1 6-2.4Zm0 3.4c1.4 0 2.6.5 3.6 1.4l1.1-1.2A6.9 6.9 0 0 0 8 3.9a6.9 6.9 0 0 0-4.7 1.9L4.4 7A5.2 5.2 0 0 1 8 5.6Zm0 3.3a1.6 1.6 0 0 1 1.2.5L8 10.6 6.8 9.4A1.6 1.6 0 0 1 8 8.9Z"/></svg>
+      <i class="bat"></i>
+    </span>
+  </div>
+
+  <div class="aplikacja" id="aplikacja">
+    <header class="pasek" id="pasek"></header>
+    <div class="kontekst" id="kontekst" hidden></div>
+    <main class="ekran" id="ekran" tabindex="-1"></main>
+    <nav class="nawigacja" id="nawigacja" aria-label="Główne sekcje"></nav>
+  </div>
+
+  <div class="warstwy" id="warstwy"></div>
+  <div class="komunikat" id="komunikat" role="status" aria-live="polite"></div>
+  <div class="homebar" aria-hidden="true"></div>
+</div>
+<p class="podpis">Prototyp konkursowy · Kamil Piejko, Mateusz Grabowski</p>
+
+<script src="js/ikony.js"></script>
+<script src="js/dane.js"></script>
+<script src="js/stan.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/nawigacja.js"></script>
+<script src="js/ekrany/start.js"></script>
+<script src="js/ekrany/dokumenty.js"></script>
+<script src="js/ekrany/sprawy.js"></script>
+<script src="js/ekrany/prywatnosc.js"></script>
+<script src="js/ekrany/pisma.js"></script>
+<script src="js/ekrany/pokaz.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+/* Jeden zestaw ikon: obrys 1,7 px, siatka 24×24, zaokrąglone końce (jak we wzorcu).
+   Każda ikona w UI ma widoczny podpis, więc SVG jest zawsze aria-hidden. */
+const IKONY = {
+  start: '<path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H5.5A1.5 1.5 0 0 1 4 19z"/>',
+  dokumenty: '<rect x="3.5" y="7.5" width="14" height="11" rx="2"/><path d="M6.5 7.5V6A1.5 1.5 0 0 1 8 4.5h10.5A1.5 1.5 0 0 1 20 6v8.5a1.5 1.5 0 0 1-1.5 1.5h-1M6.5 14.5h4"/>',
+  sprawy: '<path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4l2 2h8a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5z"/><path d="m9 13.5 2 2 4-4"/>',
+  prywatnosc: '<path d="M12 3.5 5.5 6v5c0 4.3 2.8 7.8 6.5 9.5 3.7-1.7 6.5-5.2 6.5-9.5V6z"/><rect x="9.25" y="11" width="5.5" height="4.5" rx="1"/><path d="M10.25 11V9.75a1.75 1.75 0 0 1 3.5 0V11"/>',
+  pisma: '<rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4.5 7.5 7.5 5.5 7.5-5.5"/>',
+  prosciej: '<path d="M3.5 18.5 8.5 6l5 12.5M5.3 14h6.4"/><path d="M15.2 12.4c.5-.9 1.3-1.4 2.4-1.4 1.6 0 2.4 1 2.4 2.6v4.9M20 15.2c-.6-.3-1.3-.4-2-.4-1.6 0-2.7.8-2.7 2 0 1.1.9 1.9 2.1 1.9 1.3 0 2.3-.8 2.6-1.8"/>',
+  osoba: '<circle cx="12" cy="8.5" r="3.5"/><path d="M5 19.5c.9-3.3 3.7-5 7-5s6.1 1.7 7 5"/>',
+  bliscy: '<circle cx="9" cy="9" r="3"/><path d="M3.5 18.5c.7-2.7 2.8-4.2 5.5-4.2s4.8 1.5 5.5 4.2"/><circle cx="16.5" cy="8.2" r="2.4"/><path d="M15.4 13.4a5 5 0 0 1 1.1-.1c2.3 0 4 1.3 4.6 3.6"/>',
+  rozwin: '<path d="m6.5 9.5 5.5 5.5 5.5-5.5"/>',
+  dalej: '<path d="m9.5 6 6 6-6 6"/>',
+  wstecz: '<path d="m14.5 5-7 7 7 7"/>',
+  zamknij: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
+  wGore: '<path d="M12 18.5v-13M6.5 11 12 5.5l5.5 5.5"/>',
+  wDol: '<path d="M12 5.5v13M6.5 13 12 18.5l5.5-5.5"/>',
+  uporzadkuj: '<path d="M8 5v14M4.5 8.5 8 5l3.5 3.5M16 19V5M12.5 15.5 16 19l3.5-3.5"/>',
+  szukaj: '<circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/>',
+  mikrofon: '<rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5"/>',
+  asystent: '<path d="M11 4.5c.6 3.6 1.9 4.9 5.5 5.5-3.6.6-4.9 1.9-5.5 5.5-.6-3.6-1.9-4.9-5.5-5.5 3.6-.6 4.9-1.9 5.5-5.5zM17.5 14.5c.3 1.5.8 2 2.3 2.3-1.5.3-2 .8-2.3 2.3-.3-1.5-.8-2-2.3-2.3 1.5-.3 2-.8 2.3-2.3z"/>',
+  ok: '<circle cx="12" cy="12" r="8.5"/><path d="m8.3 12.3 2.6 2.6 4.8-5"/>',
+  uwaga: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  blad: '<path d="M12 4.5 3 19.5h18z"/><path d="M12 10v4M12 17h.01"/>',
+  info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/>',
+  zegar: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  kalendarz: '<rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>',
+  swiadczenie: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M14.6 9.8c0-1-1.1-1.6-2.6-1.6s-2.6.6-2.6 1.6 1.1 1.5 2.6 1.9 2.6.9 2.6 1.9-1.1 1.7-2.6 1.7-2.6-.6-2.6-1.7"/>',
+  dziecko: '<circle cx="12" cy="9" r="4.6"/><path d="M10.4 8.6h.01M13.6 8.6h.01M10.6 10.8s.6.6 1.4.6 1.4-.6 1.4-.6M6.8 20c1-2.8 3-4.3 5.2-4.3s4.2 1.5 5.2 4.3"/>',
+  dowod: '<rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><circle cx="9" cy="11" r="2"/><path d="M6 15.5c.6-1.3 1.7-2 3-2s2.4.7 3 2M14.5 10h3M14.5 13h3"/>',
+  auto: '<path d="M5 16.5v-4l2-5h10l2 5v4"/><path d="M4 16.5h16v2.5H4z"/><circle cx="8" cy="13.6" r=".9"/><circle cx="16" cy="13.6" r=".9"/>',
+  recepta: '<rect x="3.6" y="8.6" width="16.8" height="6.8" rx="3.4" transform="rotate(-45 12 12)"/><path d="m9.6 9.6 4.8 4.8"/>',
+  pismo: '<path d="M7 3.5h7l4 4V20.5H7z"/><path d="M14 3.5v4h4M10 12h5M10 16h5"/>',
+  kod: '<path d="M4.5 4.5h5.5v5.5H4.5zM14 4.5h5.5v5.5H14zM4.5 14h5.5v5.5H4.5zM14 14h2v2h-2zM17.5 17.5h2v2h-2zM14 17.5h2M17.5 14h2"/>',
+  oko: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>',
+  klodka: '<rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5M12 14.5v2"/>',
+  rejestr: '<ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/>',
+  odciski: '<path d="M8 19.5c1.4-2 2-4.3 2-7a2 2 0 0 1 4 0c0 1.2-.1 2.4-.4 3.5M12 12.5c0 3-.8 5.6-2.3 7.8M16.8 18.3c.4-1.8.7-3.8.7-5.8a5.5 5.5 0 0 0-9.6-3.7M6.6 11a5.6 5.6 0 0 0-.1 1.5c0 1.6-.3 3.1-.9 4.4"/>',
+  aparat: '<path d="M4 8.5h3l1.8-2.5h6.4L17 8.5h3V19H4z"/><circle cx="12" cy="13.5" r="3.4"/>',
+  podpis: '<path d="M4 19.5h16"/><path d="M14.8 4.8a1.9 1.9 0 0 1 2.7 2.7L9.5 15.5l-3.4.7.7-3.4z"/>',
+  urzad: '<path d="M3.5 9.5 12 4.5l8.5 5M5 9.5v8M9.5 9.5v8M14.5 9.5v8M19 9.5v8M3.5 19.5h17"/>',
+  od_nowa: '<path d="M4.5 12a7.5 7.5 0 0 1 13-5.1L19.5 9M19.5 4.5V9H15M19.5 12a7.5 7.5 0 0 1-13 5.1L4.5 15M4.5 19.5V15H9"/>',
+  oPrototypie: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/>',
+  tarcza: '<path d="M12 3.5 5.5 6v5c0 4.3 2.8 7.8 6.5 9.5 3.7-1.7 6.5-5.2 6.5-9.5V6z"/><path d="m9.2 12 2 2 3.6-3.8"/>',
+  cofnij: '<path d="M9 7.5 4.5 12 9 16.5"/><path d="M4.5 12H15a4.5 4.5 0 0 1 0 9h-2"/>',
+  pobierz: '<path d="M12 4.5v10M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/>',
+  wiecej: '<circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/>'
+};
+
+function ikona(nazwa, klasa = '') {
+  return `<svg class="ik${klasa ? ' ' + klasa : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${IKONY[nazwa] || IKONY.pismo}</svg>`;
+}

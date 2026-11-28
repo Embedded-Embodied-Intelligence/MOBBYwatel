@@ -1,0 +1,13 @@
+{
+  "name": "prototyp-testy",
+  "private": true,
+  "description": "Testy prototypu: jednostkowe (Node) i e2e (Playwright, 390x844).",
+  "scripts": {
+    "test": "node --test jednostkowe/*.test.mjs && playwright test",
+    "test:unit": "node --test jednostkowe/*.test.mjs",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.0"
+  }
+}

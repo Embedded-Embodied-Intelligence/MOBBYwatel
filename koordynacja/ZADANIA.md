@@ -6,7 +6,7 @@ Punkty kontrolne (**PK**) to miejsca, w których koordynator powinien zrobić pr
 ---
 
 ### Z-001 Szkielet forka i czystość licencyjna
-- **Status:** W TOKU
+- **Status:** DO PRZEGLĄDU
 - **Zakres:** utwórz `prototyp/` na bazie `mockup/` (SPEC rozdz. 3–4). Usuń moduły i zasoby z SPEC 2.2 i tabeli w rozdz. 3.
   Własne karty dokumentów w CSS/SVG, neutralna sylwetka zamiast zdjęć, własny znak tekstowy zamiast logo.
   `css/tokens.css` z AUDYT B3 (oba tryby). Fonty lokalne/systemowe. Znak autorów pod ramką.
