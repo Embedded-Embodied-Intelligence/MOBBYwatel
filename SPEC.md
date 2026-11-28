@@ -31,7 +31,9 @@ a obywatel widzi, kto zaglądał do jego danych. Asystent AI pomaga, ale nie jes
 5. **Dane fikcyjne** z poprawnymi sumami kontrolnymi (AUDYT B5, sprawdzone).
 6. **Znak autorów:** dyskretny podpis „Prototyp konkursowy · Kamil Piejko, Mateusz Grabowski” poza ekranem telefonu
    (na desktopie pod ramką) i w ekranie „O prototypie”. Nie zasłania UI.
-7. **Prosty język** w każdym tekście UI (AUDYT B4): forma „Ty”, strona czynna, zdania 8–14 słów, najpierw termin/kwota/akcja.
+7. **Sterowanie pokazem poza produktem.** Wybór osoby, reset, „O prototypie” i przełączniki stanów demo są w Panelu pokazu:
+   na desktopie (≥ 900 px) obok ramki telefonu, na telefonie w arkuszu otwieranym awatarem. W UI aplikacji nie ma słowa „Osoba:” (D-14).
+8. **Prosty język** w każdym tekście UI (AUDYT B4): forma „Ty”, strona czynna, zdania 8–14 słów, najpierw termin/kwota/akcja.
 
 ## 3. Co bierzemy z wzorca, co wyrzucamy
 
@@ -90,7 +92,8 @@ W menu persony jest przycisk **„Zacznij pokaz od nowa”**, który przywraca s
 | **Kacper Zieliński**, 20 l., Gdańsk, student, PESEL zastrzeżony | Przepływ 3: dziennik dostępu + kod 18+ | zwykły |
 | **Jan Mazur**, 43 l., Kraków, przedsiębiorca | Przepływ 4: wymiana dowodu | zwykły |
 
-Numery PESEL, dowodów, IBAN, numery spraw i adresy: dokładnie jak w AUDYT B5. Zamiast zdjęć: neutralna sylwetka SVG
+Numery PESEL, dowodów, IBAN, numery spraw i adresy: dokładnie jak w AUDYT B5, **z wyjątkami z `koordynacja/DECYZJE.md`**
+(D-11 fikcyjne nazwy firm, D-12 pismo Haliny = decyzja podatkowa, D-13 numer `UPW/…`, D-15 „badanie techniczne”). Zamiast zdjęć: neutralna sylwetka SVG
 albo inicjały. Każda persona ma też 2–4 dokumenty w zakładce Dokumenty, żeby aplikacja wyglądała kompletnie.
 
 ## 6. Mapa ekranów
@@ -166,7 +169,8 @@ jako zmienne `:root` i `[data-mode="prosciej"]`. Zasady:
 3. `grep` po katalogu `prototyp/` nie znajduje: zasobów z rozdz. 2.2, słów „Skąd to wiemy”, nazw badań i źródeł (OECD, GUS, NN/g, Bain, Eurostat, „badanie”).
 4. Kontrasty z tokenów sprawdzone skryptem (≥ 4,5:1 tekst, ≥ 3:1 kontrolki; AAA w „Prościej”).
 5. Tekst UI przeszedł checklistę prostego języka (AUDYT B4).
-6. Pokaz 3-minutowy (AUDYT B6) da się przeklikać od początku do końca po „Zacznij pokaz od nowa”.
+6. Na ścieżce pokazu (AUDYT B6) nie da się trafić na ekran „Ta usługa nie jest częścią pokazu”.
+7. Pokaz 3-minutowy (AUDYT B6) da się przeklikać od początku do końca po „Zacznij pokaz od nowa”.
 
 ## 10. Poza zakresem
 

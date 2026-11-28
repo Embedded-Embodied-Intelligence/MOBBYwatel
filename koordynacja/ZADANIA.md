@@ -6,7 +6,7 @@ Punkty kontrolne (**PK**) to miejsca, w których koordynator powinien zrobić pr
 ---
 
 ### Z-001 Szkielet forka i czystość licencyjna
-- **Status:** DO PRZEGLĄDU
+- **Status:** ZAAKCEPTOWANE
 - **Zakres:** utwórz `prototyp/` na bazie `mockup/` (SPEC rozdz. 3–4). Usuń moduły i zasoby z SPEC 2.2 i tabeli w rozdz. 3.
   Własne karty dokumentów w CSS/SVG, neutralna sylwetka zamiast zdjęć, własny znak tekstowy zamiast logo.
   `css/tokens.css` z AUDYT B3 (oba tryby). Fonty lokalne/systemowe. Znak autorów pod ramką.
@@ -14,14 +14,15 @@ Punkty kontrolne (**PK**) to miejsca, w których koordynator powinien zrobić pr
   `grep` z SPEC 9.3 (część o zasobach) nic nie znajduje.
 
 ### Z-002 Dane i stan
-- **Status:** DO PRZEGLĄDU
+- **Status:** ZAAKCEPTOWANE
 - **Zakres:** `js/dane.js` (5 person + Zofia, dokładnie AUDYT B5, każda persona 2–4 dokumenty), `js/stan.js`
   (localStorage w try/catch, stan współdzielony między personami, „Zacznij pokaz od nowa”), zamrożona data demo 28.11.2026 10:14.
 - **Gotowe gdy:** prosty test jednostkowy (Node lub w przeglądarce) sprawdza sumy kontrolne PESEL/dowodów/IBAN z `dane.js`
   oraz liczniki 76 i 48 dni i kwotę 506,70 zł.
 
 ### Z-003 Nawigacja, Start, przełącznik persony, tryb „Prościej” — **PK1**
-- **Status:** DO PRZEGLĄDU
+- **Status:** DO POPRAWY
+- **Notatka:** poprawki P1–P3 w `uwagi/003-Z-003.md`
 - **Zakres:** SPEC rozdz. 6: dolna nawigacja 4 zakładek, górny pasek, puste-ale-ładne szkielety Dokumenty/Sprawy/Prywatność,
   Start z sekcją *Do załatwienia* (karty z danych), Dokumenty z *Uporządkuj* (W górę / W dół, aria-live), przełącznik „Prościej”,
   ekran „O prototypie”. Halina startuje w „Prościej”.

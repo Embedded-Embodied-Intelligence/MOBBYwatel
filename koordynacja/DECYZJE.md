@@ -11,3 +11,9 @@
 | D-07 | 2026-11-28 | Tylko polski, bez głosu i bez prawdziwego AI | Zakres na ~24 h pracy |
 | D-08 | 2026-11-28 | Usunąć godło, logo mObywatela, grafiki dokumentów, zdjęcia osób | Wyłączone z licencji MIT wzorca |
 | D-09 | 2026-11-28 | Współpraca agentów przez repo wg `koordynacja/ROLE.md` | Cel edukacyjny człowieka: komunikacja agent–agent |
+| D-10 | 2026-11-28 | Zegar pokazu startuje o 10:14 i płynie od resetu | Godziny w dziennikach zgadzają się z paskiem statusu |
+| D-11 | 2026-11-28 | Fikcyjne nazwy firm w dzienniku dostępu (Ubezpieczenia Bałtyckie S.A., Bank Pomorski S.A.) | Nie sugerujemy, że prawdziwe firmy sprawdzały dane |
+| D-12 | 2026-11-28 | Pismo Haliny: decyzja zmieniająca wymiar podatku od nieruchomości (dopłata 86 zł do 10.12.2026) zamiast dodatku osłonowego | Dodatek osłonowy wygasł w 2023 r.; podatek wydaje Urząd Miasta, jest kwota i termin do wyjaśnienia |
+| D-13 | 2026-11-28 | Numer upoważnienia `UPW/…` | W UI wszędzie „upoważnienie” |
+| D-14 | 2026-11-28 | Panel pokazu poza ramką telefonu na desktopie (≥ 900 px); w aplikacji tylko awatar | Sterowanie pokazem nie może udawać funkcji produktu |
+| D-15 | 2026-11-28 | „badanie techniczne” (termin urzędowy) z wyjątkiem w teście czystości | Poprawność wobec jury |
