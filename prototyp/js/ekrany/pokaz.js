@@ -23,13 +23,13 @@ EKRANY['o-prototypie'] = {
 
     <h2 class="sekcja">Jak działa pokaz</h2>
     <div class="karta">
-      <p>W pokazie jest ${dzisSlownie().toLowerCase()}, godz. 10:14. Wszystkie terminy liczymy od tej daty.</p>
+      <p>W pokazie jest ${dzisSlownie().toLowerCase()} Zegar rusza o 10:14. Wszystkie terminy liczymy od tej daty.</p>
       <p>Osobę zmienisz przyciskiem „Osoba” w lewym górnym rogu. Tam też zaczniesz pokaz od nowa.</p>
     </div>
 
     <h2 class="sekcja">Licencja</h2>
     <div class="karta">
-      <p>Prototyp powstał na bazie kodu wzorca Janusza Cieszyńskiego, udostępnionego na licencji MIT. Copyright (c) 2026 Janusz Cieszyński.</p>
+      <p>Prototyp powstał na podstawie kodu Janusza Cieszyńskiego. Autor udostępnił go na licencji MIT. Copyright (c) 2026 Janusz Cieszyński.</p>
       <p>Grafiki kart, ikony i znak w tym prototypie są własne. Nie używamy godła ani logo mObywatela.</p>
       <p class="drugorzedny-tekst">Pełny tekst licencji jest w pliku LICENSE dołączonym do prototypu.</p>
     </div>`

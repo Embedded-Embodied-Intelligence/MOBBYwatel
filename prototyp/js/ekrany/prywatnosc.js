@@ -22,7 +22,7 @@ EKRANY.prywatnosc = {
           <span class="kolko">${ikona('oko')}</span>
           <span class="tekst"><b>Kto sprawdzał Twoje dane</b><small>${wpisy.length
             ? `${odmiana(wpisy.length, 'sprawdzenie', 'sprawdzenia', 'sprawdzeń')} w ostatnich 90 dniach`
-            : 'Brak sprawdzeń w ostatnich 90 dniach'}</small></span>${ikona('dalej')}
+            : 'Nikt ich nie sprawdzał w ostatnich 90 dniach'}</small></span>${ikona('dalej')}
         </button></li>
         <li><button class="wiersz" data-akcja="start-18plus">
           <span class="kolko">${ikona('kod')}</span>
@@ -38,6 +38,6 @@ EKRANY.prywatnosc = {
           ${pesel}
         </div>
       </div>
-      <p class="zrodlo">${ikona('rejestr', 'ik-mala')}Dane z: Rejestr zastrzeżeń numerów PESEL</p>`;
+      <p class="zrodlo">${ikona('rejestr', 'ik-mala')}Źródło danych: Rejestr zastrzeżeń numerów PESEL</p>`;
   }
 };

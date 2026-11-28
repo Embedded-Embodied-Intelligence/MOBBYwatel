@@ -13,11 +13,11 @@ mkdirSync(ZRZUTY, { recursive: true });
 const KLUCZ_STANU = 'mobywatel-prototyp:stan';
 
 const OSOBY = {
-  marta: { wolacz: 'Marto', imie: 'Marta', nazwisko: 'Kowalczyk', dokumenty: ['mDowód', 'mPrawo jazdy', 'Mój pojazd'], pesel: '91041241824' },
-  halina: { wolacz: 'Halino', imie: 'Halina', nazwisko: 'Wiśniewska', dokumenty: ['mDowód', 'Legitymacja emeryta'], pesel: '45021910428' },
-  ewa: { wolacz: 'Ewo', imie: 'Ewa', nazwisko: 'Nowak', dokumenty: ['mDowód', 'Legitymacja nauczyciela', 'mPrawo jazdy', 'Mój pojazd'], pesel: '69082351222' },
-  kacper: { wolacz: 'Kacprze', imie: 'Kacper', nazwisko: 'Zieliński', dokumenty: ['mDowód', 'mLegitymacja studencka', 'mPrawo jazdy', 'Mój pojazd'], pesel: '06260562719' },
-  jan: { wolacz: 'Janie', imie: 'Jan', nazwisko: 'Mazur', dokumenty: ['mDowód', 'mPrawo jazdy', 'Mój pojazd'], pesel: '83101473915' }
+  marta: { dopelniacz: 'Marty Kowalczyk', wolacz: 'Marto', imie: 'Marta', nazwisko: 'Kowalczyk', dokumenty: ['mDowód', 'mPrawo jazdy', 'Pojazd'], pesel: '91041241824' },
+  halina: { dopelniacz: 'Haliny Wiśniewskiej', wolacz: 'Halino', imie: 'Halina', nazwisko: 'Wiśniewska', dokumenty: ['mDowód', 'Legitymacja emeryta-rencisty'], pesel: '45021910428' },
+  ewa: { dopelniacz: 'Ewy Nowak', wolacz: 'Ewo', imie: 'Ewa', nazwisko: 'Nowak', dokumenty: ['mDowód', 'Legitymacja nauczyciela', 'mPrawo jazdy', 'Pojazd'], pesel: '69082351222' },
+  kacper: { dopelniacz: 'Kacpra Zielińskiego', wolacz: 'Kacprze', imie: 'Kacper', nazwisko: 'Zieliński', dokumenty: ['mDowód', 'mLegitymacja studencka', 'mPrawo jazdy', 'Pojazd'], pesel: '06260562719' },
+  jan: { dopelniacz: 'Jana Mazura', wolacz: 'Janie', imie: 'Jan', nazwisko: 'Mazur', dokumenty: ['mDowód', 'mPrawo jazdy', 'Pojazd'], pesel: '83101473915' }
 };
 const ID_OSOB = Object.keys(OSOBY);
 const ZAKLADKI = [
@@ -228,7 +228,7 @@ test.describe('Z-003/2: menu osoby', () => {
       await expect(h1(page)).toBeFocused();
       await expect(page.locator('#pasek [data-akcja=menu-osoby]')).toContainText(`Osoba: ${OSOBY[id].imie}`);
       expect(new URL(page.url()).searchParams.get('osoba')).toBe(id);
-      await expect(page.locator('#komunikat')).toHaveText(`Teraz widzisz aplikację: ${OSOBY[id].imie} ${OSOBY[id].nazwisko}.`);
+      await expect(page.locator('#komunikat')).toHaveText(`Teraz widzisz aplikację ${OSOBY[id].dopelniacz}.`);
       const skrot = page.locator('#ekran [data-akcja=otworz-dokument]');
       await expect(skrot.locator('b')).toHaveText(OSOBY[id].dokumenty.slice(0, 3));
       await idzZakladka(page, 'dokumenty');
@@ -300,13 +300,13 @@ test.describe('Z-003/3: tryb Prościej', () => {
     await expect(prosciejBtn(page)).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('#telefon')).toHaveAttribute('data-mode', 'prosciej');
     await expect(prosciejBtn(page)).toBeFocused();
-    await expect(page.locator('#komunikat')).toHaveText(/Prościej włączony/);
+    await expect(page.locator('#komunikat')).toHaveText(/„Prościej” jest włączony/);
     expect(await rozmiary()).toEqual({ telefon: '19px', podtytul: '19px', kartaP: '19px', h1: '28px' });
 
     await prosciejBtn(page).click();
     await expect(prosciejBtn(page)).toHaveAttribute('aria-pressed', 'false');
     await expect(page.locator('#telefon')).toHaveAttribute('data-mode', 'zwykly');
-    await expect(page.locator('#komunikat')).toHaveText(/Prościej wyłączony/);
+    await expect(page.locator('#komunikat')).toHaveText(/„Prościej” jest wyłączony/);
     expect(await rozmiary()).toEqual({ telefon: '16px', podtytul: '16px', kartaP: '16px', h1: '24px' });
     bezBledow(z);
   });
@@ -498,15 +498,15 @@ test.describe('Z-003/5: Start — karty z danych', () => {
   test('link „Wszystkie” przy „Twoje dokumenty” prowadzi do listy Dokumenty (także po wcześniejszym otwarciu dokumentu ze Start)', async ({ page }) => {
     const z = obserwuj(page);
     await zaladuj(page, 'marta');
-    const wszystkie = page.locator('#ekran .sekcja [data-akcja=zakladka][data-arg=dokumenty]');
+    const wszystkie = page.locator('#ekran .sekcja [data-akcja=wszystkie-dokumenty]');
     await wszystkie.click();
     await expect(h1(page), 'świeży stan').toHaveText('Dokumenty');
     await idzZakladka(page, 'start');
     await page.locator('#ekran [data-akcja=otworz-dokument][data-arg=pojazd]').click();
-    await expect(h1(page)).toHaveText('Mój pojazd');
+    await expect(h1(page)).toHaveText('Pojazd');
     await idzZakladka(page, 'start');
     await wszystkie.click();
-    await expect(h1(page), 'po otwarciu „Mój pojazd” ze Start i powrocie na Start').toHaveText('Dokumenty');
+    await expect(h1(page), 'po otwarciu „Pojazd” ze Start i powrocie na Start').toHaveText('Dokumenty');
     bezBledow(z);
   });
 });
@@ -571,7 +571,7 @@ test.describe('Z-003/7: Uporządkuj', () => {
     await gora('mdowod').click({ force: true });
     await page.waitForTimeout(150);
     await expect(page.locator('#ekran .porzadek .tekst b')).toHaveText(OSOBY.ewa.dokumenty);
-    await expect(page.locator('#komunikat')).toHaveText('');
+    await expect(page.locator('#ekran .porzadek-status')).toHaveText('');
 
     // samą klawiaturą: Tab do „W dół: mDowód”, Enter
     await h1(page).focus();
@@ -582,25 +582,28 @@ test.describe('Z-003/7: Uporządkuj', () => {
     }
     expect(trafiony, 'Tab dochodzi do „W dół: mDowód”').toBe(true);
     await page.keyboard.press('Enter');
-    await expect(page.locator('#komunikat')).toHaveText('Przeniesiono mDowód na pozycję 2 z 4.');
-    await expect(page.locator('#ekran .porzadek .tekst b')).toHaveText(['Legitymacja nauczyciela', 'mDowód', 'mPrawo jazdy', 'Mój pojazd']);
+    await expect(page.locator('#ekran .porzadek-status')).toHaveText('mDowód jest teraz na pozycji 2 z 4.');
+    await expect(page.locator('#ogloszenie')).toHaveText('mDowód jest teraz na pozycji 2 z 4.');
+    await expect(page.locator('#ekran .porzadek .tekst b')).toHaveText(['Legitymacja nauczyciela', 'mDowód', 'mPrawo jazdy', 'Pojazd']);
     await expect(page.locator('#ekran .porzadek li').nth(1)).toContainText('Pozycja 2 z 4');
     await expect(dol('mdowod'), 'fokus zostaje na przycisku mDowodu').toBeFocused();
     const obrys = await page.evaluate(() => { const cs = getComputedStyle(document.activeElement); return `${cs.outlineStyle} ${cs.outlineWidth}`; });
     expect(obrys, 'fokus po przeniesieniu jest widoczny').toBe('solid 3px');
-    await expect(page.locator('#komunikat')).toHaveClass(/widoczny/);
+    await expect(page.locator('#ekran .porzadek-status')).toBeVisible();
     await zrzut(page, 'Z-003-uporzadkuj-ewa.png');
 
     // Spacja: dalej w dół (pozycja 3), Shift+Tab do „W górę”, Spacja: z powrotem na 2
     await page.keyboard.press('Space');
-    await expect(page.locator('#komunikat')).toHaveText('Przeniesiono mDowód na pozycję 3 z 4.');
+    await expect(page.locator('#ekran .porzadek-status')).toHaveText('mDowód jest teraz na pozycji 3 z 4.');
+    await expect(page.locator('#ogloszenie')).toHaveText('mDowód jest teraz na pozycji 3 z 4.');
     await expect(dol('mdowod')).toBeFocused();
     await page.keyboard.press('Shift+Tab');
     await expect(gora('mdowod')).toBeFocused();
     await page.keyboard.press('Space');
-    await expect(page.locator('#komunikat')).toHaveText('Przeniesiono mDowód na pozycję 2 z 4.');
+    await expect(page.locator('#ekran .porzadek-status')).toHaveText('mDowód jest teraz na pozycji 2 z 4.');
+    await expect(page.locator('#ogloszenie')).toHaveText('mDowód jest teraz na pozycji 2 z 4.');
     await expect(gora('mdowod')).toBeFocused();
-    await expect(page.locator('#ekran .porzadek .tekst b')).toHaveText(['Legitymacja nauczyciela', 'mDowód', 'mPrawo jazdy', 'Mój pojazd']);
+    await expect(page.locator('#ekran .porzadek .tekst b')).toHaveText(['Legitymacja nauczyciela', 'mDowód', 'mPrawo jazdy', 'Pojazd']);
 
     const draggable = () => page.evaluate(() => [...document.querySelectorAll('*')].filter((el) => el.hasAttribute('draggable') || el.draggable === true).map((el) => el.outerHTML.slice(0, 80)));
     expect(await draggable(), 'elementy draggable na ekranie Uporządkuj').toEqual([]);
@@ -608,7 +611,7 @@ test.describe('Z-003/7: Uporządkuj', () => {
     // Gotowe → lista Dokumenty w nowej kolejności
     await page.locator('#ekran .przycisk.glowny[data-akcja=wstecz]').click();
     await expect(h1(page)).toHaveText('Dokumenty');
-    const nowa = ['Legitymacja nauczyciela', 'mDowód', 'mPrawo jazdy', 'Mój pojazd'];
+    const nowa = ['Legitymacja nauczyciela', 'mDowód', 'mPrawo jazdy', 'Pojazd'];
     await expect(page.locator('#ekran .karty-dokumentow .dok-nazwa')).toHaveText(nowa);
     expect(await draggable(), 'elementy draggable na liście Dokumenty').toEqual([]);
     await idzZakladka(page, 'start');
@@ -670,7 +673,7 @@ test.describe('Z-003/9: Prywatność', () => {
       await expect(h1(page)).toHaveText('Prywatność');
       const dziennik = page.locator('#ekran [data-akcja=start-dziennik]');
       await expect(dziennik).toContainText('Kto sprawdzał Twoje dane');
-      await expect(dziennik).toContainText(id === 'kacper' ? '3 sprawdzenia w ostatnich 90 dniach' : 'Brak sprawdzeń w ostatnich 90 dniach');
+      await expect(dziennik).toContainText(id === 'kacper' ? '3 sprawdzenia w ostatnich 90 dniach' : 'Nikt ich nie sprawdzał w ostatnich 90 dniach');
       await expect(page.locator('#ekran [data-akcja=start-18plus]')).toContainText('Potwierdź tylko wiek 18+');
       const pesel = page.locator('#ekran .pesel-status');
       await expect(pesel).toContainText(OSOBY[id].pesel);
@@ -771,7 +774,8 @@ test.describe('Z-003/12: Zacznij pokaz od nowa', () => {
     await idzZakladka(page, 'dokumenty');
     await page.locator('#ekran [data-akcja=uporzadkuj]').click();
     await page.locator('#ekran [data-akcja=przesun][data-arg="mdowod|1"]').click();
-    await expect(page.locator('#komunikat')).toHaveText('Przeniesiono mDowód na pozycję 2 z 4.');
+    await expect(page.locator('#ekran .porzadek-status')).toHaveText('mDowód jest teraz na pozycji 2 z 4.');
+    await expect(page.locator('#ogloszenie')).toHaveText('mDowód jest teraz na pozycji 2 z 4.');
     await wybierzOsobe(page, 'halina');
     await page.locator('#pasek [data-akcja=pisma]').click();
     await page.locator('#ekran [data-akcja=otworz-pismo][data-arg=um-lublin]').click();
@@ -1001,7 +1005,7 @@ test.describe('Z-003/15: ekran zastępczy dla przepływów z kolejnych zadań', 
       await pr.cel(page).click();
       await expect(h1(page)).toHaveText(ZASTEPCZY);
       await expect(h1(page)).toBeFocused();
-      const wroc = page.locator('#ekran .przycisk[data-akcja=wstecz]', { hasText: 'Wróć' });
+      const wroc = page.locator('#ekran button.wstecz', { hasText: 'Wróć' });
       await expect(wroc).toBeVisible();
       await wroc.click();
       await expect(h1(page)).toHaveText(pr.h1Przed);
@@ -1023,14 +1027,14 @@ test.describe('Z-003/15: ekran zastępczy dla przepływów z kolejnych zadań', 
     await expect(h1(page)).toHaveText('mDowód');
     await page.locator('#ekran [data-akcja=start-dowod]').click();
     await expect(h1(page)).toHaveText(ZASTEPCZY);
-    await page.locator('#ekran .przycisk[data-akcja=wstecz]').click();
+    await page.locator('#ekran button.wstecz').click();
     await expect(h1(page)).toHaveText('mDowód');
     await wybierzOsobe(page, 'halina');
     await page.locator('#pasek [data-akcja=pisma]').click();
     await page.locator('#ekran [data-akcja=otworz-pismo]').first().click();
     await page.locator('#ekran [data-akcja=wyjasnij-pismo]').click();
     await expect(h1(page)).toHaveText(ZASTEPCZY);
-    await page.locator('#ekran .przycisk[data-akcja=wstecz]').click();
+    await page.locator('#ekran button.wstecz').click();
     await expect(h1(page)).toHaveText('Decyzja w sprawie dodatku osłonowego');
     bezBledow(z);
   });

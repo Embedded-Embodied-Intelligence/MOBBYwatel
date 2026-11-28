@@ -159,7 +159,7 @@ test('upoważnienie Haliny dla Ewy, e-recepta, pismo i dziennik dostępu Kacpra'
   assert.deepEqual({ ...D.OSOBY.halina.eRecepta }, { kod: '4829', lek: 'Betaloc ZOK 50 mg', lekarz: 'dr A. Kowalska', data: '26.11.2026' });
   assert.equal(D.OSOBY.halina.pisma[0].numer, 'MOPS/DO/2026/7714');
   assert.deepEqual(Array.from(D.DZIENNIK_DOSTEPU).map((w) => `${w.data} ${w.godzina}`), ['24.11.2026 11:08', '14.11.2026 16:42', '02.11.2026 09:15']);
-  assert.deepEqual(Array.from(D.DZIENNIK_DOSTEPU).map((w) => w.rejestr), ['Rejestr PESEL', 'CEPiK', 'Rejestr zastrzeżeń PESEL']);
+  assert.deepEqual(Array.from(D.DZIENNIK_DOSTEPU).map((w) => w.rejestr), ['Rejestr PESEL', 'Centralna Ewidencja Pojazdów (CEPiK)', 'Rejestr zastrzeżeń numerów PESEL']);
   assert.equal(D.NR_ZGLOSZENIA_UODO, 'UODO/2026/11842');
 });
 

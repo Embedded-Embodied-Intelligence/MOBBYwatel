@@ -86,8 +86,8 @@ button { border: 0; background: none; padding: 0; cursor: pointer; text-align: i
 }
 .pasek-przycisk[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); }
 .pasek-przycisk .licznik-nowych {
-  position: absolute; top: 2px; right: 4px; min-width: 20px; height: 20px; padding: 0 6px; border-radius: var(--radius-pill);
-  background: var(--primary); color: var(--on-primary); font-size: 13px; line-height: 20px; font-weight: var(--fw-strong);
+  position: absolute; top: 0; right: 2px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: var(--radius-pill);
+  background: var(--primary); color: var(--on-primary); font-size: var(--fs-label); line-height: 22px; font-weight: var(--fw-strong);
   text-align: center; box-shadow: 0 0 0 2px var(--bg-canvas); font-variant-numeric: tabular-nums;
 }
 
@@ -376,3 +376,7 @@ p { margin: 0 0 var(--s3); }
 
 /* arkusz narysowany ponownie po zmianie stanu: bez animacji wejścia */
 .warstwa.ustalona .zaslona, .warstwa.ustalona .arkusz { animation: none; }
+
+/* Uporządkuj: ostatnia zmiana kolejności (widoczna, nie zasłania przycisków) */
+.porzadek-status { display: flex; align-items: center; min-height: calc(var(--fs-body) * var(--lh-body)); margin: 0 0 var(--s3); color: var(--success); font-weight: var(--fw-label); }
+.porzadek-status:empty { margin: 0; min-height: 0; }

@@ -15,7 +15,9 @@ EKRANY.pisma = {
       : stanPusty({ ikona: 'pisma', tytul: 'Nie masz żadnych pism.', tresc: 'Gdy urząd wyśle Ci pismo, zobaczysz je tutaj i dostaniesz powiadomienie.' });
     return `
       <h1 class="tytul" tabindex="-1">Pisma</h1>
-      <p class="podtytul">Pisma z urzędów przychodzą tu przez e-Doręczenia. Adres do doręczeń: <span class="liczby">${esc(os.adresDoreczen || 'nie założono')}</span></p>
+      <p class="podtytul">Pisma z urzędów przychodzą tu przez e-Doręczenia. ${os.adresDoreczen
+        ? `Twój adres do doręczeń elektronicznych: <span class="liczby">${esc(os.adresDoreczen)}</span>`
+        : 'Nie masz jeszcze adresu do doręczeń elektronicznych.'}</p>
       ${lista}`;
   }
 };
@@ -27,8 +29,8 @@ EKRANY.pismo = {
     const p = os.pisma.find((x) => x.id === id);
     if (!p) return EKRANY.brak.render();
     const wiersze = [['Od', p.nadawca], ['Data', p.data]];
-    if (p.numer) wiersze.push(['Znak sprawy', p.numer]);
-    if (p.kanal) wiersze.push(['Kanał', p.kanal]);
+    if (p.numer) wiersze.push(['Numer sprawy', p.numer]);
+    if (p.kanal) wiersze.push(['Sposób doręczenia', p.kanal]);
     return `
       <h1 class="tytul" tabindex="-1">${esc(p.tytul)}</h1>
       <div class="karta">${listaDanych(wiersze)}</div>

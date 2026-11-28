@@ -23,7 +23,7 @@ EKRANY.sprawy = {
 
     return `
       <h1 class="tytul" tabindex="-1">Sprawy</h1>
-      <p class="podtytul">Sprawdzaj postęp swoich wniosków bez numerów spraw i telefonów do urzędu.</p>
+      <p class="podtytul">Sprawdzaj, na jakim etapie są Twoje wnioski. Nie musisz zapisywać numerów spraw ani dzwonić do urzędu.</p>
 
       <h2 class="sekcja">W toku</h2>
       ${wToku}
@@ -40,7 +40,7 @@ EKRANY.sprawy = {
       ${otrzymane.length ? listaUpowaznien(otrzymane, 'otrzymane') : stanPusty({
         ikona: 'bliscy',
         tytul: 'Nikt Cię jeszcze nie upoważnił.',
-        tresc: 'Gdy ktoś bliski Cię upoważni, zobaczysz tu jego sprawy.'
+        tresc: 'Gdy ktoś bliski Cię upoważni, zobaczysz tu sprawy, w których możesz pomóc.'
       })}`;
   }
 };
