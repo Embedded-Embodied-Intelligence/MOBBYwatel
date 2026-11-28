@@ -989,7 +989,6 @@ test.describe('Z-003/15: ekran zastępczy dla przepływów z kolejnych zadań', 
   // przepływy już zbudowane (800+ w Z-004) mają własne testy; tu zostają tylko te z kolejnych zadań
   const PRZYPADKI = [
     { osoba: 'marta', zakladka: 'start', cel: (p) => p.locator('#ekran [data-akcja=asystent]'), opis: 'pole „Znajdź sprawę lub zapytaj”', h1Przed: 'Dzień dobry, Marto' },
-    { osoba: 'jan', zakladka: 'start', cel: (p) => p.locator('#ekran .karta-sprawy .przycisk.glowny', { hasText: 'Złóż wniosek o nowy dowód' }), opis: '„Złóż wniosek o nowy dowód” (Jan, Start)', h1Przed: 'Dzień dobry, Janie' },
     { osoba: 'kacper', zakladka: 'start', cel: (p) => p.locator('#ekran .karta-sprawy .przycisk.glowny'), opis: '„Zobacz, kto sprawdzał” (Kacper, Start)', h1Przed: 'Dzień dobry, Kacprze' },
     { osoba: 'halina', zakladka: 'start', cel: (p) => p.locator('#ekran .karta-sprawy .przycisk.glowny', { hasText: 'Upoważnij bliską osobę' }), opis: '„Upoważnij bliską osobę” (Halina, Start)', h1Przed: 'Dzień dobry, Halino' },
     { osoba: 'halina', zakladka: 'sprawy', cel: (p) => p.locator('#ekran [data-akcja=start-upowaznienie]'), opis: '„Upoważnij bliską osobę” (Halina, Sprawy)', h1Przed: 'Sprawy' },
@@ -1019,17 +1018,9 @@ test.describe('Z-003/15: ekran zastępczy dla przepływów z kolejnych zadań', 
     });
   }
 
-  test('Jan: „Złóż wniosek o nowy dowód” w szczegółach mDowodu i Halina: „Wyjaśnij prostym językiem” w piśmie → ekran zastępczy, Wróć', async ({ page }) => {
+  test('Halina: „Wyjaśnij prostym językiem” w piśmie → ekran zastępczy, Wróć', async ({ page }) => {
     const z = obserwuj(page);
-    await zaladuj(page, 'jan');
-    await idzZakladka(page, 'dokumenty');
-    await page.locator('#ekran [data-akcja=dokument][data-arg=mdowod]').click();
-    await expect(h1(page)).toHaveText('mDowód');
-    await page.locator('#ekran [data-akcja=start-dowod]').click();
-    await expect(h1(page)).toHaveText(ZASTEPCZY);
-    await page.locator('#ekran button.wstecz').click();
-    await expect(h1(page)).toHaveText('mDowód');
-    await wybierzOsobe(page, 'halina');
+    await zaladuj(page, 'halina');
     await page.locator('#pasek [data-akcja=pisma]').click();
     await page.locator('#ekran [data-akcja=otworz-pismo]').first().click();
     await page.locator('#ekran [data-akcja=wyjasnij-pismo]').click();

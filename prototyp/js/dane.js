@@ -147,9 +147,39 @@ const WNIOSEK_DOWOD = {
   nrWniosku: 'RDO/1261/2026/31904',
   urzad: 'Urząd Miasta Krakowa', urzadKrotko: 'UM Kraków',
   adresUrzedu: 'al. Powstania Warszawskiego 10, Kraków', stanowisko: 'stanowisko 4',
-  wizyta: { data: '02.12.2026', godzina: '09:20', dzienTygodnia: 'środa' },
+  wizyta: { urzad: 'powstania', data: '02.12.2026', godzina: '09:20' },
   terminOstateczny: '28.12.2026',
-  koszt: 0
+  koszt: 0,
+  kodPuk: true
+};
+
+/* punkty Urzędu Miasta Krakowa, w których złożysz odciski palców (przepływ 4) */
+const URZEDY_DOWOD = [
+  { id: 'powstania', nazwa: 'Urząd Miasta Krakowa', adres: 'al. Powstania Warszawskiego 10', stanowisko: 'stanowisko 4' },
+  { id: 'zgody', nazwa: 'Urząd Miasta Krakowa', adres: 'os. Zgody 2', stanowisko: 'stanowisko 2' },
+  { id: 'wielicka', nazwa: 'Urząd Miasta Krakowa', adres: 'ul. Wielicka 28a', stanowisko: 'stanowisko 1' }
+];
+
+/* wolne godziny na wizytę (ok. 5 minut); pusty dzień pokazuje stan „brak wolnych godzin online” */
+const WOLNE_TERMINY = {
+  powstania: [
+    { data: '02.12.2026', godziny: ['09:20', '10:05', '13:40'] },
+    { data: '03.12.2026', godziny: ['08:15', '11:30'] },
+    { data: '04.12.2026', godziny: [] },
+    { data: '07.12.2026', godziny: ['09:00', '12:20', '14:45'] }
+  ],
+  zgody: [
+    { data: '02.12.2026', godziny: ['11:10'] },
+    { data: '03.12.2026', godziny: [] },
+    { data: '04.12.2026', godziny: ['08:40', '10:25'] },
+    { data: '07.12.2026', godziny: ['13:15'] }
+  ],
+  wielicka: [
+    { data: '02.12.2026', godziny: [] },
+    { data: '03.12.2026', godziny: ['09:50', '12:05'] },
+    { data: '04.12.2026', godziny: ['10:30'] },
+    { data: '07.12.2026', godziny: ['08:20', '11:45'] }
+  ]
 };
 
 /* Upoważnienie rodzinne (Halina → Ewa, przepływ 2) */

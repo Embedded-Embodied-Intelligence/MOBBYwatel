@@ -19,7 +19,7 @@ const atrapaDom = {
   CSS: { escape: (s) => s }, NodeFilter: { SHOW_TEXT: 4 }, matchMedia: () => ({ matches: false })
 };
 
-const D = zaladuj(['dane.js'], ['DATA_POKAZU', 'OSOBY', 'KOLEJNOSC_OSOB', 'ZOFIA', 'SWIADCZENIE_800', 'WNIOSEK_DOWOD',
+const D = zaladuj(['dane.js'], ['DATA_POKAZU', 'OSOBY', 'KOLEJNOSC_OSOB', 'ZOFIA', 'SWIADCZENIE_800', 'WNIOSEK_DOWOD', 'URZEDY_DOWOD', 'WOLNE_TERMINY',
   'UPOWAZNIENIE', 'DZIENNIK_DOSTEPU', 'NR_ZGLOSZENIA_UODO', 'dniOdPokazu', 'wyrownanie800']);
 
 /* ---------- algorytmy sum kontrolnych ---------- */
@@ -145,7 +145,15 @@ test('dowód Jana: wygasa 15.01.2027, za 48 dni; wizyta śr. 02.12.2026 09:20; t
   const dowod = D.OSOBY.jan.dokumenty.find((d) => d.rodzaj === 'mdowod');
   assert.equal(D.dniOdPokazu(dowod.waznyDo), 48);
   const w = D.WNIOSEK_DOWOD;
-  assert.deepEqual([w.wizyta.data, w.wizyta.godzina, w.wizyta.dzienTygodnia], ['02.12.2026', '09:20', 'środa']);
+  assert.deepEqual([w.wizyta.urzad, w.wizyta.data, w.wizyta.godzina], ['powstania', '02.12.2026', '09:20']);
+  // domyślna wizyta jest wśród wolnych terminów urzędu; każdy termin mieści się w 30 dniach
+  const domyslny = D.WOLNE_TERMINY.powstania.find((t) => t.data === w.wizyta.data);
+  assert.ok(domyslny.godziny.includes(w.wizyta.godzina));
+  for (const terminy of Object.values(D.WOLNE_TERMINY)) {
+    for (const t of terminy) assert.ok(D.dniOdPokazu(t.data) > 0 && D.dniOdPokazu(t.data) <= 30, t.data);
+  }
+  assert.deepEqual(Array.from(D.URZEDY_DOWOD).map((u) => u.id).sort(), Object.keys(D.WOLNE_TERMINY).sort());
+  assert.equal(D.URZEDY_DOWOD[0].adres, 'al. Powstania Warszawskiego 10');
   assert.equal(new Date(Date.UTC(2026, 11, 2)).getUTCDay(), 3);
   assert.equal(D.dniOdPokazu(w.terminOstateczny), 30);
   assert.equal(w.nrWniosku, 'RDO/1261/2026/31904');

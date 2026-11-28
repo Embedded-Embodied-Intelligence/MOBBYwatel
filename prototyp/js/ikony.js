@@ -46,6 +46,7 @@ const IKONY = {
   pobierz: '<path d="M12 4.5v10M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/>',
   karta: '<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/>',
   ptaszek: '<path d="m5.5 12.5 4.2 4.2 8.8-9.2"/>',
+  obraz: '<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="9.5" r="1.8"/><path d="m4 17 5-5 3.5 3.5L15 13l5 4.5"/>',
   kropka: '<circle cx="12" cy="12" r="4"/>',
   faceid: '<path d="M4 8.5V6.5a2.5 2.5 0 0 1 2.5-2.5h2M15.5 4h2A2.5 2.5 0 0 1 20 6.5v2M20 15.5v2a2.5 2.5 0 0 1-2.5 2.5h-2M8.5 20h-2A2.5 2.5 0 0 1 4 17.5v-2"/><path d="M9 9.5v1.5M15 9.5v1.5M12 9.5v4h-1M9.5 16c1.4 1.1 3.6 1.1 5 0"/>',
   wiecej: '<circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/>'

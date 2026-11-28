@@ -58,7 +58,7 @@ EKRANY.dokument = {
     if (!dok) return EKRANY.brak.render();
     const { zrodlo, wiersze } = daneDokumentu(dok, os);
     const st = statusDokumentu(dok);
-    const ostrzezenie = dok.rodzaj === 'mdowod' && st.typ === 'uwaga' && os.id === 'jan' ? `
+    const ostrzezenie = dok.rodzaj === 'mdowod' && st.typ === 'uwaga' && os.id === 'jan' && Stan.dane.wniosekDowod.status !== 'wyslany' ? `
       <div class="karta karta-sprawy uwaga odstep-gora">
         <span class="rodzaj"><span class="kolko">${ikona('uwaga')}</span>Ważny termin</span>
         <h3>Czas na nowy dowód osobisty</h3>

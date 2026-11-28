@@ -35,7 +35,7 @@ Punkty kontrolne (**PK**) to miejsca, w których koordynator powinien zrobić pr
 - **Gotowe gdy:** wszystkie checkboxy P1 przechodzą w teście e2e.
 
 ### Z-005 P4: wymiana dowodu (Jan)
-- **Status:** DO ZROBIENIA
+- **Status:** W TOKU
 - **Zakres:** SPEC 7/P4, AUDYT B2 ekrany 4.1–4.4, plik .ics generowany lokalnie, przełącznik „Pokaż: po wizycie”.
 
 ### Z-006 P3: dziennik dostępu + kod 18+ (Kacper)

@@ -529,3 +529,55 @@ p { margin: 0 0 var(--s3); }
 .przelacznik-tor::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #FFFFFF; transition: transform var(--motion) var(--ease); }
 .przelacznik[aria-pressed="true"] .przelacznik-tor { background: #0052A5; }
 .przelacznik[aria-pressed="true"] .przelacznik-tor::after { transform: translateX(16px); }
+
+/* ---------- wniosek o dowód: kroki, zdjęcie, wizyta ---------- */
+.karta-tytul .kolko.numer { font-size: var(--fs-body); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; }
+.krok:focus { outline: none; }
+.zdjecie-wiersz { display: flex; align-items: flex-start; gap: var(--s4); margin-bottom: var(--s3); }
+.zdjecie-wiersz p { margin: var(--s2) 0 0; }
+.zdjecie-dowod {
+  position: relative; flex: none; display: grid; place-items: end center; width: 84px; height: 105px; overflow: hidden;
+  border-radius: 6px; background: linear-gradient(180deg, #EEF2F7, #DCE3EC); color: #6B7A90; box-shadow: inset 0 0 0 1px var(--border-subtle);
+}
+.zdjecie-dowod .sylwetka { width: 84px; height: 105px; background: none; color: inherit; border-radius: 0; }
+.zdjecie-dowod .sylwetka svg { width: 72px; height: 90px; }
+.zdjecie-dowod .cien { position: absolute; inset: 0; background: linear-gradient(100deg, transparent 45%, rgba(17, 24, 39, .55) 62%); opacity: 0; }
+.zdjecie-dowod.z-cieniem .cien { opacity: 1; }
+.kryteria { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s1); font-weight: var(--fw-label); }
+.kryteria li { display: flex; align-items: flex-start; }
+.kryteria .ik-mala { flex: none; margin-top: 3px; }
+.wynik-zdjecia { display: flex; align-items: center; font-weight: var(--fw-strong); }
+.zdjecie-wiersz + .blad-blok { margin-bottom: var(--s3); }
+.wizyta { display: flex; gap: var(--s3); margin: 0 0 var(--s3); padding: var(--s3); border-radius: var(--radius); background: var(--bg-canvas); border: var(--surface-border); }
+.wizyta .kolko { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--primary-tint); color: var(--primary); }
+.wizyta p { margin: 0; }
+.wizyta .wizyta-termin { font-weight: var(--fw-strong); }
+.uwaga-blok { display: flex; gap: var(--s3); padding: var(--s4); border-radius: var(--radius); background: var(--warning-tint); box-shadow: inset 0 0 0 1.5px var(--warning); color: var(--text-primary); }
+.uwaga-blok .kolko { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--bg-surface); color: var(--warning); }
+.uwaga-blok p { margin: 0; font-weight: var(--fw-label); }
+
+/* wybór urzędu, dnia i godziny */
+.wybor-lista { display: flex; flex-direction: column; gap: var(--target-gap); }
+.opcja {
+  display: flex; align-items: center; gap: var(--s3); width: 100%; min-height: calc(var(--target) + var(--s2)); padding: var(--s2) var(--s4);
+  border-radius: var(--radius); background: var(--bg-surface); box-shadow: inset 0 0 0 1.5px var(--border-control); text-align: left;
+}
+.opcja .tekst b { display: block; font-weight: var(--fw-strong); }
+.opcja .tekst small { display: block; font-size: var(--fs-label); color: var(--text-secondary); }
+.znacznik-opcji { flex: none; width: 24px; height: 24px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--border-control); }
+.opcja[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--primary); background: var(--primary-tint); }
+.opcja[aria-pressed="true"] .znacznik-opcji { box-shadow: inset 0 0 0 7px var(--primary); }
+.dni { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s2); }
+.dzien {
+  display: flex; flex-direction: column; align-items: center; gap: 0; min-height: calc(var(--target) * 2); padding: var(--s2) var(--s1);
+  border-radius: var(--radius); background: var(--bg-surface); box-shadow: inset 0 0 0 1.5px var(--border-control);
+  font-size: var(--fs-label); line-height: 1.3; text-align: center;
+}
+.dzien b { font-size: var(--fs-h2); line-height: 1.2; }
+.dzien small { margin-top: 2px; color: var(--text-secondary); font-size: var(--fs-label); }
+.dzien[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); box-shadow: none; }
+.dzien[aria-pressed="true"] small { color: var(--on-primary); }
+.godziny { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--target-gap); }
+.godziny .przycisk { padding-left: var(--s2); padding-right: var(--s2); font-variant-numeric: tabular-nums; }
+[data-mode="prosciej"] .opcja, [data-mode="prosciej"] .dzien { box-shadow: inset 0 0 0 2px var(--border-control); }
+[data-mode="prosciej"] .dni { grid-template-columns: repeat(2, minmax(0, 1fr)); }

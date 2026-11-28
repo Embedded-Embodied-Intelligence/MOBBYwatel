@@ -34,17 +34,7 @@ function kartyNaStart(osoba, s) {
     });
   }
 
-  if (osoba.id === 'jan') {
-    const dowod = osoba.dokumenty.find((d) => d.id === 'mdowod');
-    const dni = dniOdPokazu(dowod.waznyDo);
-    karty.push({
-      id: 'dowod', ton: 'uwaga', ikona: 'zegar', rodzaj: 'Ważny termin',
-      tytul: `Twój dowód osobisty wygasa za ${dniSlownie(dni)}`,
-      tresc: `Dokument ${dowod.dowodOsobisty} straci ważność ${dataSlownie(dowod.waznyDo)} Wniosek złożysz tutaj w 2 minuty — Twoje dane są już wpisane.`,
-      licznik: `${zostalo(dni)} · do ${dowod.waznyDo}`,
-      przycisk: { tekst: 'Złóż wniosek o nowy dowód', akcja: 'start-dowod' }
-    });
-  }
+  karty.push(...kartyStartDowod(osoba, s));
 
   return karty.slice(0, Stan.prosciej() ? 2 : 3);
 }
