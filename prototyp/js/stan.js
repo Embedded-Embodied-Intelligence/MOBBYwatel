@@ -18,6 +18,8 @@ const Stan = (() => {
       ukryteKarty: {},                 // { marta: ['800plus'] }
       sprawy: [],                      // sprawy w toku (800+, dowód)
       wniosek800: 'gotowy',            // gotowy | wyslany
+      konto800: null,                  // IBAN zmieniony we wniosku (domyślnie konto Marty)
+      demo: {},                        // przełączniki z Panelu pokazu, np. { bladZus: true }
       wniosekDowod: { status: 'brak', wizyta: { ...WNIOSEK_DOWOD.wizyta }, poWizycie: false },
       upowaznienie: null,              // { od, dla, zakres[], do, status, dziennik[] }
       dzialamWImieniu: null,           // 'halina', gdy Ewa działa w imieniu mamy

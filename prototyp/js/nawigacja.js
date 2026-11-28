@@ -3,6 +3,10 @@
 
 const EKRANY = {};
 const AKCJE = {};
+/* przełączniki stanów demo w Panelu pokazu; przepływy dopisują: (osoba) => HTML albo '' */
+const KONTROLKI_POKAZU = [];
+/* sprawy w toku: id → { ikona, tytul, etap(sprawa), numer, urzad, etapy(sprawa) } (dopisują przepływy) */
+const DEFINICJE_SPRAW = {};
 
 const ZAKLADKI = [
   { id: 'start', nazwa: 'Start', ikona: 'start' },
@@ -39,6 +43,12 @@ const Nav = (() => {
     /* zamiana bieżącego ekranu (kroki przepływu, po których nie wracamy) */
     zastap(ekran, param = {}) {
       stos()[stos().length - 1] = { ekran, param };
+      App.render({ fokus: 'tytul' });
+    },
+
+    /* ekran po wysłaniu wniosku: Wróć prowadzi na początek zakładki, nie z powrotem do formularza */
+    poWyslaniu(ekran, param = {}) {
+      stosy[zakladka] = [{ ekran: zakladka, param: {} }, { ekran, param }];
       App.render({ fokus: 'tytul' });
     },
 

@@ -1,7 +1,7 @@
 /* Sprawy: sprawy w toku (oś czasu w szczegółach) oraz „Bliscy i upoważnienia” (nadane i otrzymane). */
 
 function sprawyOsoby(osobaId) {
-  return Stan.dane.sprawy.filter((s) => s.osoba === osobaId);
+  return Stan.dane.sprawy.filter((s) => s.osoba === osobaId && DEFINICJE_SPRAW[s.id]);
 }
 
 EKRANY.sprawy = {
@@ -13,9 +13,12 @@ EKRANY.sprawy = {
     const otrzymane = Stan.dane.upowaznienie && Stan.dane.upowaznienie.dla === os.id ? [Stan.dane.upowaznienie] : [];
 
     const wToku = sprawy.length
-      ? `<ul class="lista">${sprawy.map((sp) => `<li><button class="wiersz" data-akcja="otworz-sprawe" data-arg="${sp.id}">
-          <span class="kolko">${ikona(sp.ikona)}</span>
-          <span class="tekst"><b>${esc(sp.tytul)}</b><small>${esc(sp.etap)}</small></span>${ikona('dalej')}</button></li>`).join('')}</ul>`
+      ? `<ul class="lista">${sprawy.map((sp) => {
+          const def = DEFINICJE_SPRAW[sp.id];
+          return `<li><button class="wiersz" data-akcja="otworz-sprawe" data-arg="${sp.id}">
+            <span class="kolko">${ikona(def.ikona)}</span>
+            <span class="tekst"><b>${esc(def.tytul)}</b><small>${ikona('zegar', 'ik-mala')}Teraz: ${esc(def.etap(sp))}</small></span>${ikona('dalej')}</button></li>`;
+        }).join('')}</ul>`
       : stanPusty({ ikona: 'sprawy', tytul: 'Nie masz jeszcze spraw w toku.', tresc: 'Gdy wyślesz wniosek, zobaczysz tu, na jakim jest etapie.' });
 
     const upowaznijPrzycisk = os.id === 'halina'
@@ -44,6 +47,26 @@ EKRANY.sprawy = {
       })}`;
   }
 };
+
+/* ---------- szczegóły sprawy: numer, urząd, oś czasu (bez wpisywania numeru wniosku) ---------- */
+EKRANY.sprawa = {
+  tytul: ({ id }) => DEFINICJE_SPRAW[id]?.tytul || 'Sprawa',
+  render({ id }) {
+    const def = DEFINICJE_SPRAW[id];
+    const sp = Stan.dane.sprawy.find((x) => x.id === id && x.osoba === Stan.dane.osoba);
+    if (!def || !sp) return EKRANY.brak.render();
+    return `
+      <h1 class="tytul" tabindex="-1">${esc(def.tytul)}</h1>
+      <p class="podtytul">${status('info', `Teraz: ${esc(def.etap(sp))}`)}</p>
+      <div class="karta">${listaDanych([['Urząd', def.urzad], ['Numer sprawy', def.numer], ['Wysłano', sp.wyslano]])}</div>
+      <h2 class="sekcja">Postęp sprawy</h2>
+      <div class="karta">${osCzasu(def.etapy(sp))}</div>
+      ${def.dodatki ? def.dodatki(sp) : ''}`;
+  }
+};
+
+/* z karty na Start: sprawa otwiera się w zakładce Sprawy (Wróć prowadzi do listy spraw) */
+AKCJE['otworz-sprawe'] = (id) => Nav.idz('sprawa', { id }, { zakladka: 'sprawy' });
 
 /* lista upowaznień: szczegóły i dziennik buduje przepływ 2 (Z-007) */
 function listaUpowaznien(lista, rodzaj) {

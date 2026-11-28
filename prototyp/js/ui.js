@@ -78,10 +78,11 @@ function statusDokumentu(dok) {
 }
 
 /* ---------- karta sprawy (Start): jeden główny przycisk z czasownikiem, opcjonalnie jeden link ---------- */
-function kartaSprawy({ id, ton = 'info', ikona: ik, rodzaj, tytul, tresc, licznik, przycisk, link }) {
+function kartaSprawy({ id, ton = 'info', ikona: ik, rodzaj, tytul, tresc, licznik, stan, przycisk, link }) {
   return `<article class="karta karta-sprawy ${ton}" aria-labelledby="sprawa-${id}">
     <span class="rodzaj"><span class="kolko">${ikona(ik)}</span>${esc(rodzaj)}</span>
     <h3 id="sprawa-${id}">${tytul}</h3>
+    ${stan ? `<p class="stan-sprawy">${status(stan.typ, stan.tekst)}</p>` : ''}
     <p>${tresc}</p>
     ${licznik ? `<span class="licznik">${ikona('zegar')}<span>${licznik}</span></span>` : ''}
     <button class="przycisk glowny" data-akcja="${przycisk.akcja}"${przycisk.arg ? ` data-arg="${esc(przycisk.arg)}"` : ''}>${esc(przycisk.tekst)}</button>
@@ -278,4 +279,143 @@ const komunikat = (() => {
       }, 4500);
     }, 60);
   };
+})();
+
+/* ---------- potwierdzenie przed wysłaniem: Odbiorca / Kanał / Przekazywane dane / Skutek ---------- */
+function potwierdzenie({ odbiorca, kanal, dane, skutek }) {
+  const wiersz = (ik, etykieta, tresc) => `<div class="potw-wiersz">
+      <span class="kolko">${ikona(ik)}</span>
+      <div><h3>${etykieta}</h3>${tresc}</div>
+    </div>`;
+  return `<section class="karta potwierdzenie" aria-label="Co wyślesz">
+    ${wiersz('urzad', 'Odbiorca', `<p>${odbiorca}</p>`)}
+    ${wiersz('klodka', 'Kanał', `<p>${kanal}</p>`)}
+    ${wiersz('rejestr', 'Przekazywane dane', `<ul>${dane.map((d) => `<li>${d}</li>`).join('')}</ul>`)}
+    ${wiersz('ok', 'Skutek', `<p>${skutek}</p>`)}
+  </section>`;
+}
+
+/* ---------- oś czasu sprawy: etap = { tytul, stan: gotowe|trwa|czeka, opis, akcja? } ---------- */
+const STAN_ETAPU = {
+  gotowe: { ikona: 'ok', tekst: 'Gotowe', ton: 'ok' },
+  trwa: { ikona: 'zegar', tekst: 'Trwa', ton: 'info' },
+  czeka: { ikona: 'kropka', tekst: 'Czeka', ton: 'neutralny' }
+};
+
+function osCzasu(etapy) {
+  return `<ol class="os-czasu">${etapy.map((e, i) => {
+    const st = STAN_ETAPU[e.stan];
+    return `<li class="etap ${e.stan}">
+      <span class="znacznik" aria-hidden="true">${ikona(st.ikona)}</span>
+      <div class="etap-tresc">
+        <h3><span class="niewidoczne">Etap ${i + 1} z ${etapy.length}: </span>${e.tytul}</h3>
+        ${status(st.ton, st.tekst)}
+        ${e.opis ? `<p>${e.opis}</p>` : ''}
+        ${e.akcja || ''}
+      </div>
+    </li>`;
+  }).join('')}</ol>`;
+}
+
+/* ---------- baner sukcesu na górze ekranu po wysłaniu ---------- */
+function banerSukcesu({ tytul, tresc }) {
+  return `<div class="baner-sukcesu">
+    <span class="kolko-duze" aria-hidden="true">${ikona('ok')}</span>
+    <h1 class="tytul" tabindex="-1">${tytul}</h1>
+    ${tresc ? `<p>${tresc}</p>` : ''}
+  </div>`;
+}
+
+/* ---------- komunikat o błędzie w treści ekranu (ikona + tekst + kolor) ---------- */
+function bladBlok({ tytul, tresc, akcja = '' }) {
+  return `<div class="blad-blok" role="alert">
+    <span class="kolko" aria-hidden="true">${ikona('blad')}</span>
+    <div><p class="blad-tytul">${tytul}</p>${tresc ? `<p>${tresc}</p>` : ''}${akcja}</div>
+  </div>`;
+}
+
+/* ---------- formularze: błąd pola (aria-invalid + aria-describedby) ---------- */
+function bladPola(id, tekst) {
+  return tekst ? `<p class="blad-pola" id="${id}-blad">${ikona('blad', 'ik-mala')}${esc(tekst)}</p>` : '';
+}
+const atrybutyBledu = (id, tekst) => (tekst ? ` aria-invalid="true" aria-describedby="${id}-blad"` : '');
+
+/* IBAN PL: 26 cyfr, kontrola modulo 97 (PL = 25 21) */
+function sprawdzIban(wpisany) {
+  const cyfry = String(wpisany).replace(/[\s-]/g, '').replace(/^PL/i, '');
+  if (!cyfry) return { blad: 'Wpisz numer konta. Ma 26 cyfr.' };
+  if (/\D/.test(cyfry)) return { blad: 'Numer konta ma tylko cyfry. Usuń litery i inne znaki.' };
+  if (cyfry.length < 26) return { blad: 'Ten numer konta jest niepełny. Wpisz 26 cyfr bez spacji.' };
+  if (cyfry.length > 26) return { blad: 'Ten numer konta ma za dużo cyfr. Wpisz 26 cyfr.' };
+  const przestawione = `${cyfry.slice(2)}2521${cyfry.slice(0, 2)}`;
+  let reszta = 0;
+  for (const c of przestawione) reszta = (reszta * 10 + Number(c)) % 97;
+  if (reszta !== 1) return { blad: 'W tym numerze konta jest błąd. Sprawdź cyfry i wpisz go jeszcze raz.' };
+  return { iban: `PL${cyfry}` };
+}
+
+/* ---------- potwierdzenie tożsamości: biometria (animacja ≤ 1,5 s) albo kod PIN ----------
+   Nakładka w ramce telefonu; aplikacja jest w tym czasie nieaktywna (inert). */
+const Weryfikacja = (() => {
+  const krotko = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function biometria(poSukcesie) {
+    const warstwa = $('#weryfikacja');
+    $('#aplikacja').inert = true;
+    warstwa.innerHTML = `<div class="faceid" role="dialog" aria-modal="true" aria-labelledby="faceid-tekst">
+      <div class="faceid-okno">
+        <svg class="faceid-znak" viewBox="0 0 64 64" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path class="ramka" d="M6 20V12a6 6 0 0 1 6-6h8M44 6h8a6 6 0 0 1 6 6v8M58 44v8a6 6 0 0 1-6 6h-8M20 58h-8a6 6 0 0 1-6-6v-8"/>
+          <g class="twarz"><path d="M24 25v4M40 25v4M32 25v10h-3M25 42c4 3.5 10 3.5 14 0"/></g>
+          <path class="ptaszek" d="m20 33 8 8 16-17"/>
+        </svg>
+        <p id="faceid-tekst" tabindex="-1">Patrz na ekran</p>
+      </div>
+    </div>`;
+    $('#faceid-tekst').focus({ preventScroll: true });
+    oglos('Sprawdzamy Twoją twarz.');
+    const [t1, t2] = krotko() ? [150, 450] : [850, 1400];
+    setTimeout(() => {
+      warstwa.querySelector('.faceid')?.classList.add('gotowe');
+      const t = $('#faceid-tekst');
+      if (t) t.textContent = 'Potwierdzone';
+      oglos('Potwierdzone.');
+    }, t1);
+    setTimeout(() => { zamknij(); poSukcesie(); }, t2);
+  }
+
+  function zamknij() {
+    $('#weryfikacja').innerHTML = '';
+    $('#aplikacja').inert = false;
+  }
+
+  /* kod PIN w arkuszu; w pokazie każdy kod z 4–8 cyfr jest poprawny */
+  let bladPinu = '';
+  function pin({ przycisk, poSukcesie }) {
+    bladPinu = '';
+    AKCJE['pin-zatwierdz'] = (arg, form) => {
+      const wartosc = form.querySelector('input').value.trim();
+      if (!/^\d{4,8}$/.test(wartosc)) {
+        bladPinu = 'Kod PIN ma od 4 do 8 cyfr. Wpisz go jeszcze raz.';
+        Arkusz.odswiez();
+        $('#pin')?.focus();
+        return;
+      }
+      Arkusz.zamknij();
+      poSukcesie();
+    };
+    Arkusz.otworz({
+      tytul: 'Wpisz kod PIN',
+      tresc: () => `
+        <form data-formularz="pin-zatwierdz" novalidate>
+          <label class="etykieta" for="pin">Kod PIN do aplikacji</label>
+          <input class="pole" id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8"${atrybutyBledu('pin', bladPinu)}>
+          ${bladPola('pin', bladPinu)}
+          <p class="drugorzedny-tekst odstep-gora-maly">To ten sam kod, którym otwierasz aplikację.</p>
+          <button class="przycisk glowny odstep-gora" type="submit">${esc(przycisk)}</button>
+        </form>`
+    });
+  }
+
+  return { biometria, pin };
 })();

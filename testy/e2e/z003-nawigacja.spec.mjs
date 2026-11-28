@@ -986,9 +986,8 @@ test.describe('Z-003/14: fokus widoczny, jeden h1', () => {
 /* 15. Przyciski przepływów z kolejnych zadań → ekran zastępczy             */
 /* ======================================================================= */
 test.describe('Z-003/15: ekran zastępczy dla przepływów z kolejnych zadań', () => {
+  // przepływy już zbudowane (800+ w Z-004) mają własne testy; tu zostają tylko te z kolejnych zadań
   const PRZYPADKI = [
-    { osoba: 'marta', zakladka: 'start', cel: (p) => p.locator('#ekran .karta-sprawy .przycisk.glowny', { hasText: 'Sprawdź i potwierdź' }), opis: '„Sprawdź i potwierdź” (Marta)', h1Przed: 'Dzień dobry, Marto' },
-    { osoba: 'marta', zakladka: 'start', cel: (p) => p.locator('#ekran .karta-sprawy .link', { hasText: 'Nie chcę składać wniosku teraz' }), opis: '„Nie chcę składać wniosku teraz” (Marta)', h1Przed: 'Dzień dobry, Marto' },
     { osoba: 'marta', zakladka: 'start', cel: (p) => p.locator('#ekran [data-akcja=asystent]'), opis: 'pole „Znajdź sprawę lub zapytaj”', h1Przed: 'Dzień dobry, Marto' },
     { osoba: 'jan', zakladka: 'start', cel: (p) => p.locator('#ekran .karta-sprawy .przycisk.glowny', { hasText: 'Złóż wniosek o nowy dowód' }), opis: '„Złóż wniosek o nowy dowód” (Jan, Start)', h1Przed: 'Dzień dobry, Janie' },
     { osoba: 'kacper', zakladka: 'start', cel: (p) => p.locator('#ekran .karta-sprawy .przycisk.glowny'), opis: '„Zobacz, kto sprawdzał” (Kacper, Start)', h1Przed: 'Dzień dobry, Kacprze' },

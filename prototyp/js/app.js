@@ -62,10 +62,7 @@ function renderNawigacja() {
     </button>`).join('');
 }
 
-/* ---------- Panel pokazu: na desktopie obok ramki, na telefonie w arkuszu otwieranym awatarem (D-14) ----------
-   Przełączniki stanów demo dopisują przepływy: KONTROLKI_POKAZU.push((osoba) => HTML lub ''). */
-const KONTROLKI_POKAZU = [];
-
+/* ---------- Panel pokazu: na desktopie obok ramki, na telefonie w arkuszu otwieranym awatarem (D-14) ---------- */
 function kontrolkiPokazu() {
   return KONTROLKI_POKAZU.map((fn) => fn(Stan.osoba())).filter(Boolean).join('');
 }
@@ -168,7 +165,7 @@ AKCJE['wszystkie-dokumenty'] = () => Nav.doPoczatku('dokumenty');
 document.addEventListener('click', (e) => {
   const el = e.target.closest('[data-akcja]');
   if (!el || !($('#telefon').contains(el) || $('#panel-pokazu').contains(el))) return;
-  e.preventDefault();
+  if (!el.matches('input')) e.preventDefault();   /* pole wyboru musi się zaznaczyć */
   if (el.getAttribute('aria-disabled') === 'true') return;
   const akcja = AKCJE[el.dataset.akcja];
   /* nic nie może być martwym kliknięciem: usługi spoza pokazu dostają uczciwy ekran */

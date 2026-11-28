@@ -3,19 +3,8 @@
 /* karty spraw osoby, wyliczone ze stanu; kolejność = ważność */
 function kartyNaStart(osoba, s) {
   const karty = [];
-  const ukryte = s.ukryteKarty[osoba.id] || [];
 
-  if (osoba.id === 'marta' && !ukryte.includes('800plus')) {
-    const dni = dniOdPokazu(SWIADCZENIE_800.terminWyrownania);
-    karty.push({
-      id: '800plus', ton: 'info', ikona: 'swiadczenie', rodzaj: 'Nowe świadczenie',
-      tytul: '800+ dla Zofii — gotowe do wysłania',
-      tresc: `Urząd Stanu Cywilnego nadał Zofii numer PESEL. ZUS może wypłacać Ci 800 zł miesięcznie. Potwierdź wniosek do ${dataSlownie(SWIADCZENIE_800.terminWyrownania)}, aby dostać wyrównanie od dnia narodzin.`,
-      licznik: `${zostalo(dni)} · do ${SWIADCZENIE_800.terminWyrownania}`,
-      przycisk: { tekst: 'Sprawdź i potwierdź', akcja: 'start-800' },
-      link: { tekst: 'Nie chcę składać wniosku teraz', akcja: 'ukryj-800' }
-    });
-  }
+  karty.push(...kartyStart800(osoba, s));
 
   if (osoba.id === 'halina') {
     karty.push({
@@ -77,7 +66,8 @@ EKRANY.start = {
       <h2 class="sekcja" id="do-zalatwienia">Do załatwienia${karty.length ? `<span class="dopisek">${odmiana(karty.length, 'sprawa', 'sprawy', 'spraw')}</span>` : ''}</h2>
       ${karty.length
         ? `<div class="karty">${karty.map(kartaSprawy).join('')}</div>`
-        : stanPusty({ ikona: 'ok', ton: 'ok', tytul: 'Wszystkie Twoje sprawy są załatwione.', tresc: 'Gdy pojawi się ważny termin lub świadczenie, zobaczysz je tutaj.' })}
+        : ukryteNaStart(os, s) ? '' : stanPusty({ ikona: 'ok', ton: 'ok', tytul: 'Wszystkie Twoje sprawy są załatwione.', tresc: 'Gdy pojawi się ważny termin lub świadczenie, zobaczysz je tutaj.' })}
+      ${ukryteNaStart(os, s)}
 
       <h2 class="sekcja">Twoje dokumenty<button class="link" data-akcja="wszystkie-dokumenty">Zobacz wszystkie</button></h2>
       <ul class="lista">${dokumenty.map((d) => {
