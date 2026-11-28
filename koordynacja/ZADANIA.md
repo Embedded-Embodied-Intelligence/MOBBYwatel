@@ -21,7 +21,7 @@ Punkty kontrolne (**PK**) to miejsca, w których koordynator powinien zrobić pr
   oraz liczniki 76 i 48 dni i kwotę 506,70 zł.
 
 ### Z-003 Nawigacja, Start, przełącznik persony, tryb „Prościej” — **PK1**
-- **Status:** DO POPRAWY
+- **Status:** W TOKU
 - **Notatka:** poprawki P1–P3 w `uwagi/003-Z-003.md`
 - **Zakres:** SPEC rozdz. 6: dolna nawigacja 4 zakładek, górny pasek, puste-ale-ładne szkielety Dokumenty/Sprawy/Prywatność,
   Start z sekcją *Do załatwienia* (karty z danych), Dokumenty z *Uporządkuj* (W górę / W dół, aria-live), przełącznik „Prościej”,
