@@ -80,6 +80,5 @@ EKRANY.brak = {
   tytul: () => 'Usługa poza pokazem',
   render: () => `
     <h1 class="tytul" tabindex="-1">Ta usługa nie jest częścią pokazu</h1>
-    <p class="podtytul">W prawdziwej aplikacji znajdziesz ją w tym miejscu. Wróć i wybierz inną sprawę.</p>
-    <button class="przycisk drugi" data-akcja="wstecz">${ikona('wstecz')}Wróć</button>`
+    <p class="podtytul">W prawdziwej aplikacji znajdziesz ją w tym miejscu. Wróć i wybierz inną sprawę.</p>`
 };

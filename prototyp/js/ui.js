@@ -40,6 +40,12 @@ function odmiana(n, jeden, kilka, wiele) {
   return `${n} ${slowo}`;
 }
 const dniSlownie = (n) => odmiana(n, 'dzień', 'dni', 'dni');
+/* „Został 1 dzień”, „Zostały 3 dni”, „Zostało 76 dni” */
+function zostalo(n) {
+  const r10 = n % 10, r100 = n % 100;
+  const czasownik = n === 1 ? 'Został' : (r10 >= 2 && r10 <= 4 && (r100 < 12 || r100 > 14)) ? 'Zostały' : 'Zostało';
+  return `${czasownik} ${dniSlownie(n)}`;
+}
 const latSlownie = (n) => odmiana(n, 'rok', 'lata', 'lat');
 
 /* forma zależna od płci osoby: rodz(osoba, 'upoważniłaś', 'upoważniłeś') */
@@ -84,8 +90,8 @@ function kartaSprawy({ id, ton = 'info', ikona: ik, rodzaj, tytul, tresc, liczni
 }
 
 /* stan pusty: ikona, zdanie, opcjonalnie akcja */
-function stanPusty({ ikona: ik = 'ok', tytul, tresc = '', akcja = '' }) {
-  return `<div class="karta stan-pusty">
+function stanPusty({ ikona: ik = 'info', ton = '', tytul, tresc = '', akcja = '' }) {
+  return `<div class="karta stan-pusty${ton ? ` ${ton}` : ''}">
     <span class="kolko">${ikona(ik)}</span>
     <p class="stan-pusty-tytul">${tytul}</p>
     ${tresc ? `<p class="drugorzedny-tekst">${tresc}</p>` : ''}
@@ -154,11 +160,17 @@ function dokumentyOsoby(osoba) {
   return kolejnosc.map((id) => osoba.dokumenty.find((d) => d.id === id)).filter(Boolean);
 }
 
-/* twarde spacje po jednoliterowych słowach („w”, „z”, „i”…), żeby nie zostawały na końcu wiersza */
+/* twarde spacje, żeby nie rozdzielać na końcu wiersza: jednoliterowych słów („w”, „z”, „i”…),
+   liczby i słowa po niej („2 minuty”) oraz serii i numeru dokumentu („CDJ 889540”) */
 function twardeSpacje(korzen) {
   const chodzik = document.createTreeWalker(korzen, NodeFilter.SHOW_TEXT);
   for (let w = chodzik.nextNode(); w; w = chodzik.nextNode()) {
-    if (/(^|\s)[aiouwzAIOUWZ] /.test(w.nodeValue)) w.nodeValue = w.nodeValue.replace(/(^|\s)([aiouwzAIOUWZ]) /g, '$1$2\u00a0');
+    const przed = w.nodeValue;
+    const po = przed
+      .replace(/(^|\s)([aiouwzAIOUWZ]) /g, '$1$2\u00a0')
+      .replace(/(\d) (?=\p{L})/gu, '$1\u00a0')
+      .replace(/\b([A-Z]{3}) (?=\d{6}\b)/g, '$1\u00a0');
+    if (po !== przed) w.nodeValue = po;
   }
 }
 
@@ -183,10 +195,10 @@ const Arkusz = (() => {
     const przewiniecie = pierwszy ? 0 : ($('.arkusz-tresc', warstwy)?.scrollTop || 0);
     warstwy.innerHTML = `<div class="warstwa${pierwszy ? '' : ' ustalona'}">
       <div class="zaslona" data-akcja="zamknij-arkusz"></div>
-      <div class="arkusz" role="dialog" aria-modal="true" aria-labelledby="arkusz-tytul">
+      <div class="arkusz" role="dialog" aria-modal="true" aria-labelledby="arkusz-nazwa">
         <div class="uchwyt" aria-hidden="true"></div>
         <div class="arkusz-naglowek">
-          <h2 id="arkusz-tytul" tabindex="-1">${biezacy.dopisek ? `<span class="dopisek">${esc(biezacy.dopisek)}</span>` : ''}${esc(biezacy.tytul)}</h2>
+          <h2 id="arkusz-tytul" tabindex="-1">${biezacy.dopisek ? `<span class="dopisek">${esc(biezacy.dopisek)}</span>` : ''}<span id="arkusz-nazwa">${esc(biezacy.tytul)}</span></h2>
           <button class="zamknij" data-akcja="zamknij-arkusz">${ikona('zamknij')}Zamknij</button>
         </div>
         <div class="arkusz-tresc">${biezacy.tresc()}</div>
@@ -241,6 +253,13 @@ const Arkusz = (() => {
     get otwarty() { return !!biezacy; }
   };
 })();
+
+/* ogłoszenie tylko dla czytnika ekranu (stały region aria-live poza ekranem, więc nie znika przy renderowaniu) */
+function oglos(tekst) {
+  const r = $('#ogloszenie');
+  r.textContent = '';
+  setTimeout(() => { r.textContent = tekst; }, 60);
+}
 
 /* ---------- komunikat (toast + aria-live) ---------- */
 const komunikat = (() => {

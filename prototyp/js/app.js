@@ -16,8 +16,10 @@ const App = {
     const wpis = Nav.biezacy();
     const def = EKRANY[wpis.ekran] || EKRANY.brak;
     const wstecz = Nav.glebokosc() > 1
-      ? `<button class="wstecz" data-akcja="wstecz">${ikona('wstecz')}Wstecz</button>` : '';
+      ? `<button class="wstecz" data-akcja="wstecz">${ikona('wstecz')}Wróć</button>` : '';
     ekran.innerHTML = wstecz + def.render(wpis.param);
+    const h1 = $('h1', ekran);
+    if (h1) h1.dataset.klucz = 'tytul';   /* fokus na nagłówku przetrwa ponowne renderowanie */
     twardeSpacje(ekran);
     if (def.po) def.po(ekran, wpis.param);
     ekran.scrollTop = przewin;
@@ -40,14 +42,15 @@ function renderPasek() {
   const prosciej = Stan.prosciej();
   const nowe = liczbaNowychPism(os);
   $('#pasek').innerHTML = `
-    <button class="osoba-wybor" data-akcja="menu-osoby" aria-haspopup="dialog">
+    <button class="osoba-wybor" data-akcja="menu-osoby" aria-haspopup="dialog" aria-label="Osoba: ${esc(os.imie)}, zmień osobę w pokazie">
       <span class="inicjal" aria-hidden="true">${esc(os.imie[0])}</span>
-      <span class="tekst">Osoba: ${esc(os.imie)}</span><span class="niewidoczne">, zmień osobę w pokazie</span>
+      <span class="tekst">Osoba: ${esc(os.imie)}</span>
       ${ikona('rozwin')}
     </button>
-    <span class="odstep"></span>
-    <button class="pasek-przycisk" data-akcja="prosciej" aria-pressed="${prosciej}">${ikona('prosciej')}<span>Prościej</span></button>
-    <button class="pasek-przycisk" data-akcja="pisma">${ikona('pisma')}<span>Pisma</span>${nowe ? `<span class="niewidoczne">, ${odmiana(nowe, 'nowe', 'nowe', 'nowych')}</span><span class="licznik-nowych" aria-hidden="true">${nowe}</span>` : ''}</button>`;
+    <span class="pasek-akcje">
+      <button class="pasek-przycisk" data-akcja="prosciej" aria-pressed="${prosciej}">${ikona('prosciej')}<span>Prościej</span></button>
+      <button class="pasek-przycisk" data-akcja="pisma"${nowe ? ` aria-label="Pisma, ${odmiana(nowe, 'nowe', 'nowe', 'nowych')}"` : ''}>${ikona('pisma')}<span>Pisma</span>${nowe ? `<span class="licznik-nowych" aria-hidden="true">${nowe}</span>` : ''}</button>
+    </span>`;
 }
 
 function renderNawigacja() {
@@ -61,7 +64,7 @@ function renderNawigacja() {
 function trescMenuOsoby() {
   const aktywna = Stan.dane.osoba;
   return `
-    <p class="drugorzedny-tekst">Wybierz osobę, której aplikację chcesz zobaczyć. Stan pokazu zostaje zapisany.</p>
+    <p class="drugorzedny-tekst">Wybierz osobę, której aplikację chcesz zobaczyć. Zapamiętamy, co zrobisz u każdej osoby.</p>
     <ul class="lista">${KOLEJNOSC_OSOB.map((id) => {
       const o = OSOBY[id];
       const teraz = id === aktywna;
@@ -77,7 +80,7 @@ function trescMenuOsoby() {
     </div>`;
 }
 
-AKCJE['menu-osoby'] = () => Arkusz.otworz({ tytul: 'Osoba w pokazie', dopisek: 'Sterowanie pokazem', tresc: trescMenuOsoby });
+AKCJE['menu-osoby'] = () => Arkusz.otworz({ tytul: 'Osoba w pokazie', dopisek: 'Panel pokazu', tresc: trescMenuOsoby });
 
 AKCJE['wybierz-osobe'] = (id) => {
   if (!OSOBY[id]) return;
@@ -91,14 +94,14 @@ AKCJE['wybierz-osobe'] = (id) => {
   } catch (e) { /* adres bez zmian */ }
   Arkusz.zamknij();
   $('h1', $('#ekran'))?.focus({ preventScroll: true });
-  if (zmiana) komunikat(`Teraz widzisz aplikację: ${OSOBY[id].imie} ${OSOBY[id].nazwisko}.`);
+  if (zmiana) komunikat(`Teraz widzisz aplikację ${OSOBY[id].dopelniacz}.`);
 };
 
 AKCJE['pokaz-od-nowa'] = () => Arkusz.otworz({
   tytul: 'Zacząć pokaz od nowa?',
-  dopisek: 'Sterowanie pokazem',
+  dopisek: 'Panel pokazu',
   tresc: () => `
-    <p>Wszystkie osoby wrócą do stanu początkowego. Wysłane wnioski, upoważnienia i zgłoszenia znikną.</p>
+    <p>Pokaz wróci do początku u wszystkich osób. Znikną wnioski, upoważnienia i zgłoszenia.</p>
     <div class="przyciski">
       <button class="przycisk glowny" data-akcja="pokaz-od-nowa-tak">${ikona('od_nowa')}Zacznij od nowa</button>
       <button class="przycisk drugi" data-akcja="zamknij-arkusz">Anuluj</button>
@@ -119,11 +122,12 @@ AKCJE['o-prototypie'] = () => { Arkusz.zamknij(); Nav.idz('o-prototypie'); };
 AKCJE.prosciej = () => {
   Stan.zmien((s) => { s.trybProsciej[s.osoba] = !s.trybProsciej[s.osoba]; });
   komunikat(Stan.prosciej()
-    ? 'Tryb Prościej włączony: większy tekst i przyciski.'
-    : 'Tryb Prościej wyłączony.');
+    ? 'Tryb „Prościej” jest włączony. Tekst i przyciski są większe.'
+    : 'Tryb „Prościej” jest wyłączony.');
 };
 
 AKCJE.pisma = () => Nav.idz('pisma');
+AKCJE['wszystkie-dokumenty'] = () => Nav.doPoczatku('dokumenty');
 
 /* ---------- delegacja zdarzeń ---------- */
 document.addEventListener('click', (e) => {

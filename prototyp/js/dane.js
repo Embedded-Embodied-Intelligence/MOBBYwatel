@@ -37,8 +37,8 @@ const SWIADCZENIE_800 = {
 
 const OSOBY = {
   marta: {
-    id: 'marta', imie: 'Marta', nazwisko: 'Kowalczyk', wolacz: 'Marto', plec: 'K', wiek: 35,
-    miasto: 'Warszawa', opisPokazu: 'Mama Zofii, urodzonej 12 listopada',
+    id: 'marta', imie: 'Marta', nazwisko: 'Kowalczyk', wolacz: 'Marto', dopelniacz: 'Marty Kowalczyk', plec: 'K', wiek: 35,
+    miasto: 'Warszawa', opisPokazu: 'Urodziła córkę Zofię 12 listopada',
     pesel: '91041241824', dataUrodzenia: '12.04.1991', miejsceUrodzenia: 'Warszawa',
     adresDoreczen: 'AE:PL-41209-88314-KOWAL-26',
     konto: { iban: 'PL77102010260000000012345678', bank: 'PKO Bank Polski' },
@@ -48,7 +48,7 @@ const OSOBY = {
       { id: 'mdowod', rodzaj: 'mdowod', nazwa: 'mDowód', forma: 'm', numer: 'MDW 919402',
         dowodOsobisty: 'CZE 148219', waznyDo: '18.06.2031' },
       { id: 'prawojazdy', rodzaj: 'prawojazdy', nazwa: 'mPrawo jazdy', forma: 'n', kategorie: 'B', waznyDo: '19.01.2033' },
-      { id: 'pojazd', rodzaj: 'pojazd', nazwa: 'Mój pojazd', forma: 'n', rejestracja: 'WA 4829K', model: 'Toyota Yaris, 2019',
+      { id: 'pojazd', rodzaj: 'pojazd', nazwa: 'Pojazd', forma: 'n', rejestracja: 'WA 4829K', model: 'Toyota Yaris, 2019',
         ocDo: '03.04.2027', przegladDo: '21.09.2027' }
     ],
     pisma: [
@@ -56,13 +56,13 @@ const OSOBY = {
         tytul: 'Zofia ma akt urodzenia i numer PESEL',
         tresc: [
           'Zarejestrowaliśmy urodzenie Zofii Kowalczyk. Numer aktu urodzenia: 1465011/00/AU/2026/49210.',
-          'Zofia ma już numer PESEL: 26311230521. Odpis zupełny aktu urodzenia wysłaliśmy na Twój adres do doręczeń elektronicznych.'
+          'Zofia ma już numer PESEL: 26311230521. Odpis skrócony aktu urodzenia wysłaliśmy na Twój adres do doręczeń elektronicznych.'
         ] }
     ]
   },
 
   halina: {
-    id: 'halina', imie: 'Halina', nazwisko: 'Wiśniewska', wolacz: 'Halino', plec: 'K', wiek: 81,
+    id: 'halina', imie: 'Halina', nazwisko: 'Wiśniewska', wolacz: 'Halino', dopelniacz: 'Haliny Wiśniewskiej', plec: 'K', wiek: 81,
     miasto: 'Lublin', opisPokazu: 'Upoważnia córkę Ewę do pomocy',
     pesel: '45021910428', dataUrodzenia: '19.02.1945', miejsceUrodzenia: 'Lublin',
     adresDoreczen: 'AE:PL-19450-21910-WISNI-45',
@@ -71,39 +71,39 @@ const OSOBY = {
     dokumenty: [
       { id: 'mdowod', rodzaj: 'mdowod', nazwa: 'mDowód', forma: 'm', numer: 'MDW 384011',
         dowodOsobisty: 'CAX 420931', waznyDo: '04.09.2029' },
-      { id: 'emeryt', rodzaj: 'emeryt', nazwa: 'Legitymacja emeryta', forma: 'f', organ: 'ZUS', waznyDo: 'bezterminowo' }
+      { id: 'emeryt', rodzaj: 'emeryt', nazwa: 'Legitymacja emeryta-rencisty', forma: 'f', organ: 'ZUS', waznyDo: 'bezterminowo' }
     ],
     pisma: [
       { id: 'um-lublin', nadawca: 'Urząd Miasta Lublin', nadawcaDopelniacz: 'Urzędu Miasta Lublin', data: '27.11.2026', przeczytane: false,
         numer: 'MOPS/DO/2026/7714', kanal: 'e-Doręczenia',
         tytul: 'Decyzja w sprawie dodatku osłonowego',
         tresc: [
-          'Na podstawie przepisów o dodatku osłonowym, po rozpatrzeniu wniosku z dnia 30.10.2026 r., orzeka się o przyznaniu Pani Halinie Wiśniewskiej dodatku osłonowego w wysokości 1 150,00 zł.',
+          'Na podstawie przepisów o dodatku osłonowym, po rozpatrzeniu wniosku z dnia 30.10.2026 r., orzeka się o przyznaniu Pani Halinie Wiśniewskiej dodatku osłonowego w wysokości 1\u00a0150,00\u00a0zł.',
           'Świadczenie zostanie przekazane na rachunek bankowy wskazany we wniosku w terminie do dnia 15.12.2026 r.',
-          'Od niniejszej decyzji przysługuje odwołanie do Samorządowego Kolegium Odwoławczego w Lublinie, za pośrednictwem organu, w terminie 14 dni od dnia jej doręczenia.'
+          'Od niniejszej decyzji przysługuje odwołanie do Samorządowego Kolegium Odwoławczego w Lublinie, za pośrednictwem Prezydenta Miasta Lublin, w terminie 14\u00a0dni od dnia jej doręczenia.'
         ] }
     ]
   },
 
   ewa: {
-    id: 'ewa', imie: 'Ewa', nazwisko: 'Nowak', wolacz: 'Ewo', plec: 'K', wiek: 57,
-    miasto: 'Lublin', opisPokazu: 'Córka Haliny, pomaga mamie',
+    id: 'ewa', imie: 'Ewa', nazwisko: 'Nowak', wolacz: 'Ewo', dopelniacz: 'Ewy Nowak', plec: 'K', wiek: 57,
+    miasto: 'Lublin', opisPokazu: 'Pomaga mamie, Halinie Wiśniewskiej',
     pesel: '69082351222', dataUrodzenia: '23.08.1969', miejsceUrodzenia: 'Lublin',
     adresDoreczen: 'AE:PL-69082-35122-NOWAK-69',
     prosciejNaStart: false,
     dokumenty: [
       { id: 'mdowod', rodzaj: 'mdowod', nazwa: 'mDowód', forma: 'm', numer: 'MDW 855218',
         dowodOsobisty: 'DBD 873104', waznyDo: '11.10.2033' },
-      { id: 'nauczyciel', rodzaj: 'nauczyciel', nazwa: 'Legitymacja nauczyciela', forma: 'f', szkola: 'Szkoła podstawowa w Lublinie', waznyDo: '31.08.2027' },
+      { id: 'nauczyciel', rodzaj: 'nauczyciel', nazwa: 'Legitymacja nauczyciela', forma: 'f', szkola: 'Szkoła Podstawowa nr 7 w Lublinie', waznyDo: '31.08.2027' },
       { id: 'prawojazdy', rodzaj: 'prawojazdy', nazwa: 'mPrawo jazdy', forma: 'n', kategorie: 'B', waznyDo: '07.05.2034' },
-      { id: 'pojazd', rodzaj: 'pojazd', nazwa: 'Mój pojazd', forma: 'n', rejestracja: 'LU 5903C', model: 'Škoda Octavia, 2017',
+      { id: 'pojazd', rodzaj: 'pojazd', nazwa: 'Pojazd', forma: 'n', rejestracja: 'LU 5903C', model: 'Škoda Octavia, 2017',
         ocDo: '14.06.2027', przegladDo: '02.06.2027' }
     ],
     pisma: []
   },
 
   kacper: {
-    id: 'kacper', imie: 'Kacper', nazwisko: 'Zieliński', wolacz: 'Kacprze', plec: 'M', wiek: 20,
+    id: 'kacper', imie: 'Kacper', nazwisko: 'Zieliński', wolacz: 'Kacprze', dopelniacz: 'Kacpra Zielińskiego', plec: 'M', wiek: 20,
     miasto: 'Gdańsk', opisPokazu: 'Sprawdza, kto zaglądał do jego danych',
     pesel: '06260562719', dataUrodzenia: '05.06.2006', miejsceUrodzenia: 'Gdańsk',
     peselZastrzezonyOd: '14.08.2026',
@@ -114,14 +114,14 @@ const OSOBY = {
       { id: 'student', rodzaj: 'student', nazwa: 'mLegitymacja studencka', forma: 'f', uczelnia: 'Politechnika Gdańska',
         album: '194820', waznyDo: '31.03.2027' },
       { id: 'prawojazdy', rodzaj: 'prawojazdy', nazwa: 'mPrawo jazdy', forma: 'n', kategorie: 'B', waznyDo: '19.07.2039' },
-      { id: 'pojazd', rodzaj: 'pojazd', nazwa: 'Mój pojazd', forma: 'n', rejestracja: 'GD 2081X', model: 'Volkswagen Polo, 2012',
+      { id: 'pojazd', rodzaj: 'pojazd', nazwa: 'Pojazd', forma: 'n', rejestracja: 'GD 2081X', model: 'Volkswagen Polo, 2012',
         ocDo: '30.11.2027', przegladDo: '08.03.2027' }
     ],
     pisma: []
   },
 
   jan: {
-    id: 'jan', imie: 'Jan', nazwisko: 'Mazur', wolacz: 'Janie', plec: 'M', wiek: 43,
+    id: 'jan', imie: 'Jan', nazwisko: 'Mazur', wolacz: 'Janie', dopelniacz: 'Jana Mazura', plec: 'M', wiek: 43,
     miasto: 'Kraków', opisPokazu: 'Wymienia dowód osobisty',
     pesel: '83101473915', dataUrodzenia: '14.10.1983', miejsceUrodzenia: 'Kraków',
     adresDoreczen: 'AE:PL-83101-47391-MAZUR-83',
@@ -130,7 +130,7 @@ const OSOBY = {
       { id: 'mdowod', rodzaj: 'mdowod', nazwa: 'mDowód', forma: 'm', numer: 'MDW 267123',
         dowodOsobisty: 'CDJ 889540', waznyDo: '15.01.2027' },
       { id: 'prawojazdy', rodzaj: 'prawojazdy', nazwa: 'mPrawo jazdy', forma: 'n', kategorie: 'B, C', waznyDo: '11.03.2036' },
-      { id: 'pojazd', rodzaj: 'pojazd', nazwa: 'Mój pojazd', forma: 'n', rejestracja: 'KR 7142M', model: 'Volvo XC60, 2021',
+      { id: 'pojazd', rodzaj: 'pojazd', nazwa: 'Pojazd', forma: 'n', rejestracja: 'KR 7142M', model: 'Volvo XC60, 2021',
         ocDo: '17.08.2027', przegladDo: '17.08.2027' }
     ],
     pisma: []
@@ -167,10 +167,10 @@ const DZIENNIK_DOSTEPU = [
   { id: 'gdansk', kategoria: 'urzedy', rejestr: 'Rejestr PESEL', instytucja: 'Urząd Miejski w Gdańsku',
     jednostka: 'Wydział Spraw Obywatelskich', data: '24.11.2026', godzina: '11:08',
     cel: 'Obsługa Twojego wniosku o Kartę Mieszkańca', zakres: 'imię, nazwisko, adres zameldowania' },
-  { id: 'warta', kategoria: 'urzedy', rejestr: 'CEPiK', instytucja: 'Towarzystwo Ubezpieczeń Warta',
+  { id: 'warta', kategoria: 'urzedy', rejestr: 'Centralna Ewidencja Pojazdów (CEPiK)', instytucja: 'Towarzystwo Ubezpieczeń Warta',
     jednostka: 'Obsługa ubezpieczeń komunikacyjnych', data: '14.11.2026', godzina: '16:42',
     cel: 'Wycena polisy OC na Twoje zapytanie', zakres: 'dane pojazdu GD 2081X, historia ubezpieczenia OC' },
-  { id: 'millennium', kategoria: 'pesel', rejestr: 'Rejestr zastrzeżeń PESEL', instytucja: 'Bank Millennium S.A.',
+  { id: 'millennium', kategoria: 'pesel', rejestr: 'Rejestr zastrzeżeń numerów PESEL', instytucja: 'Bank Millennium S.A.',
     jednostka: 'Weryfikacja klienta', data: '02.11.2026', godzina: '09:15',
     cel: 'Sprawdzenie zastrzeżenia PESEL (numer zastrzeżony)', zakres: 'informacja, czy numer PESEL jest zastrzeżony' }
 ];

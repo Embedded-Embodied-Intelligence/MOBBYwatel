@@ -63,12 +63,13 @@ button { border: 0; background: none; padding: 0; cursor: pointer; text-align: i
 
 /* górny pasek: osoba (kontrolka pokazu) · Prościej · Pisma */
 .pasek {
-  flex: none; display: flex; align-items: center; gap: var(--target-gap);
+  flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--target-gap);
   padding: var(--s2) var(--s4) var(--s1);
 }
-.pasek .odstep { flex: 1; }
+/* na wąskich ekranach przyciski przechodzą razem do drugiego wiersza i zostają przy prawej krawędzi */
+.pasek-akcje { display: flex; gap: var(--target-gap); margin-left: auto; }
 .osoba-wybor {
-  display: inline-flex; align-items: center; gap: var(--s2); min-height: var(--target); max-width: 60%;
+  display: inline-flex; align-items: center; gap: var(--s2); min-height: var(--target); max-width: 100%;
   padding: 0 var(--s3) 0 var(--s1); border: 1.5px dashed var(--demo-ink); border-radius: var(--radius-pill);
   font-size: var(--fs-label); font-weight: var(--fw-label); line-height: 1.2; color: var(--text-primary);
 }
@@ -77,9 +78,9 @@ button { border: 0; background: none; padding: 0; cursor: pointer; text-align: i
   background: var(--primary-tint); color: var(--primary); font-weight: var(--fw-strong);
 }
 .osoba-wybor .ik { width: 18px; height: 18px; color: var(--demo-ink); }
-.osoba-wybor .tekst { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.osoba-wybor .tekst { min-width: 0; }
 .pasek-przycisk {
-  position: relative; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  position: relative; flex: none; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
   min-width: var(--target); min-height: var(--target); padding: var(--s1) var(--s2); border-radius: var(--radius);
   font-size: var(--fs-label); font-weight: var(--fw-label); line-height: 1.15; color: var(--text-primary);
 }
@@ -101,14 +102,15 @@ button { border: 0; background: none; padding: 0; cursor: pointer; text-align: i
 
 /* dolna nawigacja: 4 zakładki, ikona + podpis */
 .nawigacja {
-  flex: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s1);
-  padding: var(--s2) var(--s2) calc(var(--s2) + var(--dol));
+  flex: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s1);
+  padding: var(--s2) 2px calc(var(--s2) + var(--dol));
   background: var(--bg-surface); border-top: 1px solid var(--border-subtle);
 }
 .zakladka {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s1);
   min-height: calc(var(--target) + var(--s2)); padding: var(--s1) 0; border-radius: var(--radius);
   font-size: var(--fs-label); font-weight: var(--fw-label); line-height: 1.2; color: var(--text-secondary);
+  text-align: center; letter-spacing: -.015em; overflow-wrap: anywhere; hyphens: auto;
 }
 .zakladka .tlo-ikony { display: grid; place-items: center; width: 56px; height: 32px; border-radius: var(--radius-pill); transition: background var(--motion) var(--ease); }
 .zakladka[aria-current="page"] { color: var(--primary); font-weight: var(--fw-strong); }
@@ -179,7 +181,7 @@ p { margin: 0 0 var(--s3); }
   font-size: var(--fs-label); font-weight: var(--fw-label); font-variant-numeric: tabular-nums;
 }
 .karta-sprawy .licznik .ik { width: 18px; height: 18px; }
-.karta-sprawy .link { margin-top: var(--s1); }
+.karta-sprawy .link { margin-top: var(--target-gap); }
 
 /* lista grupowana (wiersze z ikoną/miniaturą, tekstem i strzałką) */
 .lista {
@@ -314,7 +316,7 @@ p { margin: 0 0 var(--s3); }
 .zrodlo { display: flex; align-items: center; margin: var(--s3) 0 0; font-size: var(--fs-label); color: var(--text-secondary); }
 .podsekcja { margin: var(--s4) 0 var(--s2); font-size: var(--fs-body); font-weight: var(--fw-strong); color: var(--text-secondary); }
 
-.naglowek-z-akcja { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); }
+.naglowek-z-akcja { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2) var(--s3); }
 .przycisk-maly {
   display: inline-flex; align-items: center; gap: var(--s2); min-height: var(--target); padding: 0 var(--s4) 0 var(--s3);
   border-radius: var(--radius-pill); background: var(--bg-surface); color: var(--primary); font-weight: var(--fw-strong);
@@ -332,7 +334,8 @@ p { margin: 0 0 var(--s3); }
 
 /* stan pusty */
 .stan-pusty { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s2); }
-.stan-pusty .kolko { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--success-tint); color: var(--success); }
+.stan-pusty .kolko { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--primary-tint); color: var(--primary); }
+.stan-pusty.ok .kolko { background: var(--success-tint); color: var(--success); }
 .stan-pusty p { margin: 0; }
 .stan-pusty .stan-pusty-tytul { font-weight: var(--fw-strong); }
 .stan-pusty .przycisk { margin-top: var(--s2); }

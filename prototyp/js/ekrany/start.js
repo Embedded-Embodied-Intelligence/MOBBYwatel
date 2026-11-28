@@ -11,7 +11,7 @@ function kartyNaStart(osoba, s) {
       id: '800plus', ton: 'info', ikona: 'swiadczenie', rodzaj: 'Nowe świadczenie',
       tytul: '800+ dla Zofii — gotowe do wysłania',
       tresc: `Urząd Stanu Cywilnego nadał Zofii numer PESEL. ZUS może wypłacać Ci 800 zł miesięcznie. Potwierdź wniosek do ${dataSlownie(SWIADCZENIE_800.terminWyrownania)}, aby dostać wyrównanie od dnia narodzin.`,
-      licznik: `Zostało ${dniSlownie(dni)} · do ${SWIADCZENIE_800.terminWyrownania}`,
+      licznik: `${zostalo(dni)} · do ${SWIADCZENIE_800.terminWyrownania}`,
       przycisk: { tekst: 'Sprawdź i potwierdź', akcja: 'start-800' },
       link: { tekst: 'Nie chcę składać wniosku teraz', akcja: 'ukryj-800' }
     });
@@ -40,7 +40,7 @@ function kartyNaStart(osoba, s) {
     karty.push({
       id: 'dziennik', ton: 'info', ikona: 'oko', rodzaj: 'Twoje dane',
       tytul: 'Urząd sprawdził Twoje dane',
-      tresc: `${ostatni.instytucja} sprawdził Twoje dane w rejestrze PESEL ${dataKrotko(ostatni.data)}. Zobacz, w jakim celu.`,
+      tresc: `${dataKrotko(ostatni.data)} ${ostatni.instytucja} sprawdził Twoje dane w rejestrze PESEL. Zobacz, w jakim celu.`.replace(/^./, (c) => c.toUpperCase()),
       przycisk: { tekst: 'Zobacz, kto sprawdzał', akcja: 'start-dziennik' }
     });
   }
@@ -52,7 +52,7 @@ function kartyNaStart(osoba, s) {
       id: 'dowod', ton: 'uwaga', ikona: 'zegar', rodzaj: 'Ważny termin',
       tytul: `Twój dowód osobisty wygasa za ${dniSlownie(dni)}`,
       tresc: `Dokument ${dowod.dowodOsobisty} straci ważność ${dataSlownie(dowod.waznyDo)} Wniosek złożysz tutaj w 2 minuty — Twoje dane są już wpisane.`,
-      licznik: `Zostało ${dniSlownie(dni)} · do ${dowod.waznyDo}`,
+      licznik: `${zostalo(dni)} · do ${dowod.waznyDo}`,
       przycisk: { tekst: 'Złóż wniosek o nowy dowód', akcja: 'start-dowod' }
     });
   }
@@ -77,9 +77,9 @@ EKRANY.start = {
       <h2 class="sekcja" id="do-zalatwienia">Do załatwienia${karty.length ? `<span class="dopisek">${odmiana(karty.length, 'sprawa', 'sprawy', 'spraw')}</span>` : ''}</h2>
       ${karty.length
         ? `<div class="karty">${karty.map(kartaSprawy).join('')}</div>`
-        : stanPusty({ ikona: 'ok', tytul: 'Wszystkie Twoje sprawy są załatwione.', tresc: 'Gdy pojawi się ważny termin lub świadczenie, zobaczysz je tutaj.' })}
+        : stanPusty({ ikona: 'ok', ton: 'ok', tytul: 'Wszystkie Twoje sprawy są załatwione.', tresc: 'Gdy pojawi się ważny termin lub świadczenie, zobaczysz je tutaj.' })}
 
-      <h2 class="sekcja">Twoje dokumenty<button class="link" data-akcja="zakladka" data-arg="dokumenty">Wszystkie</button></h2>
+      <h2 class="sekcja">Twoje dokumenty<button class="link" data-akcja="wszystkie-dokumenty">Zobacz wszystkie</button></h2>
       <ul class="lista">${dokumenty.map((d) => {
         const st = statusDokumentu(d);
         return `<li><button class="wiersz" data-akcja="otworz-dokument" data-arg="${d.id}">
