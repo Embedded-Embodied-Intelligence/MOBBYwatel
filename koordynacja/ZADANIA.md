@@ -45,7 +45,7 @@ Punkty kontrolne (**PK**) to miejsca, w których koordynator powinien zrobić pr
 - **Zakres:** SPEC 7/P3, AUDYT B2 ekrany 3.1–3.3. Generator QR i licznik możesz wziąć z `mockup/znak*.js`.
 
 ### Z-007 P2: „Pomagam mamie” (Halina ↔ Ewa) — **PK3**
-- **Status:** DO ZROBIENIA
+- **Status:** W TOKU
 - **Notatka:** na początku zmień dopłatę w piśmie Haliny na 6,00 zł (D-16, `uwagi/004-Z-003.md`)
 - **Zakres:** SPEC 7/P2, AUDYT B2 ekrany 2.1–2.4. Najtrudniejsze zadanie: stan dzielony przez dwie persony,
   dziennik działań, cofnięcie, stan bez upoważnienia.

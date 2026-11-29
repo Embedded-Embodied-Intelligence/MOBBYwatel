@@ -639,3 +639,83 @@ p { margin: 0 0 var(--s3); }
 .kafelek-tresc { display: flex; flex-direction: column; gap: 2px; }
 .kafelek-tresc b { font-weight: var(--fw-strong); }
 .kafelek-tresc span { color: var(--text-secondary); }
+
+/* ---------- „Pomagam mamie”: wybór osoby, zakres, ramka bezpieczeństwa ---------- */
+.osoba-znaleziona { display: flex; align-items: center; gap: var(--s3); box-shadow: inset 0 0 0 2px var(--success); }
+.osoba-znaleziona .kolko { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 50%; background: var(--primary-tint); color: var(--primary); font-size: var(--fs-h2); }
+.osoba-znaleziona div { flex: 1; min-width: 0; }
+.osoba-znaleziona p { margin: 0; }
+.osoba-znaleziona .osoba-nazwa { font-weight: var(--fw-strong); }
+.osoba-znaleziona > .ik { width: 28px; height: 28px; }
+.grupa { margin: 0; padding: 0; border: 0; min-width: 0; }
+.kafelki { display: flex; flex-direction: column; gap: var(--target-gap); }
+.kafelek-wyboru.duzy { min-height: calc(var(--target) + var(--s5)); padding-top: var(--s4); padding-bottom: var(--s4); }
+.kafelek-wyboru.radio .pole-wyboru { border-radius: 50%; }
+.kafelek-wyboru.radio input:checked + .pole-wyboru { background: var(--bg-surface); box-shadow: inset 0 0 0 8px var(--primary); }
+.ramka-bezpieczenstwa { display: flex; gap: var(--s3); padding: var(--s4); border-radius: var(--radius); background: var(--primary-tint); box-shadow: inset 0 0 0 2px var(--primary); }
+.ramka-bezpieczenstwa .kolko { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--bg-surface); color: var(--primary); }
+.ramka-bezpieczenstwa p { margin: 0; font-weight: var(--fw-strong); }
+.przycisk.niebezpieczny-pelny { background: var(--danger); color: var(--on-primary); box-shadow: none; }
+.info-blok { display: flex; gap: var(--s3); align-items: flex-start; }
+.info-blok .kolko { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--primary-tint); color: var(--primary); }
+.info-blok.uwaga { background: var(--warning-tint); box-shadow: inset 0 0 0 1.5px var(--warning); }
+.info-blok.uwaga .kolko { background: var(--bg-surface); color: var(--warning); }
+.info-blok p { margin: 0; }
+.dziennik-dzialan li { display: flex; align-items: flex-start; gap: var(--s3); padding: var(--s3) var(--s4); }
+.dziennik-dzialan .kolko { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--primary-tint); color: var(--primary); }
+.dziennik-dzialan .tekst b { display: block; font-weight: var(--fw-strong); }
+.dziennik-dzialan .tekst small { display: block; font-size: var(--fs-label); color: var(--text-secondary); }
+
+/* skaner kodu bliskiej osoby */
+.skaner { position: absolute; inset: 0; z-index: 85; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s5); background: #0B0F17; color: #FFFFFF; animation: pojaw var(--motion) var(--ease) both; }
+.skaner-ramka { position: relative; width: 220px; height: 220px; padding: var(--s5); border-radius: 24px; background: #FFFFFF; color: #111827; box-shadow: 0 0 0 4px rgba(255, 255, 255, .35); overflow: hidden; }
+.skaner-linia { position: absolute; left: 12px; right: 12px; top: 12px; height: 3px; border-radius: 2px; background: #22C55E; box-shadow: 0 0 12px #22C55E; animation: skanuj 1.2s ease-in-out infinite alternate; }
+@keyframes skanuj { to { top: calc(100% - 15px); } }
+.skaner p { margin: 0 var(--s5); text-align: center; font-weight: var(--fw-strong); }
+.skaner p:focus { outline: none; }
+
+/* baner „Działasz w imieniu” (przyklejony nad ekranem) */
+.kontekst {
+  flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2) var(--s3);
+  margin: 0 var(--s2); padding: var(--s2) var(--s2) var(--s2) var(--s4); border-radius: var(--radius); background: var(--context-bg); color: #FFFFFF;
+}
+.kontekst p { margin: 0; flex: 1 1 180px; font-size: var(--fs-label); line-height: 1.35; }
+.kontekst b { font-weight: var(--fw-strong); }
+.kontekst-wroc {
+  display: inline-flex; align-items: center; gap: var(--s1); min-height: var(--target); padding: 0 var(--s3);
+  border-radius: var(--radius); background: #FFFFFF; color: var(--context-bg); font-weight: var(--fw-strong);
+}
+.kontekst-wroc .ik { width: 20px; height: 20px; }
+.kod-recepty { margin: 0; font-size: var(--fs-h2); }
+.kontekst :focus-visible { outline: 3px solid #FFFFFF; outline-offset: 2px; }
+
+/* ---------- szuflada asystenta ---------- */
+.asystent { display: flex; flex-direction: column; gap: var(--s3); }
+.rozmowa { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s3); }
+.dymek { max-width: 92%; padding: var(--s3) var(--s4); border-radius: 18px; }
+.dymek p { margin: 0 0 var(--s2); }
+.dymek p:last-child { margin-bottom: 0; }
+.dymek .przycisk { margin: var(--s2) 0; }
+.asystent-dymek { align-self: flex-start; background: var(--bg-canvas); border: var(--surface-border); border-bottom-left-radius: 6px; }
+.moj-dymek { align-self: flex-end; background: var(--primary); color: var(--on-primary); border-bottom-right-radius: 6px; }
+.asystent-tytul { font-weight: var(--fw-strong); }
+.wyjasnienie { margin: 0 0 var(--s2); padding-left: 1.3em; }
+.wyjasnienie li + li { margin-top: var(--s1); }
+.termin-wyjasnienia { display: flex; align-items: center; padding: var(--s2) var(--s3); border-radius: var(--radius); background: var(--warning-tint); color: var(--warning); font-weight: var(--fw-strong); }
+.pisze { display: flex; gap: 6px; padding: var(--s4); }
+.pisze i { width: 8px; height: 8px; border-radius: 50%; background: var(--text-secondary); animation: kropka 900ms ease-in-out infinite; }
+.pisze i:nth-child(3) { animation-delay: 150ms; }
+.pisze i:nth-child(4) { animation-delay: 300ms; }
+@keyframes kropka { 50% { opacity: .3; transform: translateY(-3px); } }
+.chipy { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.chip {
+  display: inline-flex; align-items: center; min-height: var(--target); padding: 0 var(--s4); border-radius: var(--radius-pill);
+  background: var(--primary-tint); color: var(--primary); font-weight: var(--fw-strong); box-shadow: inset 0 0 0 1px var(--primary);
+}
+.asystent-pole { position: sticky; bottom: 0; display: flex; gap: var(--s2); padding-top: var(--s2); background: var(--bg-surface); }
+.asystent-pole .pole { flex: 1; min-width: 0; border-radius: var(--radius-pill); padding-left: var(--s4); }
+.przycisk-ikona {
+  flex: none; display: grid; place-items: center; width: var(--target); height: var(--target); border-radius: 50%;
+  color: var(--primary); box-shadow: inset 0 0 0 1.5px var(--primary); background: var(--bg-surface);
+}
+.przycisk-ikona.glowny { background: var(--primary); color: var(--on-primary); box-shadow: none; }

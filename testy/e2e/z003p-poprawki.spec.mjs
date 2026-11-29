@@ -133,10 +133,10 @@ test.describe('P2: podpisy dolnej nawigacji', () => {
 });
 
 test.describe('P3: dane', () => {
-  test('pismo Haliny: decyzja podatkowa, 86 zł do 10.12.2026', async ({ page }) => {
+  test('pismo Haliny: decyzja podatkowa, dopłata 6 zł (D-16)', async ({ page }) => {
     const z = obserwuj(page);
     await zaladuj(page, 'halina');
-    await expect(page.locator('#ekran .karta-sprawy', { hasText: 'Nowa decyzja z Urzędu Miasta Lublin' })).toContainText('podatku od nieruchomości na 2026 r.');
+    await expect(page.locator('#ekran .karta-sprawy', { hasText: 'Nowa decyzja z Urzędu Miasta Lublin' })).toContainText(/dopłacić 6,00\szł/);
     await page.locator('#ekran [data-akcja=otworz-pismo]').click();
     await expect(h1(page)).toHaveText('Decyzja w sprawie podatku od nieruchomości na 2026 r.');
     const e = page.locator('#ekran');
@@ -144,8 +144,8 @@ test.describe('P3: dane', () => {
     await expect(e).toContainText('26.11.2026');
     await expect(e).toContainText('e-Doręczenia');
     await expect(e).toContainText(/48,20\sm² na 52,70\sm²/);
-    await expect(e).toContainText(/86,00\szł/);
-    await expect(e).toContainText('10.12.2026');
+    await expect(e).toContainText(/6,00\szł/);
+    await expect(e).not.toContainText('86');
     await expect(e).not.toContainText('osłonow');
     bezBledow(z);
   });

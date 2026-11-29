@@ -5,7 +5,7 @@ const czyPrzeczytane = (os, p) => p.przeczytane || Stan.dane.przeczytanePisma.in
 EKRANY.pisma = {
   tytul: () => 'Pisma',
   render() {
-    const os = Stan.osoba();
+    const os = osobaSpraw();
     const lista = os.pisma.length
       ? `<ul class="lista">${os.pisma.map((p) => `<li><button class="wiersz" data-akcja="otworz-pismo" data-arg="${p.id}">
           <span class="kolko">${ikona('pismo')}</span>
@@ -16,16 +16,16 @@ EKRANY.pisma = {
     return `
       <h1 class="tytul" tabindex="-1">Pisma</h1>
       <p class="podtytul">Pisma z urzędów przychodzą tu przez e-Doręczenia. ${os.adresDoreczen
-        ? `Twój adres do doręczeń elektronicznych: <span class="liczby">${esc(os.adresDoreczen)}</span>`
+        ? `${wImieniu() ? 'Adres mamy' : 'Twój adres'} do doręczeń elektronicznych: <span class="liczby">${esc(os.adresDoreczen)}</span>`
         : 'Nie masz jeszcze adresu do doręczeń elektronicznych.'}</p>
       ${lista}`;
   }
 };
 
 EKRANY.pismo = {
-  tytul: ({ id }) => Stan.osoba().pisma.find((p) => p.id === id)?.tytul || 'Pismo',
+  tytul: ({ id }) => osobaSpraw().pisma.find((p) => p.id === id)?.tytul || 'Pismo',
   render({ id }) {
-    const os = Stan.osoba();
+    const os = osobaSpraw();
     const p = os.pisma.find((x) => x.id === id);
     if (!p) return EKRANY.brak.render();
     const wiersze = [['Od', p.nadawca], ['Data', p.data]];
@@ -40,10 +40,17 @@ EKRANY.pismo = {
       </div>` : ''}`;
   },
   po(korzen, { id }) {
-    const os = Stan.osoba();
+    const os = osobaSpraw();
     const klucz = `${os.id}:${id}`;
     const p = os.pisma.find((x) => x.id === id);
-    if (p && !czyPrzeczytane(os, p)) {
+    /* Ewa w imieniu mamy: przeczytanie pisma trafia do dziennika Haliny (raz na pismo) */
+    if (p && wImieniu() && !upow().dziennik.some((w) => w.pismo === p.id)) {
+      setTimeout(() => {
+        const kiedy = Czas.dataGodzina();
+        Stan.zmien((s) => { s.upowaznienie.dziennik.unshift({ kiedy, pismo: p.id, tekst: `${rodz(Stan.osoba(), 'przeczytała', 'przeczytał')} pismo z ${p.nadawcaDopelniacz}` }); });
+      }, 0);
+    }
+    if (p && !wImieniu() && !czyPrzeczytane(os, p)) {   /* pismo otwarte przez Ewę zostaje nowe dla Haliny */
       /* oznaczenie jako przeczytane po narysowaniu ekranu (bez ponownego renderu w trakcie renderu) */
       setTimeout(() => Stan.zmien((s) => { if (!s.przeczytanePisma.includes(klucz)) s.przeczytanePisma.push(klucz); }), 0);
     }

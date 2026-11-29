@@ -341,6 +341,14 @@ function bladPola(id, tekst) {
 }
 const atrybutyBledu = (id, tekst) => (tekst ? ` aria-invalid="true" aria-describedby="${id}-blad"` : '');
 
+/* PESEL: 11 cyfr, suma kontrolna (wagi 1 3 7 9 1 3 7 9 1 3) */
+function peselPoprawny(pesel) {
+  if (!/^\d{11}$/.test(pesel)) return false;
+  const wagi = [1, 3, 7, 9, 1, 3, 7, 9, 1, 3];
+  const suma = wagi.reduce((s, w, i) => s + w * Number(pesel[i]), 0);
+  return (10 - (suma % 10)) % 10 === Number(pesel[10]);
+}
+
 /* IBAN PL: 26 cyfr, kontrola modulo 97 (PL = 25 21) */
 function sprawdzIban(wpisany) {
   const cyfry = String(wpisany).replace(/[\s-]/g, '').replace(/^PL/i, '');

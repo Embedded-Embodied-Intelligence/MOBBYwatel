@@ -67,7 +67,7 @@ const OSOBY = {
     pesel: '45021910428', dataUrodzenia: '19.02.1945', miejsceUrodzenia: 'Lublin',
     adresDoreczen: 'AE:PL-19450-21910-WISNI-45',
     prosciejNaStart: true,
-    eRecepta: { kod: '4829', lek: 'Betaloc ZOK 50 mg', lekarz: 'dr A. Kowalska', data: '26.11.2026' },
+    eRecepta: { kod: '4829', lek: 'Betaloc ZOK 50 mg', lekarz: 'dr A. Kowalska', data: '26.11.2026', waznaDo: '26.12.2026' },
     dokumenty: [
       { id: 'mdowod', rodzaj: 'mdowod', nazwa: 'mDowód', forma: 'm', numer: 'MDW 384011',
         dowodOsobisty: 'CAX 420931', waznyDo: '04.09.2029' },
@@ -77,14 +77,14 @@ const OSOBY = {
       { id: 'um-lublin', nadawca: 'Urząd Miasta Lublin', nadawcaDopelniacz: 'Urzędu Miasta Lublin', data: '26.11.2026', przeczytane: false,
         numer: 'FN-PN.3120.4417.2026', kanal: 'e-Doręczenia',
         tytul: 'Decyzja w sprawie podatku od nieruchomości na 2026 r.',
-        doplata: 86, terminDoplaty: '10.12.2026', powierzchniaPrzed: '48,20', powierzchniaPo: '52,70',
+        doplata: 6, podatekPrzed: 60, podatekPo: 66, terminDoplaty: '10.12.2026', powierzchniaPrzed: '48,20', powierzchniaPo: '52,70',
         tresc: [
-          'Na podstawie przepisów ustawy z dnia 12 stycznia 1991 r. o podatkach i opłatach lokalnych oraz ustawy z dnia 29 sierpnia 1997 r. – Ordynacja podatkowa, po przeprowadzeniu postępowania podatkowego, Prezydent Miasta Lublin zmienia decyzję ustalającą wymiar podatku od nieruchomości na rok 2026 wydaną dla Pani Haliny Wiśniewskiej.',
+          'Na podstawie przepisów ustawy z dnia 12 stycznia 1991 r. o podatkach i opłatach lokalnych oraz ustawy z dnia 29 sierpnia 1997 r. – Ordynacja podatkowa, po przeprowadzeniu postępowania podatkowego, Prezydent Miasta Lublin orzeka: zmienić decyzję nr FN-PN.3120.0981.2026 z dnia 16.02.2026 r. w sprawie wymiaru podatku od nieruchomości na rok 2026, wydaną dla Pani Haliny Wiśniewskiej, i ustalić wysokość podatku w kwocie 66,00\u00a0zł (dotychczas 60,00\u00a0zł).',
           'W związku z aktualizacją danych ewidencji gruntów i budynków powierzchnia użytkowa lokalu mieszkalnego stanowiąca podstawę opodatkowania uległa zmianie z 48,20\u00a0m² na 52,70\u00a0m², co skutkuje podwyższeniem wysokości zobowiązania podatkowego.',
-          'Kwotę dopłaty w wysokości 86,00\u00a0zł należy uiścić w terminie 14\u00a0dni od dnia doręczenia niniejszej decyzji, tj. do dnia 10.12.2026 r., przelewem na indywidualny rachunek podatkowy albo w kasie Urzędu Miasta Lublin.',
+          'Różnicę w kwocie 6,00\u00a0zł należy uiścić w terminie 14\u00a0dni od dnia doręczenia niniejszej decyzji, przelewem na rachunek bankowy Urzędu Miasta Lublin wskazany w pouczeniu albo w kasie Urzędu.',
           'Od niniejszej decyzji przysługuje odwołanie do Samorządowego Kolegium Odwoławczego w Lublinie, za pośrednictwem Prezydenta Miasta Lublin, w terminie 14\u00a0dni od dnia jej doręczenia.'
         ],
-        podpis: 'Z upoważnienia Prezydenta Miasta Lublin · Wydział Finansowy, Referat Podatku od Nieruchomości' }
+        podpis: 'Z upoważnienia Prezydenta Miasta Lublin · Anna Wróblewska, Kierownik Referatu Wymiaru Podatków, Wydział Podatków · Dokument podpisany kwalifikowanym podpisem elektronicznym' }
     ]
   },
 
@@ -100,7 +100,7 @@ const OSOBY = {
       { id: 'nauczyciel', rodzaj: 'nauczyciel', nazwa: 'Legitymacja nauczyciela', forma: 'f', szkola: 'Szkoła Podstawowa nr 7 w Lublinie', waznyDo: '31.08.2027' },
       { id: 'prawojazdy', rodzaj: 'prawojazdy', nazwa: 'mPrawo jazdy', forma: 'n', kategorie: 'B', waznyDo: '07.05.2034' },
       { id: 'pojazd', rodzaj: 'pojazd', nazwa: 'Pojazd', forma: 'n', rejestracja: 'LU 5903C', model: 'Škoda Octavia, 2017',
-        ocDo: '14.06.2027', stanTechnicznyDo: '02.06.2027' }
+        ocDo: '14.06.2027', stanTechnicznyDo: '19.12.2026' }
     ],
     pisma: []
   },
@@ -185,12 +185,13 @@ const UPOWAZNIENIE = {
   nr: 'UPW/2026/003819',
   od: 'halina', dla: 'ewa',
   waznyDo: '30.11.2027',
+  /* teksty zakresu przyjęte w uwagach 003 (pkt 3) */
   zakresy: [
-    { id: 'recepty', krotko: 'Recepty', opis: 'Odbiór moich e-recept w aptece' },
-    { id: 'pisma', krotko: 'Pisma urzędowe', opis: 'Odczyt i wysyłka pism urzędowych (e-Doręczenia)' },
-    { id: 'gmina', krotko: 'Sprawy w gminie', opis: 'Pomoc w sprawach dowodu osobistego i urzędu gminy' }
+    { id: 'recepty', krotko: 'Recepty', opis: 'Odbierać Twoje e-recepty w aptece' },
+    { id: 'pisma', krotko: 'Pisma urzędowe', opis: 'Czytać i wysyłać Twoje pisma urzędowe (e-Doręczenia)' },
+    { id: 'gmina', krotko: 'Sprawy w gminie', opis: 'Pomagać w sprawach dowodu osobistego i w urzędzie gminy' }
   ],
-  wylaczenia: 'To upoważnienie NIE pozwala na branie kredytów, sprzedaż mieszkania ani dostęp do Twojego konta w banku.'
+  wylaczenia: 'Z tym upoważnieniem nikt nie weźmie kredytu, nie sprzeda mieszkania ani nie zajrzy do Twojego konta w banku.'
 };
 
 /* Dziennik dostępu (Kacper, przepływ 3) */

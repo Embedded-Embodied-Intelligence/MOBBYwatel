@@ -7,6 +7,7 @@ function sprawyOsoby(osobaId) {
 EKRANY.sprawy = {
   tytul: () => 'Sprawy',
   render() {
+    if (wImieniu()) return zakladkaWImieniu(wImieniu(), 'Sprawy');
     const os = Stan.osoba();
     const sprawy = sprawyOsoby(os.id);
     const nadane = Stan.dane.upowaznienie && Stan.dane.upowaznienie.od === os.id ? [Stan.dane.upowaznienie] : [];

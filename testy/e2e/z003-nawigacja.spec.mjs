@@ -362,11 +362,13 @@ test.describe('Z-003/3: tryb Prościej', () => {
           await page.locator('#ekran [data-akcja=otworz-pismo]').first().click();
           await zmierz(`${id}/pismo`);
         }
-        // ekran zastępczy
+        // szuflada asystenta (Z-008)
         await idzZakladka(page, 'start');
         await page.locator('#ekran [data-akcja=asystent]').click();
-        await expect(h1(page)).toHaveText(ZASTEPCZY);
-        await zmierz(`${id}/brak`);
+        await expect(page.locator('#warstwy [role=dialog]')).toBeVisible();
+        await zmierz(`${id}/asystent`);
+        await page.keyboard.press('Escape');
+        await zamknijArkuszCzekaj(page);
         // arkusze: menu osoby i potwierdzenie resetu; „O prototypie”
         await idzZakladka(page, 'start');
         await otworzMenu(page);
@@ -439,11 +441,12 @@ test.describe('Z-003/5: Start — karty z danych', () => {
     bezBledow(z);
   });
 
-  test('Ewa: stan pusty „Wszystkie Twoje sprawy są załatwione.”', async ({ page }) => {
+  test('Ewa: bez upoważnienia tylko własna karta „Badanie techniczne auta za 21 dni” (uwagi 003, pkt 6)', async ({ page }) => {
     const z = obserwuj(page);
     await zaladuj(page, 'ewa');
-    await expect(page.locator('#ekran .karta-sprawy')).toHaveCount(0);
-    await expect(page.locator('#ekran .stan-pusty')).toContainText('Wszystkie Twoje sprawy są załatwione.');
+    await expect(page.locator('#ekran .karta-sprawy')).toHaveCount(1);
+    await expect(page.locator('#ekran .karta-sprawy h3')).toHaveText(/Badanie techniczne auta kończy się za 21\sdni/);
+    await expect(page.locator('#ekran .karta-sprawy .przycisk.glowny')).toHaveText('Dodaj przypomnienie do kalendarza');
     bezBledow(z);
   });
 
@@ -970,7 +973,8 @@ test.describe('Z-003/14: fokus widoczny, jeden h1', () => {
       await page.locator('#pasek [data-akcja=pisma]').click(); await sprawdz(`${id}/pisma`);
       await page.locator('#ekran [data-akcja=otworz-pismo]').first().click(); await sprawdz(`${id}/pismo`);
       await idzZakladka(page, 'start');
-      await page.locator('#ekran [data-akcja=asystent]').click(); await sprawdz(`${id}/brak`);
+      await page.locator('#ekran [data-akcja=asystent]').click(); await sprawdz(`${id}/asystent`);
+      await page.keyboard.press('Escape'); await zamknijArkuszCzekaj(page);
       await otworzMenu(page);
       wyniki.push([`${id}/menu (arkusz otwarty)`, await liczH1()]);
       await page.locator('#warstwy [data-akcja=o-prototypie]').click();
@@ -985,45 +989,23 @@ test.describe('Z-003/14: fokus widoczny, jeden h1', () => {
 /* ======================================================================= */
 /* 15. Przyciski przepływów z kolejnych zadań → ekran zastępczy             */
 /* ======================================================================= */
-test.describe('Z-003/15: ekran zastępczy dla przepływów z kolejnych zadań', () => {
-  // przepływy już zbudowane (800+ w Z-004) mają własne testy; tu zostają tylko te z kolejnych zadań
-  const PRZYPADKI = [
-    { osoba: 'marta', zakladka: 'start', cel: (p) => p.locator('#ekran [data-akcja=asystent]'), opis: 'pole „Znajdź sprawę lub zapytaj”', h1Przed: 'Dzień dobry, Marto' },
-    { osoba: 'halina', zakladka: 'start', cel: (p) => p.locator('#ekran .karta-sprawy .przycisk.glowny', { hasText: 'Upoważnij bliską osobę' }), opis: '„Upoważnij bliską osobę” (Halina, Start)', h1Przed: 'Dzień dobry, Halino' },
-    { osoba: 'halina', zakladka: 'sprawy', cel: (p) => p.locator('#ekran [data-akcja=start-upowaznienie]'), opis: '„Upoważnij bliską osobę” (Halina, Sprawy)', h1Przed: 'Sprawy' },
-  ];
-  for (const pr of PRZYPADKI) {
-    test(`${pr.opis} → „${ZASTEPCZY}”, Wróć i Wstecz wracają`, async ({ page }) => {
-      const z = obserwuj(page);
-      await zaladuj(page, pr.osoba);
-      if (pr.zakladka !== 'start') await idzZakladka(page, pr.zakladka);
-      await expect(h1(page)).toHaveText(pr.h1Przed);
-      await pr.cel(page).click();
-      await expect(h1(page)).toHaveText(ZASTEPCZY);
-      await expect(h1(page)).toBeFocused();
-      const wroc = page.locator('#ekran button.wstecz', { hasText: 'Wróć' });
-      await expect(wroc).toBeVisible();
-      await wroc.click();
-      await expect(h1(page)).toHaveText(pr.h1Przed);
-      await expect(h1(page)).toBeFocused();
-      // drugi raz: górny przycisk Wstecz
-      await pr.cel(page).click();
-      await expect(h1(page)).toHaveText(ZASTEPCZY);
-      await page.locator('#ekran button.wstecz').click();
-      await expect(h1(page)).toHaveText(pr.h1Przed);
-      bezBledow(z);
-    });
-  }
-
-  test('Halina: „Wyjaśnij prostym językiem” w piśmie → ekran zastępczy, Wróć', async ({ page }) => {
+test.describe('Z-003/15: ekran zastępczy dla akcji spoza pokazu', () => {
+  // wszystkie przepływy z pokazu są już zbudowane (Z-004–Z-008); ekran zastępczy łapie tylko nieznane akcje
+  test('nieznana akcja → „Ta usługa nie jest częścią pokazu”, Wróć wraca', async ({ page }) => {
     const z = obserwuj(page);
-    await zaladuj(page, 'halina');
-    await page.locator('#pasek [data-akcja=pisma]').click();
-    await page.locator('#ekran [data-akcja=otworz-pismo]').first().click();
-    await page.locator('#ekran [data-akcja=wyjasnij-pismo]').click();
+    await zaladuj(page, 'marta');
+    await page.evaluate(() => {
+      const b = document.createElement('button');
+      b.dataset.akcja = 'usluga-spoza-pokazu';
+      b.id = 'testowy';
+      b.textContent = 'Usługa spoza pokazu';
+      document.querySelector('#ekran').prepend(b);
+    });
+    await page.locator('#testowy').click();
     await expect(h1(page)).toHaveText(ZASTEPCZY);
+    await expect(h1(page)).toBeFocused();
     await page.locator('#ekran button.wstecz').click();
-    await expect(h1(page)).toHaveText('Decyzja w sprawie podatku od nieruchomości na 2026 r.');
+    await expect(h1(page)).toHaveText('Dzień dobry, Marto');
     bezBledow(z);
   });
 });

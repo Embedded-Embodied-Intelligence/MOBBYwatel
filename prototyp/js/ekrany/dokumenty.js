@@ -3,6 +3,7 @@
 EKRANY.dokumenty = {
   tytul: () => 'Dokumenty',
   render() {
+    if (wImieniu()) return zakladkaWImieniu(wImieniu(), 'Dokumenty');
     const os = Stan.osoba();
     const dokumenty = dokumentyOsoby(os);
     return `

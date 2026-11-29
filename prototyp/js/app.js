@@ -13,6 +13,7 @@ const App = {
 
     telefon.dataset.mode = Stan.prosciej() ? 'prosciej' : 'zwykly';
     renderPasek();
+    renderKontekst();
     renderNawigacja();
     renderPanel();
 
@@ -44,7 +45,7 @@ function liczbaNowychPism(osoba) {
 function renderPasek() {
   const os = Stan.osoba();
   const prosciej = Stan.prosciej();
-  const nowe = liczbaNowychPism(os);
+  const nowe = liczbaNowychPism(osobaSpraw());
   $('#pasek').innerHTML = `
     <button class="awatar" data-akcja="menu-osoby" aria-haspopup="dialog" aria-label="${esc(os.imie)} ${esc(os.nazwisko)}. Zmień osobę w pokazie">
       <span class="inicjal" aria-hidden="true">${esc(os.imie[0])}</span>

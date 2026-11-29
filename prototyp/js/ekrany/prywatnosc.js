@@ -7,6 +7,7 @@ function wpisyDziennika(osobaId) {
 EKRANY.prywatnosc = {
   tytul: () => 'Prywatność',
   render() {
+    if (wImieniu()) return zakladkaWImieniu(wImieniu(), 'Prywatność');
     const os = Stan.osoba();
     const wpisy = wpisyDziennika(os.id);
     const pesel = os.peselZastrzezonyOd

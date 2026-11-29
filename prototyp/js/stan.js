@@ -3,7 +3,7 @@
 
 const Stan = (() => {
   const KLUCZ = 'mobywatel-prototyp:stan';
-  const WERSJA = 3;
+  const WERSJA = 4;
   const sluchacze = [];
   let stan = null;
 

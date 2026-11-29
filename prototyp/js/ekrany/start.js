@@ -6,20 +6,17 @@ function kartyNaStart(osoba, s) {
 
   karty.push(...kartyStart800(osoba, s));
 
+  karty.push(...kartyStartUpow(osoba, s));
+
   if (osoba.id === 'halina') {
-    karty.push({
-      id: 'upowaznienie', ton: 'info', ikona: 'bliscy', rodzaj: 'Pomoc bliskiej osoby',
-      tytul: 'Ktoś bliski może Ci pomagać',
-      tresc: 'Córka może odebrać Twoją receptę albo przeczytać pismo z urzędu. Nie musisz podawać jej swojego kodu PIN.',
-      przycisk: { tekst: 'Upoważnij bliską osobę', akcja: 'start-upowaznienie' }
-    });
     const pismo = osoba.pisma.find((p) => p.id === 'um-lublin');
     if (pismo && !s.przeczytanePisma.includes(`halina:${pismo.id}`)) {
       karty.push({
         id: 'pismo-lublin', ton: 'info', ikona: 'pisma', rodzaj: 'Nowe pismo',
         tytul: `Nowa decyzja z ${pismo.nadawcaDopelniacz}`,
-        tresc: 'Decyzja dotyczy podatku od nieruchomości na 2026 r. Przeczytaj ją albo poproś o wyjaśnienie prostym językiem.',
-        przycisk: { tekst: 'Przeczytaj pismo', akcja: 'otworz-pismo', arg: pismo.id }
+        tresc: `Musisz dopłacić ${kwota(pismo.doplata)} podatku od mieszkania do ${dataSlownie(pismo.terminDoplaty)}`,
+        przycisk: { tekst: 'Przeczytaj pismo', akcja: 'otworz-pismo', arg: pismo.id },
+        link: { tekst: 'Wyjaśnij prostym językiem', akcja: 'wyjasnij-pismo', arg: pismo.id }
       });
     }
   }
@@ -35,13 +32,52 @@ function kartyNaStart(osoba, s) {
   }
 
   karty.push(...kartyStartDowod(osoba, s));
+  karty.push(...kartaStacjiKontroli(osoba));
 
   return karty.slice(0, Stan.prosciej() ? 2 : 3);
 }
 
+/* Ewa: badanie techniczne auta za 21 dni (przypomnienie w kalendarzu, ten sam mechanizm co w P4) */
+function kartaStacjiKontroli(osoba) {
+  const auto = osoba.id === 'ewa' && osoba.dokumenty.find((d) => d.rodzaj === 'pojazd');
+  if (!auto) return [];
+  const dni = dniOdPokazu(auto.stanTechnicznyDo);
+  if (dni < 0 || dni > 30) return [];
+  return [{
+    id: 'stacja', ton: 'uwaga', ikona: 'auto', rodzaj: 'Ważny termin',
+    tytul: `Badanie techniczne auta kończy się za ${dniSlownie(dni)}`,
+    tresc: `${esc(auto.model.split(',')[0])}, ${esc(auto.rejestracja)}. Badanie techniczne jest ważne do ${dataSlownie(auto.stanTechnicznyDo)} Umów wizytę na stacji kontroli pojazdów.`,
+    przycisk: { tekst: 'Dodaj przypomnienie do kalendarza', akcja: 'kalendarz-stacja' }
+  }];
+}
+
+/* „19.12.2026” → „12.12.2026” */
+function tydzienWczesniej(ddmmrrrr) {
+  const [d, m, r] = ddmmrrrr.split('.').map(Number);
+  const t = new Date(Date.UTC(r, m - 1, d - 7));
+  return `${String(t.getUTCDate()).padStart(2, '0')}.${String(t.getUTCMonth() + 1).padStart(2, '0')}.${t.getUTCFullYear()}`;
+}
+
+AKCJE['kalendarz-stacja'] = () => {
+  const auto = Stan.osoba().dokumenty.find((d) => d.rodzaj === 'pojazd');
+  if (!auto) return;
+  pobierzKalendarz({
+    plik: `stacja-kontroli-${auto.rejestracja.replace(/\s/g, '')}.ics`,
+    uid: `stacja-kontroli-${auto.rejestracja.replace(/\s/g, '')}@prototyp.mobywatel`,
+    /* przypomnienie tydzień przed końcem ważności: jest jeszcze czas na wizytę */
+    data: tydzienWczesniej(auto.stanTechnicznyDo), godzina: '09:00', minuty: 30,
+    tytul: `Umów badanie techniczne auta ${auto.rejestracja}`,
+    opis: `${auto.model}. Badanie techniczne jest ważne do ${auto.stanTechnicznyDo}. Umów wizytę na stacji kontroli pojazdów.`,
+    przypomnienie: `Za tydzień kończy się badanie techniczne auta ${auto.rejestracja}`
+  });
+  komunikat('Plik z przypomnieniem jest w Pobranych. Otwórz go, aby dodać termin do kalendarza.');
+};
+
 EKRANY.start = {
   tytul: () => 'Start',
   render() {
+    const wImieniuOsoby = wImieniu();
+    if (wImieniuOsoby) return startWImieniu(wImieniuOsoby);
     const os = Stan.osoba();
     const s = Stan.dane;
     const karty = kartyNaStart(os, s);
@@ -58,6 +94,7 @@ EKRANY.start = {
         ? `<div class="karty">${karty.map(kartaSprawy).join('')}</div>`
         : ukryteNaStart(os, s) ? '' : stanPusty({ ikona: 'ok', ton: 'ok', tytul: 'Wszystkie Twoje sprawy są załatwione.', tresc: 'Gdy pojawi się ważny termin lub świadczenie, zobaczysz je tutaj.' })}
       ${ukryteNaStart(os, s)}
+      ${upowCofnieteNaStart(os, s)}
 
       <h2 class="sekcja">Twoje dokumenty<button class="link" data-akcja="wszystkie-dokumenty">Zobacz wszystkie</button></h2>
       <ul class="lista">${dokumenty.map((d) => {
