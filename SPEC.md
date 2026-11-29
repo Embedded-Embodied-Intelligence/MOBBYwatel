@@ -135,7 +135,7 @@ Teksty UI, stany błędów i przejścia ekran po ekranie: **AUDYT B2**. Poniżej
 - [ ] Bez upoważnienia (stan początkowy) Ewa nie widzi spraw mamy.
 
 ### P3. Dziennik dostępu + 18+ (Kacper) — AUDYT B2, ekrany 3.1–3.3
-- [ ] „Kto sprawdzał Twoje dane”: filtry Wszystkie / Urzędy i rejestry / Blokada PESEL; 3 wpisy z AUDYT; rozwijane szczegóły (instytucja, rejestr, zakres danych, cel, data).
+- [ ] „Kto sprawdzał Twoje dane”: filtry Wszystkie / Urzędy i rejestry / Zastrzeżenie PESEL; 3 wpisy z AUDYT; rozwijane szczegóły (instytucja, rejestr, zakres danych, cel, data).
 - [ ] „Nie rozpoznaję tego sprawdzenia — zgłoś” → potwierdzenie → sukces z numerem UODO/2026/11842; wpis dostaje oznaczenie „Zgłoszone”.
 - [ ] „Potwierdź tylko wiek 18+”: dwa bloki *Przekażesz wyłącznie* / *Zostaje ukryte* → Face ID → kod QR z odliczaniem 60 s, po 0 kod zamazany + „Wygeneruj nowy kod”.
 - [ ] Kod 18+ nie zawiera i nie pokazuje imienia, PESEL ani daty urodzenia.

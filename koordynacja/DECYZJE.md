@@ -20,3 +20,4 @@
 | D-16 | 2026-11-28 | Dopłata w piśmie Haliny: 6,00 zł zamiast 86 zł | Realna stawka podatku od lokali mieszkalnych (~1,25 zł/m²) |
 | D-17 | 2026-11-28 | Etykiety potwierdzenia: Odbiorca · Jak wyślemy · Jakie dane przekażemy · Co się stanie potem | Prosty język; ta sama przejrzystość |
 | D-18 | 2026-11-28 | Jedna nazwa statusu 800+: „ZUS sprawdza wniosek”; bez obietnicy „5 dni” | Spójność; nie obiecujemy terminu, którego ZUS nie gwarantuje |
+| D-19 | 2026-11-29 | Filtr dziennika: „Zastrzeżenie PESEL” | Nazwa ustawowa, spójna z sekcją Prywatność |
