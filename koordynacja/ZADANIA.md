@@ -40,7 +40,8 @@ Punkty kontrolne (**PK**) to miejsca, w których koordynator powinien zrobić pr
 - **Zakres:** SPEC 7/P4, AUDYT B2 ekrany 4.1–4.4, plik .ics generowany lokalnie, przełącznik „Pokaż: po wizycie”.
 
 ### Z-006 P3: dziennik dostępu + kod 18+ (Kacper)
-- **Status:** W TOKU
+- **Status:** DO PRZEGLĄDU
+- **Notatka:** raport `raporty/007-Z-006.md`
 - **Zakres:** SPEC 7/P3, AUDYT B2 ekrany 3.1–3.3. Generator QR i licznik możesz wziąć z `mockup/znak*.js`.
 
 ### Z-007 P2: „Pomagam mamie” (Halina ↔ Ewa) — **PK3**

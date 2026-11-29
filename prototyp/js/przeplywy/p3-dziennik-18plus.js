@@ -63,7 +63,6 @@ EKRANY.dziennik = {
         <div class="filtry" role="group" aria-label="Pokaż wpisy">
           ${FILTRY_DZIENNIKA.map((f) => `<button class="filtr" data-akcja="filtr-dziennika" data-arg="${f.id}" aria-pressed="${f.id === filtrDziennika}">${f.nazwa}<span class="niewidoczne">, </span><span class="liczba">${liczba(f.id)}</span></button>`).join('')}
         </div>
-        <p class="niewidoczne" role="status">${odmiana(widoczne.length, 'wpis', 'wpisy', 'wpisów')}</p>
         ${widoczne.length
           ? `<ul class="wpisy">${widoczne.map(wpisDziennika).join('')}</ul>`
           : stanPusty({ ikona: 'oko', tytul: 'Brak wpisów w tej grupie.', tresc: 'Wybierz „Wszystkie”, aby zobaczyć całą listę.' })}
@@ -72,7 +71,12 @@ EKRANY.dziennik = {
   }
 };
 
-AKCJE['filtr-dziennika'] = (id) => { filtrDziennika = id; App.render(); };
+AKCJE['filtr-dziennika'] = (id) => {
+  filtrDziennika = id;
+  App.render();
+  const n = wpisyDziennika(Stan.osoba().id).filter((w) => id === 'wszystkie' || w.kategoria === id).length;
+  oglos(`Widoczne: ${odmiana(n, 'wpis', 'wpisy', 'wpisów')}.`);
+};
 
 AKCJE['rozwin-wpis'] = (id) => {
   if (rozwinieteWpisy.has(id)) rozwinieteWpisy.delete(id); else rozwinieteWpisy.add(id);
@@ -218,7 +222,7 @@ function tyknijKod() {
   if (s <= 0) { clearInterval(zegarKodu); zegarKodu = null; App.render(); oglos('Kod wygasł ze względów bezpieczeństwa.'); return; }
   $('.kod18-czas', ekranKodu).textContent = mmss(s);
   $('.kod18-pasek i', ekranKodu).style.width = `${(s / CZAS_KODU) * 100}%`;
-  if (s === 10) oglos('Kod wygaśnie za 10 sekund.');
+  if (s <= 10 && !kod18.ostrzezenie) { kod18.ostrzezenie = true; oglos('Kod wygaśnie za 10 sekund.'); }
 }
 
 EKRANY.kod18 = {
@@ -233,7 +237,7 @@ EKRANY.kod18 = {
           <span class="pieczec">${ikona('tarcza')}Tylko wiek 18+</span>
           <div class="kod18-obraz">${kodQr(kod18?.ziarno || 1, wygasl ? 'Kod 18+ wygasł' : 'Jednorazowy kod QR. Potwierdza tylko wiek 18+.')}</div>
           ${wygasl
-            ? `<p class="kod18-wygasl" role="status">${ikona('zegar', 'ik-mala')}Kod wygasł ze względów bezpieczeństwa.</p>`
+            ? `<p class="kod18-wygasl">${ikona('zegar', 'ik-mala')}Kod wygasł ze względów bezpieczeństwa.</p>`
             : `<p class="kod18-licznik">Kod wygaśnie za <b class="kod18-czas liczby">${mmss(s)}</b></p>
                <span class="kod18-pasek" aria-hidden="true"><i style="width:${(s / CZAS_KODU) * 100}%"></i></span>`}
         </div>
