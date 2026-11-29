@@ -57,14 +57,14 @@ Punkty kontrolne (**PK**) to miejsca, w których koordynator powinien zrobić pr
   Chipy kontekstowe, „Wyjaśnij prostym językiem” dla pisma z P2, odpowiedź poza zakresem. Asystent nigdy nie wysyła wniosków.
 
 ### Z-009 Pełny pokaz, audyt i szlif — **PK4**
-- **Status:** DO PRZEGLĄDU
-- **Notatka:** raport `raporty/010-Z-009.md`; poprawki z `uwagi/010-Z-009.md` w `raporty/011-Z-009.md`
+- **Status:** ZAAKCEPTOWANE
+- **Notatka:** poprawki z uwag 010 zrobione (raport 011)
 - **Zakres:** test e2e całego 3-minutowego pokazu (AUDYT B6) od „Zacznij pokaz od nowa”; podagenci:
   `audytor-dostepnosci` i `redaktor-jezyka`; poprawki; SPEC rozdz. 9 w całości.
 
 ### Z-010 Publikacja
 - **Status:** ZABLOKOWANE
-- **Notatka:** sposób publikacji wybierze człowiek na końcu (opcje: własny VPS z subdomeną i nginx + Let's Encrypt, GitHub Pages, strona zgłoszenia we Framerze z wbudowanym prototypem). Nie zaczynaj Z-010 przed decyzją — po Z-009 ustaw ZABLOKOWANE.
+- **Notatka:** wybrano własny VPS (OVHcloud) z subdomeną (D-24); konfiguracja po stronie człowieka wg instrukcji koordynatora
 - **Zakres:** workflow GitHub Actions publikujący `prototyp/` na GitHub Pages (albo instrukcja dla Netlify/Cloudflare Pages).
   Włączenie hostingu w ustawieniach robi **człowiek** — przygotuj instrukcję krok po kroku w raporcie i ustaw `ZABLOKOWANE`.
 - **Gotowe gdy:** człowiek potwierdzi publiczny adres https działający w oknie prywatnym.

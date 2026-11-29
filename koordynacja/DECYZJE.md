@@ -25,3 +25,4 @@
 | D-21 | 2026-11-29 | Chipy asystenta zależne od osoby i kontekstu | Asystent podpowiada sprawy, które ta osoba naprawdę ma |
 | D-22 | 2026-11-29 | Baner: „Działasz w imieniu Haliny Wiśniewskiej (do 30.11.2027)” | Poprawna polszczyzna (dopełniacz) |
 | D-23 | 2026-11-29 | Przycisk: „Zgłoś to sprawdzenie do UODO” | Czasownik na początku, forma „Ty” |
+| D-24 | 2026-11-29 | Publikacja na własnym VPS (OVHcloud) z subdomeną, nginx + Let's Encrypt | Wybór człowieka; pełna kontrola, niezależne od widoczności repo |
