@@ -45,7 +45,7 @@ function liczbaNowychPism(osoba) {
 function renderPasek() {
   const os = Stan.osoba();
   const prosciej = Stan.prosciej();
-  const nowe = liczbaNowychPism(osobaSpraw());
+  const nowe = osobaPism() ? liczbaNowychPism(osobaPism()) : 0;
   $('#pasek').innerHTML = `
     <button class="awatar" data-akcja="menu-osoby" aria-haspopup="dialog" aria-label="${esc(os.imie)} ${esc(os.nazwisko)}. Zmień osobę w pokazie">
       <span class="inicjal" aria-hidden="true">${esc(os.imie[0])}</span>

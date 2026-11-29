@@ -178,7 +178,7 @@ test.describe('P2 / Ewa', () => {
 
     // baner kontekstu
     await expect(baner(page)).toBeVisible();
-    await expect(baner(page)).toContainText(/Działasz w\simieniu: Halina Wiśniewska \(do 30\.11\.2027\)/);
+    await expect(baner(page)).toContainText(/Działasz w\simieniu: Halina Wiśniewska \(do\s30\.11\.2027\)/);
     await expect(baner(page).locator('[data-akcja=wroc-do-siebie]')).toHaveText(/Wróć do siebie/);
     await expect(h1(page)).toHaveText('Sprawy mamy');
     await expect(ekran(page)).toContainText('Betaloc ZOK 50 mg');

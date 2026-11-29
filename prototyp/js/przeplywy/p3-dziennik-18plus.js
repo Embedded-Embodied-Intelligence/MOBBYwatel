@@ -15,6 +15,7 @@ const rozwinieteWpisy = new Set();
 const zgloszenieWpisu = (id) => Stan.dane.zgloszeniaUODO.find((z) => z.wpis === id);
 
 AKCJE['start-dziennik'] = () => {
+  if (wImieniu()) { Nav.doPoczatku('prywatnosc'); return; }   /* w kontekście mamy Prywatność jest poza upoważnieniem */
   filtrDziennika = 'wszystkie';
   rozwinieteWpisy.clear();
   Nav.idz('dziennik', {}, { zakladka: 'prywatnosc' });
@@ -164,7 +165,7 @@ const osoba18 = (os) => {
   return rok - r - ((miesiac < m || (miesiac === m && dzien < d)) ? 1 : 0) >= 18;
 };
 
-AKCJE['start-18plus'] = () => Nav.idz('wiek18', {}, { zakladka: 'prywatnosc' });
+AKCJE['start-18plus'] = () => (wImieniu() ? Nav.doPoczatku('prywatnosc') : Nav.idz('wiek18', {}, { zakladka: 'prywatnosc' }));
 
 EKRANY.wiek18 = {
   tytul: () => 'Potwierdź tylko wiek 18+',

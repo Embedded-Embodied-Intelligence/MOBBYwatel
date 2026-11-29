@@ -25,6 +25,8 @@ const upowAktywne = () => upow()?.status === 'aktywne';
 const wImieniu = () => (Stan.dane.dzialamWImieniu && upowAktywne() && upow().dla === Stan.dane.osoba ? OSOBY[Stan.dane.dzialamWImieniu] : null);
 /* osoba, której sprawy widać na ekranie: Halina, gdy Ewa działa w jej imieniu */
 const osobaSpraw = () => wImieniu() || Stan.osoba();
+/* czyje pisma widać: w kontekście mamy tylko wtedy, gdy upoważnienie obejmuje pisma (inaczej null) */
+const osobaPism = () => (wImieniu() ? (upow().zakres.includes('pisma') ? wImieniu() : null) : Stan.osoba());
 const nazwyZakresu = (ids) => UPOWAZNIENIE.zakresy.filter((z) => ids.includes(z.id)).map((z) => z.krotko);
 const maskaPesel = (p) => `${p.slice(0, 6)}•••${p.slice(-2)}`;
 
@@ -156,7 +158,8 @@ AKCJE['upow-reczne'] = (arg, form) => {
   else if (!peselPoprawny(f.pesel)) f.bladPeselu = 'W tym numerze PESEL jest błąd. Sprawdź cyfry i spróbuj jeszcze raz.';
   if (!f.bladImienia && !f.bladPeselu) {
     const kto = KOLEJNOSC_OSOB.map((id) => OSOBY[id]).find((o) => o.pesel === f.pesel);
-    if (!kto || kto.id !== 'ewa') f.bladPeselu = 'Nie znaleźliśmy tej osoby w aplikacji mObywatel. Sprawdź dane. Jeśli są dobre, ta osoba musi najpierw zainstalować aplikację.';
+    if (kto && kto.id === Stan.dane.osoba) f.bladPeselu = `Nie możesz upoważnić ${rodz(kto, 'samej', 'samego')} siebie. Wpisz dane bliskiej osoby.`;
+    else if (!kto || kto.id !== 'ewa') f.bladPeselu = 'Nie znaleźliśmy tej osoby w aplikacji mObywatel. Sprawdź dane. Jeśli są dobre, ta osoba musi najpierw zainstalować aplikację.';
     else if (`${kto.imie} ${kto.nazwisko}`.toLowerCase() !== f.imie.replace(/\s+/g, ' ').toLowerCase()) f.bladImienia = 'Imię i nazwisko nie pasują do numeru PESEL. Sprawdź dane.';
   }
   if (f.bladImienia || f.bladPeselu) {
@@ -432,9 +435,12 @@ function renderKontekst() {
   const el = $('#kontekst');
   const kto = wImieniu();
   el.hidden = !kto;
+  el.setAttribute('role', 'region');
+  el.setAttribute('aria-label', 'Działanie w imieniu innej osoby');
   el.innerHTML = kto ? `
-    <p><span class="niewidoczne">Uwaga: </span>Działasz w imieniu: <b>${esc(kto.imie)} ${esc(kto.nazwisko)}</b> <span class="liczby">(do ${esc(upow().do)})</span></p>
+    <p><span class="niewidoczne">Uwaga: </span>Działasz w imieniu: <b>${esc(kto.imie)} ${esc(kto.nazwisko)}</b> <span class="liczby">(do&nbsp;${esc(upow().do)})</span></p>
     <button class="kontekst-wroc" data-akcja="wroc-do-siebie">${ikona('cofnij')}Wróć do siebie</button>` : '';
+  twardeSpacje(el);
 }
 
 /* Start w kontekście mamy: e-recepta i pisma w zakresie upoważnienia */

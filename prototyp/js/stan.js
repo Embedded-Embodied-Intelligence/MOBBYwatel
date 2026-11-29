@@ -49,6 +49,17 @@ const Stan = (() => {
   if (!(Date.now() - stan.startPokazu < 12 * 3600000)) stan.startPokazu = Date.now();
   zapisz();   /* zapis od razu zastępuje stan ze starszej wersji prototypu */
 
+  /* pokaz w dwóch oknach (Halina i Ewa obok siebie): zmiana w jednym oknie od razu trafia do drugiego */
+  try {
+    addEventListener('storage', (e) => {
+      if (e.key !== KLUCZ || !e.newValue) return;
+      try {
+        const nowy = JSON.parse(e.newValue);
+        if (nowy && nowy.wersja === WERSJA && OSOBY[nowy.osoba]) { stan = { ...poczatkowy(), ...nowy, osoba: stan.osoba }; powiadom(); }
+      } catch (blad) { /* uszkodzony zapis z innego okna: zostaje bieżący stan */ }
+    });
+  } catch (e) { /* bez nasłuchu */ }
+
   /* ?osoba=jan w adresie wybiera osobę (jak we wzorcu) */
   try {
     const zAdresu = new URLSearchParams(location.search).get('osoba');

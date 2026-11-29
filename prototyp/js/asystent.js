@@ -8,7 +8,7 @@ const Asystent = (() => {
   let licznik = 0;
 
   /* osoba, której sprawy dotyczy rozmowa (Halina, gdy Ewa działa w jej imieniu) */
-  const ktoSprawy = () => (typeof osobaSpraw === 'function' ? osobaSpraw() : Stan.osoba());
+  const ktoSprawy = () => osobaPism();
   const wImieniuMamy = () => typeof wImieniu === 'function' && !!wImieniu();
 
   /* ---------- odpowiedzi ---------- */
@@ -19,6 +19,7 @@ const Asystent = (() => {
 
   function odpowiedzPismo() {
     const os = ktoSprawy();
+    if (!os) return '<p>Twoje upoważnienie nie obejmuje pism mamy. Poproś mamę, żeby je dodała.</p>';
     const p = os.pisma.find((x) => x.doplata);
     if (!p) {
       const u = Stan.dane.upowaznienie;
@@ -179,16 +180,19 @@ const Asystent = (() => {
     zapytaj(pytanie);
     $('#asystent-wpis')?.focus({ preventScroll: true });
   };
+  /* w kontekście mamy asystent prowadzi tylko do jej spraw; inne sprawy otwiera po powrocie do siebie */
+  const AKCJE_KONTEKSTU = ['recepta-qr', 'otworz-pismo', 'wyjasnij-pismo', 'dzialaj-w-imieniu', 'wroc-do-siebie'];
   AKCJE['asystent-idz'] = (arg) => {
     const [akcja, cel] = arg.split('|');
     Arkusz.zamknij();
+    if (wImieniuMamy() && !AKCJE_KONTEKSTU.includes(akcja)) AKCJE['wroc-do-siebie']();
     AKCJE[akcja]?.(cel || undefined);
   };
   AKCJE['asystent-mikrofon'] = () => komunikat('W pokazie asystent przyjmuje tylko pytania pisane.');
 
   /* przypomnienie o terminie dopłaty z pisma */
   AKCJE['kalendarz-pismo'] = (id) => {
-    const p = ktoSprawy().pisma.find((x) => x.id === id);
+    const p = ktoSprawy()?.pisma.find((x) => x.id === id);
     if (!p) return;
     pobierzKalendarz({
       plik: `termin-${p.terminDoplaty.split('.').reverse().join('-')}.ics`,

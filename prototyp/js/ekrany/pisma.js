@@ -5,7 +5,8 @@ const czyPrzeczytane = (os, p) => p.przeczytane || Stan.dane.przeczytanePisma.in
 EKRANY.pisma = {
   tytul: () => 'Pisma',
   render() {
-    const os = osobaSpraw();
+    const os = osobaPism();
+    if (!os) return zakladkaWImieniu(wImieniu(), 'Pisma');
     const lista = os.pisma.length
       ? `<ul class="lista">${os.pisma.map((p) => `<li><button class="wiersz" data-akcja="otworz-pismo" data-arg="${p.id}">
           <span class="kolko">${ikona('pismo')}</span>
@@ -23,9 +24,10 @@ EKRANY.pisma = {
 };
 
 EKRANY.pismo = {
-  tytul: ({ id }) => osobaSpraw().pisma.find((p) => p.id === id)?.tytul || 'Pismo',
+  tytul: ({ id }) => osobaPism()?.pisma.find((p) => p.id === id)?.tytul || 'Pismo',
   render({ id }) {
-    const os = osobaSpraw();
+    const os = osobaPism();
+    if (!os) return zakladkaWImieniu(wImieniu(), 'Pisma');
     const p = os.pisma.find((x) => x.id === id);
     if (!p) return EKRANY.brak.render();
     const wiersze = [['Od', p.nadawca], ['Data', p.data]];
@@ -40,7 +42,8 @@ EKRANY.pismo = {
       </div>` : ''}`;
   },
   po(korzen, { id }) {
-    const os = osobaSpraw();
+    const os = osobaPism();
+    if (!os) return;
     const klucz = `${os.id}:${id}`;
     const p = os.pisma.find((x) => x.id === id);
     /* Ewa w imieniu mamy: przeczytanie pisma trafia do dziennika Haliny (raz na pismo) */
