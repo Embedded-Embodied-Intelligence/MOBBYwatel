@@ -126,3 +126,26 @@ for (const tryb of [
     });
   });
 }
+
+/* audyt dostępności (Z-009): telefon w poziomie = pełny ekran (WCAG 1.3.4), nie ramka desktopowa */
+for (const [w, h] of [[844, 390], [568, 320]]) {
+  test.describe(`telefon w poziomie ${w}×${h}`, () => {
+    test.use({ viewport: { width: w, height: h }, hasTouch: true, isMobile: true });
+    test('pełny ekran, bez zmniejszania, awatar i nawigacja w oknie', async ({ page }) => {
+      const z = obserwuj(page);
+      await page.goto('./?osoba=marta');
+      await expect(h1(page)).toBeVisible();
+      const r = await page.evaluate(() => {
+        const t = document.querySelector('#telefon');
+        const nav = document.querySelector('#nawigacja').getBoundingClientRect();
+        const awatar = document.querySelector('#pasek [data-akcja=menu-osoby]').getBoundingClientRect();
+        return { top: t.getBoundingClientRect().top, zoom: getComputedStyle(t).zoom, awatarTop: awatar.top, navBottom: nav.bottom, h: innerHeight };
+      });
+      expect(r.top).toBe(0);
+      expect(Number(r.zoom)).toBe(1);
+      expect(r.awatarTop).toBeGreaterThanOrEqual(0);
+      expect(r.navBottom).toBeLessThanOrEqual(r.h + 0.5);
+      bezBledow(z);
+    });
+  });
+}

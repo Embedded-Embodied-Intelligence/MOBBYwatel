@@ -124,12 +124,12 @@ EKRANY['dowod-wniosek'] = {
     const u = urzadWniosku(w);
     return `
       <h1 class="tytul" tabindex="-1">Wniosek o nowy dowód</h1>
-      <p class="podtytul">Dodaj zdjęcie i sprawdź termin wizyty. Wniosek jest bezpłatny. Twoje dane pobraliśmy z rejestru PESEL.</p>
+      <p class="podtytul">Dodaj zdjęcie i sprawdź termin wizyty. Wniosek jest bezpłatny. Twoje dane pobraliśmy z Rejestru PESEL.</p>
 
       <section class="karta karta-danych" aria-labelledby="dowod-dane">
         <h2 class="karta-tytul" id="dowod-dane"><span class="kolko">${ikona('osoba')}</span>Twoje dane</h2>
         ${listaDanych([['Imię i nazwisko', `${os.imie} ${os.nazwisko}`], ['PESEL', os.pesel], ['Data urodzenia', os.dataUrodzenia], ['Miejsce urodzenia', os.miejsceUrodzenia]])}
-        <p class="zrodlo">${ikona('rejestr', 'ik-mala')}Dane z rejestru PESEL</p>
+        <p class="zrodlo">${ikona('rejestr', 'ik-mala')}Dane z Rejestru PESEL</p>
       </section>
 
       <section class="karta karta-danych krok" aria-labelledby="krok-zdjecie" id="zdjecie-dowod" tabindex="-1">
@@ -157,7 +157,7 @@ EKRANY['dowod-wniosek'] = {
         <button class="przycisk drugi" data-akcja="zmien-termin-dowod">${ikona('kalendarz')}${w.wizyta ? 'Zmień urząd lub termin' : 'Zarezerwuj termin'}</button>
       </section>
 
-      <button class="przycisk glowny odstep-gora" data-akcja="do-potwierdzenia-dowod">Sprawdź i wyślij wniosek</button>`;
+      <button class="przycisk glowny odstep-gora" data-akcja="do-potwierdzenia-dowod">Przejdź do potwierdzenia</button>`;
   }
 };
 
@@ -250,7 +250,7 @@ EKRANY['dowod-termin'] = {
         ${dzien.godziny.map((g) => {
           const biezaca = w.wizyta && w.wizyta.urzad === urzadId && w.wizyta.data === dzien.data && w.wizyta.godzina === g;
           return `<button class="przycisk ${biezaca ? 'glowny' : 'drugi'}" data-akcja="zapisz-termin-dowod" data-arg="${urzadId}|${dzien.data}|${g}"${biezaca ? ' aria-current="true"' : ''}
-            aria-label="${esc(terminSlownie({ data: dzien.data, godzina: g }))}${biezaca ? ', wybrany termin' : ''}">${godzinaSlownie(g)}</button>`;
+            aria-label="${godzinaSlownie(g)}, ${esc(terminSlownie({ data: dzien.data, godzina: g }).replace(/, godz\. .*$/, ''))}${biezaca ? ', wybrany termin' : ''}">${godzinaSlownie(g)}</button>`;
         }).join('')}
       </div>` : stanPusty({
         ikona: 'kalendarz',
@@ -385,12 +385,12 @@ function etapyDowod(sprawa) {
 }
 
 EKRANY['dowod-sukces'] = {
-  tytul: () => 'Wniosek wysłany',
+  tytul: () => 'Wniosek o nowy dowód wysłany',
   render() {
     const sprawa = Stan.dane.sprawy.find((x) => x.id === 'dowod');
     if (!sprawa) return EKRANY.brak.render();
     return `
-      ${banerSukcesu({ tytul: 'Wniosek o nowy dowód wysłany', tresc: `Teraz złóż odciski palców do ${dataSlownie(WNIOSEK_DOWOD.terminOstateczny)} Nie musisz zapisywać numeru sprawy. Postęp zobaczysz w zakładce Sprawy.` })}
+      ${banerSukcesu({ tytul: 'Wniosek o nowy dowód wysłany', tresc: `Teraz złóż odciski palców do ${dataSlownie(WNIOSEK_DOWOD.terminOstateczny)} Numer sprawy: ${WNIOSEK_DOWOD.nrWniosku}. Nie musisz go zapisywać. Sprawa jest na Twojej liście w zakładce Sprawy.` })}
       <h2 class="sekcja">Twój nowy dowód — postęp sprawy</h2>
       <div class="karta">${osCzasu(etapyDowod(sprawa))}</div>
       <button class="przycisk glowny odstep-gora" data-akcja="na-start">Wróć na ekran Start</button>`;

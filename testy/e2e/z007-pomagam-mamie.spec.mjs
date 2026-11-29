@@ -111,7 +111,7 @@ test.describe('P2 / Halina: tryb „Prościej” i nadanie upoważnienia', () =>
     await page.locator('[data-akcja=upow-do-potwierdzenia]').click();
     await expect(h1(page)).toHaveText('Potwierdź upoważnienie');
     await expect(ekran(page)).toContainText(/31\smarca 2027/);
-    await expect(page.locator('.potwierdzenie')).toContainText('Twoje e-recepty');
+    await expect(page.locator('.potwierdzenie')).toContainText('Twoje e‑recepty');
     await expect(page.locator('.potwierdzenie')).not.toContainText('dowodu osobistego');
     bezBledow(z);
   });
@@ -137,7 +137,7 @@ test.describe('P2 / Halina: tryb „Prościej” i nadanie upoważnienia', () =>
     await expect(arkusz(page)).toContainText('Czy na pewno cofnąć upoważnienie Ewy?');
     await expect(arkusz(page)).toContainText('Ewa straci dostęp od razu.');
     await zrzut(page, 'Z-007-2-3-cofnij-arkusz.png');
-    await page.locator('#warstwy [data-akcja=zamknij-arkusz]', { hasText: 'Zostaw' }).click();
+    await page.locator('#warstwy [data-akcja=zamknij-arkusz]', { hasText: 'Nie cofaj' }).click();
     expect((await stan(page)).upowaznienie.status).toBe('aktywne');
     await page.locator('[data-akcja=cofnij-upow]').click();
     await page.locator('#warstwy [data-akcja=cofnij-upow-tak]').click();
@@ -160,7 +160,7 @@ test.describe('P2 / Ewa', () => {
     bezBledow(z);
   });
 
-  test('pełny przepływ: Ewa widzi upoważnienie, baner kontekstu, e-recepta z QR, pismo, wyjaśnienie, dziennik u Haliny, cofnięcie', async ({ page }) => {
+  test('pełny przepływ: Ewa widzi upoważnienie, baner kontekstu, e‑recepta z QR, pismo, wyjaśnienie, dziennik u Haliny, cofnięcie', async ({ page }) => {
     const z = obserwuj(page);
     await zaladuj(page, 'halina');
     await nadajUpowaznienie(page);
@@ -188,9 +188,9 @@ test.describe('P2 / Ewa', () => {
     await page.locator('#ekran').evaluate((el) => { el.scrollTop = 400; });
     await expect(baner(page)).toBeInViewport();
 
-    // e-recepta
+    // e‑recepta
     await page.locator('#ekran [data-akcja=recepta-qr]').click();
-    await expect(h1(page)).toHaveText('e-Recepta: Betaloc ZOK 50 mg');
+    await expect(h1(page)).toHaveText('e‑Recepta: Betaloc ZOK 50 mg');
     await expect(page.locator('#ekran .kod-qr')).toBeVisible();
     await expect(ekran(page)).toContainText('4829');
     await expect(baner(page)).toBeVisible();
@@ -215,7 +215,7 @@ test.describe('P2 / Ewa', () => {
     await expect(h1(page)).toHaveText('Dziennik działań Ewy');
     const wpisy = page.locator('.dziennik-dzialan li');
     await expect(wpisy).toHaveCount(3);
-    await expect(wpisy.nth(2)).toContainText('Ewa wyświetliła kod Twojej e-recepty na Betaloc ZOK 50 mg');
+    await expect(wpisy.nth(2)).toContainText('Ewa wyświetliła kod Twojej e‑recepty na Betaloc ZOK 50 mg');
     await expect(wpisy.nth(1)).toContainText('pismo');
     await expect(wpisy.nth(0)).toContainText('wyjaśnienie');
     await expect(wpisy.first()).toContainText(/28\.11\.2026, \d{2}:\d{2}/);

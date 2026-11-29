@@ -54,7 +54,7 @@ const rodz = (osoba, k, m) => (osoba.plec === 'K' ? k : m);
 /* PL77102010260000000012345678 → „PL 77 1020 •••• •••• •••• 5678” (twarde spacje: numer się nie łamie) */
 function ibanMaska(iban) {
   const cyfry = iban.replace(/\D/g, '');
-  return ['PL', cyfry.slice(0, 2), cyfry.slice(2, 6), '••••', '••••', '••••', cyfry.slice(-4)].join('\u00a0');
+  return `PL\u00a0${cyfry.slice(0, 2)} ${cyfry.slice(2, 6)} •••• •••• •••• ${cyfry.slice(-4)}`;
 }
 
 /* ---------- status: zawsze ikona + tekst + kolor ---------- */
@@ -163,6 +163,12 @@ function dokumentyOsoby(osoba) {
 
 /* twarde spacje, żeby nie rozdzielać na końcu wiersza: jednoliterowych słów („w”, „z”, „i”…),
    liczby i słowa po niej („2 minuty”) oraz serii i numeru dokumentu („CDJ 889540”) */
+/* te same zasady dla pojedynczego tekstu (komunikaty) */
+function twardeSpacjeTekst(t) {
+  return t.replace(/(^|\s)([aiouwzAIOUWZ]) /g, '$1$2\u00a0').replace(/(\d) (?=\p{L})/gu, '$1\u00a0')
+    .replace(/(^|[^\p{L}])([eE])-(?=\p{L})/gu, '$1$2\u2011');
+}
+
 function twardeSpacje(korzen) {
   const chodzik = document.createTreeWalker(korzen, NodeFilter.SHOW_TEXT);
   for (let w = chodzik.nextNode(); w; w = chodzik.nextNode()) {
@@ -170,7 +176,8 @@ function twardeSpacje(korzen) {
     const po = przed
       .replace(/(^|\s)([aiouwzAIOUWZ]) /g, '$1$2\u00a0')
       .replace(/(\d) (?=\p{L})/gu, '$1\u00a0')
-      .replace(/\b([A-Z]{3}) (?=\d{6}\b)/g, '$1\u00a0');
+      .replace(/\b([A-Z]{3}) (?=\d{6}\b)/g, '$1\u00a0')
+      .replace(/(^|[^\p{L}])([eE])-(?=\p{L})/gu, '$1$2\u2011');
     if (po !== przed) w.nodeValue = po;
   }
 }
@@ -207,6 +214,7 @@ const Arkusz = (() => {
     twardeSpacje(warstwy);
     $('.arkusz-tresc', warstwy).scrollTop = przewiniecie;
     $('#aplikacja').inert = true;
+    /* Panel pokazu zostaje aktywny: prowadzący może zmienić osobę przy otwartym arkuszu (arkusz się wtedy zamyka) */
     const cel = (fokus && $(fokus, warstwy)) || (pierwszy && $('#arkusz-tytul'));
     if (cel) cel.focus({ preventScroll: true });
   }
@@ -228,13 +236,17 @@ const Arkusz = (() => {
       warstwa.classList.add('zamykanie');
       setTimeout(sprzataj, 180);
     } else sprzataj();
-    const cel = powrot && ($(powrot, $('#aplikacja')) || $(powrot, $('#panel-pokazu')));
+    /* fokus wraca na widoczny element, który otworzył arkusz; ukryta kopia w Panelu pokazu się nie liczy */
+    const widoczny = (el) => el && el.getClientRects().length > 0;
+    const kandydaci = powrot ? [$(powrot, $('#aplikacja')), $(powrot, $('#panel-pokazu'))] : [];
+    const cel = kandydaci.find(widoczny) || $('#pasek [data-akcja=menu-osoby]');
     if (cel) cel.focus({ preventScroll: true });
     if (poZamknieciu) poZamknieciu();
   }
 
-  /* pętla fokusu: Tab z ostatniego elementu wraca na pierwszy */
+  /* pętla fokusu: Tab z ostatniego elementu wraca na pierwszy; nakładka Face ID / skanera trzyma fokus u siebie */
   document.addEventListener('keydown', (e) => {
+    if (e.key === 'Tab' && $('#weryfikacja')?.children.length) { e.preventDefault(); return; }
     if (!biezacy) return;
     if (e.key === 'Escape') { e.preventDefault(); zamknij(); return; }
     if (e.key !== 'Tab') return;
@@ -250,7 +262,8 @@ const Arkusz = (() => {
   return {
     otworz,
     zamknij,
-    odswiez() { if (biezacy) rysuj(false); },
+    /* arkusz z własnym odświeżaniem (asystent) nie jest przerysowywany przy zmianie stanu aplikacji */
+    odswiez(wymus = false) { if (biezacy && (wymus || !biezacy.bezOdswiezania)) rysuj(false); },
     get otwarty() { return !!biezacy; }
   };
 })();
@@ -263,20 +276,27 @@ function oglos(tekst) {
 }
 
 /* ---------- komunikat (toast + aria-live) ---------- */
+/* toast pod górnym paskiem (nie zasłania głównych przycisków), znika po 3 s; gdy otwarty jest arkusz —
+   tylko ogłoszenie dla czytnika, bez toastu (uwagi 008, pkt 4) */
 const komunikat = (() => {
   let timer;
   return (tekst) => {
+    if (Arkusz.otwarty) { oglos(tekst); return; }
     const k = $('#komunikat');
+    const nad = $('#kontekst:not([hidden])') || $('#pasek');
+    const telefon = $('#telefon');
+    const skala = parseFloat(getComputedStyle(telefon).zoom) || 1;
+    k.style.top = `${(nad.getBoundingClientRect().bottom - telefon.getBoundingClientRect().top) / skala + 8}px`;
     clearTimeout(timer);
     k.classList.remove('widoczny');
     k.textContent = '';
     setTimeout(() => {
-      k.textContent = tekst;
+      k.textContent = twardeSpacjeTekst(tekst);
       k.classList.add('widoczny');
       timer = setTimeout(() => {
         k.classList.remove('widoczny');
         timer = setTimeout(() => { k.textContent = ''; }, 300);
-      }, 4500);
+      }, 3000);
     }, 60);
   };
 })();

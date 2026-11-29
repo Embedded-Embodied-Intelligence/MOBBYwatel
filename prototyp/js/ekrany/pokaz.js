@@ -24,7 +24,7 @@ EKRANY['o-prototypie'] = {
     <h2 class="sekcja">Jak działa pokaz</h2>
     <div class="karta">
       <p>W pokazie jest ${dzisSlownie().toLowerCase()} Zegar rusza o 10:14. Wszystkie terminy liczymy od tej daty.</p>
-      <p>Osobę zmienisz w Panelu pokazu. Na komputerze panel jest obok telefonu. Na telefonie otworzysz go, gdy dotkniesz kółka z inicjałem w lewym górnym rogu. Tam też zaczniesz pokaz od nowa.</p>
+      <p>Osobę zmienisz w Panelu pokazu. Na komputerze panel jest obok telefonu. Na telefonie dotknij przycisku z inicjałem na górnym pasku. Tam też zaczniesz pokaz od nowa.</p>
     </div>
 
     <h2 class="sekcja">Licencja</h2>

@@ -142,7 +142,7 @@ test.describe('P3: dane', () => {
     const e = page.locator('#ekran');
     await expect(e).toContainText('FN-PN.3120.4417.2026');
     await expect(e).toContainText('26.11.2026');
-    await expect(e).toContainText('e-Doręczenia');
+    await expect(e).toContainText('e‑Doręczenia');
     await expect(e).toContainText(/48,20\sm² na 52,70\sm²/);
     await expect(e).toContainText(/6,00\szł/);
     await expect(e).not.toContainText('86');

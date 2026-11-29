@@ -100,7 +100,7 @@ const poziomArkusza = (page) => page.evaluate(() => {
 const CHIPY = {
   marta: ['Kiedy dostanę 800+?', 'Jak zmienić konto do wypłaty?', 'Co, jeśli dane Zofii się nie zgadzają?'],
   halina: ['Wyjaśnij pismo', 'Jak odebrać receptę?', 'Co obejmuje upoważnienie?'],
-  ewa: ['Wyjaśnij pismo', 'Jak przedłużyć badanie techniczne?', 'Co obejmuje upoważnienie?'],
+  ewa: ['Wyjaśnij pismo', 'Kiedy zrobić badanie techniczne?', 'Co obejmuje upoważnienie?'],
   'ewa-mama': ['Wyjaśnij pismo', 'Jak odebrać receptę?', 'Co obejmuje upoważnienie?'],
   kacper: ['Kto sprawdzał moje dane?', 'Jak pokazać tylko wiek 18+?', 'Jak zgłosić sprawdzenie do UODO?'],
   jan: ['Jak złożyć odciski palców?', 'Jakie zdjęcie do dowodu?', 'Kiedy odbiorę nowy dowód?']
@@ -551,7 +551,7 @@ test.describe('Mikrofon, fokus, klawiatura, aria', () => {
     await otworzZStart(page);
     const mik = page.locator('#warstwy [data-akcja=asystent-mikrofon]');
     await mik.click();
-    await expect(page.locator('#komunikat')).toHaveText('W pokazie asystent przyjmuje tylko pytania pisane.');
+    await expect(page.locator('#ogloszenie')).toHaveText('W pokazie asystent przyjmuje tylko pytania pisane.');
     await expect(page.locator('#komunikat')).toHaveAttribute('aria-live', 'polite');
     const r = await mik.boundingBox();
     expect(Math.min(r.width, r.height)).toBeGreaterThanOrEqual(48);
@@ -646,8 +646,8 @@ test.describe('Mikrofon, fokus, klawiatura, aria', () => {
     const log = page.locator('#warstwy .rozmowa');
     await expect(log).toHaveAttribute('role', 'log');
     await expect(log).toHaveAttribute('aria-live', 'polite');
-    await expect(wpis(page)).toHaveAccessibleName('Napisz pytanie');
-    await expect(page.locator('#warstwy [type=submit]')).toHaveAccessibleName('Wyślij pytanie');
+    await expect(wpis(page)).toHaveAccessibleName('Twoje pytanie');
+    await expect(page.locator('#warstwy [type=submit]')).toHaveAccessibleName('Wyślij');
     await wpis(page).fill('800');
     await wpis(page).press('Enter');
     await expect(page.locator('#warstwy .pisze')).toContainText('Asystent pisze');

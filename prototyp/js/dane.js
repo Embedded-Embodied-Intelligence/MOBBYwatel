@@ -196,13 +196,13 @@ const UPOWAZNIENIE = {
 
 /* Dziennik dostępu (Kacper, przepływ 3) */
 const DZIENNIK_DOSTEPU = [
-  { id: 'gdansk', forma: 'm', kategoria: 'urzedy', rejestr: 'Rejestr PESEL', instytucja: 'Urząd Miejski w Gdańsku',
+  { id: 'gdansk', forma: 'm', rejestrGdzie: 'w Rejestrze PESEL', kategoria: 'urzedy', rejestr: 'Rejestr PESEL', instytucja: 'Urząd Miejski w Gdańsku',
     jednostka: 'Wydział Spraw Obywatelskich', data: '24.11.2026', godzina: '11:08',
     cel: 'Obsługa Twojego wniosku o Kartę Mieszkańca', zakres: 'imię, nazwisko, adres zameldowania' },
-  { id: 'ubezpieczyciel', forma: 'mn', kategoria: 'urzedy', rejestr: 'Centralna Ewidencja Pojazdów i Kierowców (CEPiK)', instytucja: 'Ubezpieczenia Bałtyckie S.A.',
+  { id: 'ubezpieczyciel', forma: 'mn', rejestrGdzie: 'w Centralnej Ewidencji Pojazdów i Kierowców', kategoria: 'urzedy', rejestr: 'Centralna Ewidencja Pojazdów i Kierowców (CEPiK)', instytucja: 'Ubezpieczenia Bałtyckie S.A.',
     jednostka: 'Obsługa ubezpieczeń komunikacyjnych', data: '14.11.2026', godzina: '16:42',
     cel: 'Wycena polisy OC na Twoje zapytanie', zakres: 'dane pojazdu GD 2081X, historia ubezpieczenia OC' },
-  { id: 'bank', forma: 'm', kategoria: 'pesel', rejestr: 'Rejestr zastrzeżeń numerów PESEL', instytucja: 'Bank Pomorski S.A.',
+  { id: 'bank', forma: 'm', rejestrGdzie: 'w Rejestrze zastrzeżeń numerów PESEL', kategoria: 'pesel', rejestr: 'Rejestr zastrzeżeń numerów PESEL', instytucja: 'Bank Pomorski S.A.',
     jednostka: 'Weryfikacja klienta', data: '02.11.2026', godzina: '09:15',
     cel: 'Sprawdzenie przed zawarciem umowy, na przykład kredytu', zakres: 'informacja, czy numer PESEL jest zastrzeżony (wynik: zastrzeżony)' }
 ];

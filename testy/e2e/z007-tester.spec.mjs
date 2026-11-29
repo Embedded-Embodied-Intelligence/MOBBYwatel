@@ -201,7 +201,7 @@ test.describe('Z-007 tester / Halina 2.1–2.3', () => {
     await dalej();
     await expect(h1(page)).toBeFocused();
     await expect(ekran(page)).toContainText(/15\ssierpnia 2027/);
-    await expect(page.locator('.potwierdzenie')).toContainText(/e-recept/i);
+    await expect(page.locator('.potwierdzenie')).toContainText(/e‑recept/i);
     await expect(page.locator('.ramka-bezpieczenstwa')).toBeVisible();
     await zrzutCalegoEkranu(page, `${P}2-2-potwierdzenie.png`);
     // Wróć zachowuje wybór
@@ -348,7 +348,7 @@ test.describe('Z-007 tester / Ewa 2.4', () => {
     bezBledow(z);
   });
 
-  test('e-recepta z QR (role=img, kod 4829), pismo, „Wyjaśnij prostym językiem”: 3 zdania + termin + jedna akcja, .ics; każda czynność → wpis z godziną u Haliny', async ({ page }) => {
+  test('e‑recepta z QR (role=img, kod 4829), pismo, „Wyjaśnij prostym językiem”: 3 zdania + termin + jedna akcja, .ics; każda czynność → wpis z godziną u Haliny', async ({ page }) => {
     const z = obserwuj(page);
     await zaladuj(page, 'halina');
     await nadaj(page);

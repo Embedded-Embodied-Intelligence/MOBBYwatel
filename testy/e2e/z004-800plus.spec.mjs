@@ -215,7 +215,7 @@ test.describe('P1 / 1.3–1.4: potwierdzenie, biometria, sukces', () => {
     await expect(etapy.nth(0)).toContainText(/28\.11\.2026, 10:1\d/);
     await expect(etapy.nth(1)).toContainText('Trwa');
     await expect(etapy.nth(2)).toContainText('Czeka');
-    await expect(etapy.nth(3)).toContainText('20.12.2026');
+    await expect(etapy.nth(3)).toContainText(/20\sgrudnia 2026/);
     await zrzut(page, 'Z-004-1-4-sukces.png');
     await zrzutCalegoEkranu(page, 'Z-004-1-4-sukces-calosc.png');
 

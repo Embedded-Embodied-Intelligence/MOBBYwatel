@@ -26,7 +26,7 @@ function kartyNaStart(osoba, s) {
     karty.push({
       id: 'dziennik', ton: 'info', ikona: 'oko', rodzaj: 'Twoje dane',
       tytul: 'Urząd sprawdził Twoje dane',
-      tresc: `${dataKrotko(ostatni.data)} ${ostatni.instytucja} ${ostatni.forma === 'mn' ? 'sprawdziły' : 'sprawdził'} Twoje dane: ${ostatni.rejestr}. Zobacz, w jakim celu.`.replace(/^./, (c) => c.toUpperCase()),
+      tresc: `${dataKrotko(ostatni.data)} ${ostatni.instytucja} ${ostatni.forma === 'mn' ? 'sprawdziły' : 'sprawdził'} Twoje dane ${ostatni.rejestrGdzie}. Zobacz, w jakim celu.`.replace(/^./, (c) => c.toUpperCase()),
       przycisk: { tekst: 'Zobacz, kto sprawdzał', akcja: 'start-dziennik' }
     });
   }
@@ -96,7 +96,7 @@ EKRANY.start = {
       ${ukryteNaStart(os, s)}
       ${upowCofnieteNaStart(os, s)}
 
-      <h2 class="sekcja">Twoje dokumenty<button class="link" data-akcja="wszystkie-dokumenty">Zobacz wszystkie</button></h2>
+      <div class="sekcja-z-linkiem"><h2 class="sekcja">Twoje dokumenty</h2><button class="link" data-akcja="wszystkie-dokumenty">Zobacz wszystkie</button></div>
       <ul class="lista">${dokumenty.map((d) => {
         const st = statusDokumentu(d);
         return `<li><button class="wiersz" data-akcja="otworz-dokument" data-arg="${d.id}">

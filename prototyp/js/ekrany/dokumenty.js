@@ -62,7 +62,7 @@ EKRANY.dokument = {
     const ostrzezenie = dok.rodzaj === 'mdowod' && st.typ === 'uwaga' && os.id === 'jan' && Stan.dane.wniosekDowod.status !== 'wyslany' ? `
       <div class="karta karta-sprawy uwaga odstep-gora">
         <span class="rodzaj"><span class="kolko">${ikona('uwaga')}</span>Ważny termin</span>
-        <h3>Czas na nowy dowód osobisty</h3>
+        <h2 class="karta-naglowek">Czas na nowy dowód osobisty</h2>
         <p>Dowód osobisty ${esc(dok.dowodOsobisty)} straci ważność ${dataSlownie(dok.waznyDo)} Twoje dane są już wpisane we wniosku.</p>
         <button class="przycisk glowny" data-akcja="start-dowod">Złóż wniosek o nowy dowód</button>
       </div>` : '';
@@ -88,7 +88,7 @@ EKRANY.uporzadkuj = {
     return `
       <h1 class="tytul" tabindex="-1">Uporządkuj dokumenty</h1>
       <p class="podtytul">Zmień kolejność przyciskami „W górę” i „W dół”. Zobaczysz ją na liście dokumentów i na ekranie Start.</p>
-      <p class="porzadek-status" role="status">${ostatniePrzeniesienie ? `${ikona('ok', 'ik-mala')}${esc(ostatniePrzeniesienie)}` : ''}</p>
+      <p class="porzadek-status">${ostatniePrzeniesienie ? `${ikona('ok', 'ik-mala')}${esc(ostatniePrzeniesienie)}` : ''}</p>
       <ol class="lista porzadek">${dokumenty.map((d, i) => `
         <li>
           <div class="porzadek-wiersz">

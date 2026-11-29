@@ -35,7 +35,8 @@ test.describe('Szuflada asystenta', () => {
     await expect(page.locator('#warstwy [data-akcja=asystent-mikrofon]')).toHaveAccessibleName('Mów zamiast pisać');
     await zrzut(page, 'Z-008-asystent-marta.png');
     await page.locator('#warstwy [data-akcja=asystent-mikrofon]').click();
-    await expect(page.locator('#komunikat')).toContainText('tylko pytania pisane');
+    // przy otwartym arkuszu komunikat idzie tylko do czytnika (uwagi 008, pkt 4)
+    await expect(page.locator('#ogloszenie')).toContainText('tylko pytania pisane');
     await page.keyboard.press('Escape');
     await expect(arkusz(page)).toHaveCount(0);
     await expect(page.locator('#ekran [data-akcja=asystent]')).toBeFocused();

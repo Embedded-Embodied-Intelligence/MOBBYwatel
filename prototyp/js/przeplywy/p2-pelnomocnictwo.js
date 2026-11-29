@@ -73,7 +73,7 @@ function kartyStartUpow(osoba, s) {
 function upowCofnieteNaStart(osoba, s) {
   const u = s.upowaznienie;
   if (osoba.id !== 'ewa' || !u || u.status === 'aktywne' || u.dla !== 'ewa') return '';
-  return `<div class="karta info-blok uwaga odstep-gora" role="status">
+  return `<div class="karta info-blok uwaga odstep-gora">
     <span class="kolko">${ikona('uwaga')}</span>
     <p>${esc(OSOBY[u.od].imie)} ${esc(OSOBY[u.od].nazwisko)} ${rodz(OSOBY[u.od], 'cofnęła', 'cofnął')} Twoje upoważnienie. Nie masz już dostępu do ${rodz(OSOBY[u.od], 'jej', 'jego')} spraw.</p>
   </div>`;
@@ -95,7 +95,7 @@ EKRANY['upow-osoba'] = {
       <h1 class="tytul" tabindex="-1">Upoważnij bliską osobę</h1>
       <p class="podtytul">Wybierz osobę, która może załatwiać za Ciebie wybrane sprawy. Nigdy nie musisz podawać jej swojego kodu PIN.</p>
       ${znaleziona ? `
-        <div class="karta osoba-znaleziona" role="status">
+        <div class="karta osoba-znaleziona">
           <span class="kolko inicjal-osoby">${esc(znaleziona.imie[0])}</span>
           <div><p class="osoba-nazwa">${esc(znaleziona.imie)} ${esc(znaleziona.nazwisko)}</p><p class="drugorzedny-tekst">PESEL ${maskaPesel(znaleziona.pesel)}</p></div>
           ${ikona('ok', 'ton-ok')}
@@ -105,7 +105,7 @@ EKRANY['upow-osoba'] = {
           <button class="przycisk drugi" data-akcja="upow-inna-osoba">Wybierz inną osobę</button>
         </div>` : `
         <button class="przycisk glowny" data-akcja="skanuj-kod-upow">${ikona('kod')}Zeskanuj kod z telefonu bliskiej osoby</button>
-        <p class="drugorzedny-tekst odstep-gora-maly">Poproś bliską osobę, żeby pokazała kod z aplikacji mObywatel.</p>
+        <p class="drugorzedny-tekst odstep-gora-maly">Poproś bliską osobę o kod z jej aplikacji mObywatel.</p>
         <h2 class="sekcja">Albo wpisz dane ręcznie</h2>
         <form class="formularz" data-formularz="upow-reczne" novalidate>
           <label class="etykieta" for="upow-imie">Imię i nazwisko</label>
@@ -200,7 +200,7 @@ EKRANY['upow-zakres'] = {
         <legend class="niewidoczne">Sprawy, w których ${esc(kto.imie)} może Ci pomagać</legend>
         <div class="kafelki">
         ${UPOWAZNIENIE.zakresy.map((z) => `<label class="kafelek-wyboru duzy${f.bladZakresu ? ' z-bledem' : ''}">
-          <input type="checkbox" id="zakres-${z.id}" data-akcja="zakres-upow" data-arg="${z.id}"${f.zakres.includes(z.id) ? ' checked' : ''}>
+          <input type="checkbox" id="zakres-${z.id}" data-akcja="zakres-upow" data-arg="${z.id}"${f.zakres.includes(z.id) ? ' checked' : ''}${atrybutyBledu('zakres-upow', f.bladZakresu)}>
           <span class="pole-wyboru" aria-hidden="true">${ikona('ptaszek')}</span>
           <span class="kafelek-tresc"><b>${esc(z.krotko)}</b><span>${esc(z.opis)}</span></span>
         </label>`).join('')}
@@ -272,6 +272,7 @@ EKRANY['upow-potwierdz'] = {
     return `
       <h1 class="tytul" tabindex="-1">Potwierdź upoważnienie</h1>
       <p class="podtytul">${esc(kto.imie)} ${esc(kto.nazwisko)} będzie mogła załatwiać te sprawy w Twoim imieniu do ${dataSlownie(dataDoUpow())}</p>
+      <h2 class="sekcja">Co wyślesz</h2>
       ${potwierdzenie({
         odbiorca: `${esc(kto.imie)} ${esc(kto.nazwisko)}, PESEL ${maskaPesel(kto.pesel)}`,
         kanal: 'Prosto z aplikacji do rejestru upoważnień. Połączenie jest szyfrowane.',
@@ -330,7 +331,7 @@ EKRANY['upow-aktywne'] = {
       ${nowe ? banerSukcesu({ tytul: naglowek }) : `<h1 class="tytul" tabindex="-1">${naglowek}</h1>`}
       <div class="karta odstep-gora">${listaDanych([
         ['Zakres', nazwyZakresu(u.zakres).join(', ').toLowerCase().replace(/^./, (c) => c.toUpperCase())],
-        ['Ważne do', `${u.do} r.`],
+        ['Ważne do', u.do],
         ['Numer', u.nr]
       ])}</div>
       <p class="odstep-gora">Dostaniesz powiadomienie za każdym razem, gdy ${esc(kto.imie)} załatwi coś w Twoim imieniu.</p>
@@ -375,7 +376,7 @@ AKCJE['cofnij-upow'] = () => {
       <p>${esc(kto.imie)} straci dostęp od razu.</p>
       <div class="przyciski">
         <button class="przycisk glowny niebezpieczny-pelny" data-akcja="cofnij-upow-tak">Tak, cofnij</button>
-        <button class="przycisk drugi" data-akcja="zamknij-arkusz">Zostaw</button>
+        <button class="przycisk drugi" data-akcja="zamknij-arkusz">Nie cofaj</button>
       </div>`
   });
 };
@@ -403,12 +404,12 @@ EKRANY['upow-otrzymane'] = {
     const od = OSOBY[u.od];
     if (u.status !== 'aktywne') {
       return `<h1 class="tytul" tabindex="-1">Upoważnienie od ${esc(od.dopelniacz)}</h1>
-        <div class="karta info-blok uwaga" role="status"><span class="kolko">${ikona('uwaga')}</span>
+        <div class="karta info-blok uwaga"><span class="kolko">${ikona('uwaga')}</span>
         <p>${esc(od.imie)} ${esc(od.nazwisko)} ${rodz(od, 'cofnęła', 'cofnął')} Twoje upoważnienie. Nie masz już dostępu do ${rodz(od, 'jej', 'jego')} spraw.</p></div>`;
     }
     return `
       <h1 class="tytul" tabindex="-1">Upoważnienie od ${esc(od.dopelniacz)}</h1>
-      <div class="karta">${listaDanych([['Zakres', nazwyZakresu(u.zakres).join(', ').toLowerCase().replace(/^./, (c) => c.toUpperCase())], ['Ważne do', `${u.do} r.`], ['Numer', u.nr]])}</div>
+      <div class="karta">${listaDanych([['Zakres', nazwyZakresu(u.zakres).join(', ').toLowerCase().replace(/^./, (c) => c.toUpperCase())], ['Ważne do', u.do], ['Numer', u.nr]])}</div>
       <p class="odstep-gora">${esc(od.imie)} widzi w dzienniku wszystko, co robisz w jej imieniu.</p>
       <button class="przycisk glowny" data-akcja="dzialaj-w-imieniu">Działaj w imieniu mamy</button>`;
   }
@@ -451,7 +452,7 @@ function startWImieniu(kto) {
     const r = kto.eRecepta;
     karty.push(kartaSprawy({
       id: 'recepta', ton: 'info', ikona: 'recepta', rodzaj: 'e-Recepta do odbioru',
-      tytul: esc(r.lek), tresc: `Odbierz lek do ${dataSlownie(r.waznaDo)} Wystawiła ją ${esc(r.lekarz)}.`,
+      tytul: esc(r.lek), tresc: `Odbierz lek do ${dataSlownie(r.waznaDo)} Receptę wystawiła ${esc(r.lekarz)}.`,
       przycisk: { tekst: 'Pokaż kod QR w aptece', akcja: 'recepta-qr' }
     }));
   }

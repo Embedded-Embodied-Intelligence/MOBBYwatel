@@ -43,7 +43,7 @@ const Asystent = (() => {
       ${przycisk('Dodaj termin do kalendarza', 'kalendarz-pismo', p.id)}
       <p class="drugorzedny-tekst">${mama
         ? `Jeśli mama się nie zgadza, może się odwołać do ${dataSlownie(p.terminDoplaty)}`
-        : `Jeśli się nie zgadzasz, odwołaj się do ${dataSlownie(p.terminDoplaty)} Wyślij odwołanie do ${esc(p.nadawcaDopelniacz)}.`}</p>`;
+        : `Jeśli się nie zgadzasz, odwołaj się do ${dataSlownie(p.terminDoplaty)} Odwołanie wyślij przez ${esc(p.nadawcaDopelniacz)}.`}</p>`;
   }
 
   function odpowiedz800() {
@@ -199,7 +199,7 @@ const Asystent = (() => {
     odciski: { tekst: 'Jak złożyć odciski palców?', odp: odpowiedzOdciski },
     recepta: { tekst: 'Jak odebrać receptę?', odp: odpowiedzRecepta },
     zakres: { tekst: 'Co obejmuje upoważnienie?', odp: odpowiedzZakres },
-    stacja: { tekst: 'Jak przedłużyć badanie techniczne?', odp: odpowiedzStacja },
+    stacja: { tekst: 'Kiedy zrobić badanie techniczne?', odp: odpowiedzStacja },
     konto: { tekst: 'Jak zmienić konto do wypłaty?', odp: odpowiedzKonto },
     daneZofii: { tekst: 'Co, jeśli dane Zofii się nie zgadzają?', odp: odpowiedzDaneZofii },
     dziennik: { tekst: 'Kto sprawdzał moje dane?', odp: odpowiedzDziennik },
@@ -235,12 +235,14 @@ const Asystent = (() => {
         </ol>
         <div class="chipy" role="group" aria-label="Podpowiedzi">
           ${podpowiedzi().map((p) => `<button class="chip" data-akcja="asystent-podpowiedz" data-arg="${p.id}">${esc(p.tekst)}</button>`).join('')}
+          <button class="chip chip-drugi" data-akcja="asystent-mikrofon">${ikona('mikrofon')}Mów zamiast pisać</button>
         </div>
         <form class="asystent-pole" data-formularz="asystent-pytanie" novalidate>
-          <label class="niewidoczne" for="asystent-wpis">Napisz pytanie</label>
-          <input class="pole" id="asystent-wpis" autocomplete="off" placeholder="Napisz pytanie" value="${esc(wpis)}">
-          <button class="przycisk-ikona" type="button" data-akcja="asystent-mikrofon" aria-label="Mów zamiast pisać">${ikona('mikrofon')}</button>
-          <button class="przycisk-ikona glowny" type="submit" aria-label="Wyślij pytanie">${ikona('wyslij')}</button>
+          <label class="etykieta-pola" for="asystent-wpis">Twoje pytanie</label>
+          <div class="asystent-wiersz">
+            <input class="pole" id="asystent-wpis" autocomplete="off" value="${esc(wpis)}">
+            <button class="przycisk glowny przycisk-wyslij" type="submit">Wyślij${ikona('wyslij')}</button>
+          </div>
         </form>
       </div>`;
   }
@@ -284,7 +286,7 @@ const Asystent = (() => {
     rozmowa = [];
     oczekujace = 0;
     wpis = '';
-    Arkusz.otworz({ tytul: 'Asystent', dopisek: 'Wyjaśnia, nie wysyła wniosków', tresc, poZamknieciu: () => { sesja++; } });
+    Arkusz.otworz({ tytul: 'Asystent', dopisek: 'Wyjaśnia, nie wysyła wniosków', tresc, bezOdswiezania: true, poZamknieciu: () => { sesja++; } });
     $('#asystent-wpis')?.focus({ preventScroll: true });
     if (pytanie) zapytaj(pytanie, odp);
   }

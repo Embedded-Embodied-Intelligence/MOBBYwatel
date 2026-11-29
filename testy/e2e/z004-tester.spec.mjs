@@ -208,7 +208,7 @@ for (const prosciej of [false, true]) {
       await poSukcesie(page);
       await expect(e).toContainText('ZUS/SW/2026/084921');
       await expect(page.locator('.os-czasu > li').nth(3)).toContainText(/506,70\szł/);
-      await expect(page.locator('.os-czasu > li').nth(3)).toContainText('20.12.2026');
+      await expect(page.locator('.os-czasu > li').nth(3)).toContainText(/20\sgrudnia 2026/);
       const wyslano = (await stan(page)).sprawy[0].wyslano;
       await expect(page.locator('.os-czasu > li').nth(0)).toContainText(wyslano);
       bledyCele.push(...await zmierzPoziom(page));
@@ -315,7 +315,8 @@ test.describe('desktop 1280×1000: Panel pokazu', () => {
     await przyciskFaceId(page).click();
     const blad = page.locator('#ekran .blad-blok');
     await expect(blad).toBeVisible({ timeout: 4000 });
-    await expect(blad).toHaveAttribute('role', 'alert');
+    // błąd jest ogłaszany raz przez stały region (bez role=alert wstawianego przy każdym renderze)
+    await expect(page.locator('#ogloszenie')).toContainText('System ZUS chwilowo nie odpowiada');
     await expect(blad).toContainText('System ZUS chwilowo nie odpowiada.');
     await expect(h1(page)).toBeFocused();
     await expect(page.locator('#aplikacja')).toHaveJSProperty('inert', false);

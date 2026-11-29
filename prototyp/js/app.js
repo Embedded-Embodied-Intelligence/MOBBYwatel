@@ -121,6 +121,7 @@ function renderPanel() {
     ${kontrolki ? `<h3>Ustawienia pokazu</h3><div class="kontrolki-pokazu">${kontrolki}</div>` : ''}
     ${kontrolki && komunikatPanelu ? `<p class="panel-komunikat">${ikona('info', 'ik-mala')}${esc(komunikatPanelu)}</p>` : ''}
     ${przyciskiPokazu()}`;
+  twardeSpacje($('#panel-pokazu'));
 }
 
 AKCJE['menu-osoby'] = () => Arkusz.otworz({ tytul: 'Osoba w pokazie', dopisek: 'Panel pokazu', tresc: trescMenuOsoby });
@@ -200,9 +201,14 @@ document.addEventListener('submit', (e) => {
 /* ---------- zegar pokazu i skalowanie ramki na niskich ekranach ---------- */
 function tykniecie() { $('#zegar').textContent = Czas.godzina(); }
 
+const PELNY_EKRAN = matchMedia('(max-width: 520px), (max-height: 520px) and (pointer: coarse)');
+
+/* niskie okno laptopa: ramka maleje, żeby zmieścić się bez przewijania. Gdy ktoś powiększa stronę w przeglądarce
+   (WCAG 1.4.4), nie zmniejszamy ramki — wtedy strona się przewija */
 function skaluj() {
   const telefon = $('#telefon');
-  if (innerWidth <= 520) { telefon.style.removeProperty('--skala'); return; }
+  const powiekszenie = outerWidth > 0 && innerWidth > 0 ? outerWidth / innerWidth : 1;
+  if (PELNY_EKRAN.matches || powiekszenie > 1.15) { telefon.style.removeProperty('--skala'); return; }
   const skala = Math.max(0.6, Math.min(1, (innerHeight - 110) / 844));
   telefon.style.setProperty('--skala', skala.toFixed(3));
 }

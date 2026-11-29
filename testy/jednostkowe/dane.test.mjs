@@ -201,7 +201,7 @@ test('formatowanie: kwoty, daty, liczebniki, maska konta', () => {
   assert.equal(U.odmiana(3, 'sprawa', 'sprawy', 'spraw'), '3 sprawy');
   assert.equal(U.odmiana(12, 'sprawa', 'sprawy', 'spraw'), '12 spraw');
   assert.equal(U.odmiana(43, 'rok', 'lata', 'lat'), '43 lata');
-  assert.equal(U.ibanMaska('PL77102010260000000012345678'), 'PL 77 1020 •••• •••• •••• 5678'.replaceAll(' ', '\u00a0'));
+  assert.equal(U.ibanMaska('PL77102010260000000012345678'), 'PL\u00a077 1020 •••• •••• •••• 5678');
 });
 
 test('status dokumentu: ostrzeżenie dla dowodu Jana, forma gramatyczna nazwy', () => {

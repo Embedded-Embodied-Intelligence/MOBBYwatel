@@ -6,7 +6,7 @@
 html, body { margin: 0; height: 100%; }
 body {
   min-height: 100%;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s4);
+  display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: var(--s4);
   padding: var(--s5) var(--s4);
   background: #D9DCE4;
   font-family: var(--font); color: var(--text-primary);
@@ -70,7 +70,8 @@ button { border: 0; background: none; padding: 0; cursor: pointer; text-align: i
   .panel-pokazu .przyciski { gap: var(--s2); }
 }
 
-@media (max-width: 520px) {
+/* pełny ekran: telefon w pionie (≤ 520 px) i w poziomie (niski ekran dotykowy) */
+@media (max-width: 520px), (max-height: 520px) and (pointer: coarse) {
   body { display: block; padding: 0; background: var(--bg-canvas); }
   .phone {
     --gora: env(safe-area-inset-top, 0px);
@@ -301,10 +302,10 @@ p { margin: 0 0 var(--s3); }
 .warstwa.zamykanie .arkusz { animation: chowaj 180ms ease-in both; }
 
 .komunikat {
-  position: absolute; left: var(--s4); right: var(--s4); bottom: calc(var(--dol) + 96px); z-index: 90;
+  position: absolute; left: var(--s4); right: var(--s4); top: calc(var(--gora) + 64px); z-index: 90;
   padding: var(--s3) var(--s4); border-radius: var(--radius); background: #111827; color: #FFFFFF;
   font-size: var(--fs-label); font-weight: var(--fw-label); line-height: 1.4; box-shadow: var(--shadow-sheet);
-  opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity var(--motion) var(--ease), transform var(--motion) var(--ease);
+  opacity: 0; transform: translateY(-8px); pointer-events: none; transition: opacity var(--motion) var(--ease), transform var(--motion) var(--ease);
 }
 .komunikat.widoczny { opacity: 1; transform: none; }
 .komunikat:empty { padding: 0; }
@@ -728,3 +729,43 @@ p { margin: 0 0 var(--s3); }
 .phone { overflow: clip; }
 .arkusz-tresc { min-height: 0; }
 .dymek { overflow-wrap: anywhere; }
+
+/* ---------- Z-009: szlif po audycie dostępności ---------- */
+/* AAA w „Prościej”: karty dokumentów w ciemnym kolorze (≥ 7:1 z białym tekstem), etykiety w pełnej bieli */
+[data-mode="prosciej"] .dok-mdowod { --dok-tlo: #0B3A75; }
+[data-mode="prosciej"] .dok-prawojazdy { --dok-tlo: #5B2178; }
+[data-mode="prosciej"] .dok-pojazd { --dok-tlo: #0E4F4A; }
+[data-mode="prosciej"] .dok-student { --dok-tlo: #14532D; }
+[data-mode="prosciej"] .dok-nauczyciel { --dok-tlo: #7C2D12; }
+[data-mode="prosciej"] .dok-emeryt { --dok-tlo: #312E81; }
+[data-mode="prosciej"] .dok-pole small { color: #FFFFFF; }
+.filtr[aria-pressed="true"] .liczba { background: none; box-shadow: inset 0 0 0 1.5px #FFFFFF; }
+.pole::placeholder { color: var(--text-secondary); opacity: 1; }
+/* odstępy między celami wg SPEC 8 (8 / 12 px) */
+.dni, .filtry, .chipy { gap: var(--target-gap); }
+/* fokus widoczny także na sekcji zdjęcia w trakcie sprawdzania */
+.krok:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+/* przyklejone pole asystenta nie zasłania elementu z fokusem */
+.arkusz-tresc { scroll-padding-bottom: 140px; }
+/* nagłówek sekcji z linkiem obok (przycisk poza <h2>) */
+.sekcja-z-linkiem { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s2); }
+.sekcja-z-linkiem .sekcja { flex: 1; }
+.sekcja-z-linkiem .link { font-size: var(--fs-body); margin-right: calc(-1 * var(--s1)); }
+.karta-sprawy .karta-naglowek { margin: var(--s3) 0 var(--s2); font-size: var(--fs-h2); line-height: var(--lh-h2); font-weight: var(--fw-strong); }
+/* asystent: widoczna etykieta pola i przyciski z podpisem */
+.etykieta-pola { display: block; margin: 0 0 var(--s1); font-size: var(--fs-label); font-weight: var(--fw-strong); color: var(--text-secondary); }
+.asystent-pole { display: block; }
+.asystent-wiersz { display: flex; gap: var(--target-gap); }
+.asystent-wiersz .pole { flex: 1; min-width: 0; border-radius: var(--radius-pill); padding-left: var(--s4); }
+.przycisk-wyslij { width: auto; flex: none; border-radius: var(--radius-pill); padding: 0 var(--s4); }
+.przycisk-wyslij .ik { width: 20px; height: 20px; }
+.chip-drugi { background: var(--bg-surface); gap: var(--s2); }
+.chip-drugi .ik { width: 20px; height: 20px; }
+
+/* bardzo niskie okno (np. powiększenie 400% na laptopie): pasek i baner przewijają się z treścią, nawigacja zostaje na dole */
+@media (max-height: 480px) {
+  .aplikacja { overflow-y: auto; }
+  .ekran { flex: none; overflow: visible; min-height: auto; }
+  .nawigacja { position: sticky; bottom: 0; z-index: 5; }
+  .komunikat { position: fixed; top: var(--s2) !important; }
+}

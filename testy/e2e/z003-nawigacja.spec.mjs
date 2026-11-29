@@ -502,7 +502,7 @@ test.describe('Z-003/5: Start — karty z danych', () => {
   test('link „Wszystkie” przy „Twoje dokumenty” prowadzi do listy Dokumenty (także po wcześniejszym otwarciu dokumentu ze Start)', async ({ page }) => {
     const z = obserwuj(page);
     await zaladuj(page, 'marta');
-    const wszystkie = page.locator('#ekran .sekcja [data-akcja=wszystkie-dokumenty]');
+    const wszystkie = page.locator('#ekran [data-akcja=wszystkie-dokumenty]');
     await wszystkie.click();
     await expect(h1(page), 'świeży stan').toHaveText('Dokumenty');
     await idzZakladka(page, 'start');

@@ -95,6 +95,7 @@ EKRANY['zglos-uodo'] = {
     return `
       <h1 class="tytul" tabindex="-1">Zgłoś sprawdzenie do UODO</h1>
       <p class="podtytul">Urząd Ochrony Danych Osobowych (UODO) sprawdzi, czy ta instytucja miała prawo zajrzeć do Twoich danych.</p>
+      <h2 class="sekcja">Co wyślesz</h2>
       ${potwierdzenie({
         odbiorca: UODO_NAZWA,
         kanal: 'Prosto z aplikacji do systemu UODO. Połączenie jest szyfrowane.',

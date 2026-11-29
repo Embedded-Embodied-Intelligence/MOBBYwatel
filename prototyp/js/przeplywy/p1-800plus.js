@@ -30,7 +30,7 @@ function kartyStart800(osoba, s) {
       id: '800plus', ton: 'info', ikona: 'swiadczenie', rodzaj: 'Sprawa w toku',
       tytul: '800+ dla Zofii',
       stan: { typ: 'info', tekst: 'ZUS sprawdza wniosek' },
-      tresc: `Wysłałaś wniosek ${esc((sprawa?.wyslano || '').replace(', ', ' o '))}. Zwykle trwa to kilka dni. ZUS planuje pierwszy przelew, ${kwota(sw.pierwszaWyplata)}, do ${dataSlownie(sw.planowanyPrzelew)}`,
+      tresc: `Wysłałaś wniosek ${sprawa ? `${dataKrotko(sprawa.wyslano.split(', ')[0])} o ${esc(sprawa.wyslano.split(', ')[1])}` : ''}. Zwykle trwa to kilka dni. ZUS planuje pierwszy przelew, ${kwota(sw.pierwszaWyplata)}, do ${dataSlownie(sw.planowanyPrzelew)}`,
       przycisk: { tekst: 'Zobacz postęp sprawy', akcja: 'otworz-sprawe', arg: '800plus' }
     }];
   }
@@ -130,7 +130,7 @@ EKRANY['800-wniosek'] = {
       ${kartaDanych({ ikona: 'dziecko', tytul: 'Dziecko', klucz: 'dziecko', zrodlo: 'Dane z Urzędu Stanu Cywilnego',
         wiersze: [['Imię i nazwisko', `${z.imie} ${z.nazwisko}`], ['PESEL', z.pesel], ['Data urodzenia', z.dataUrodzenia]] })}
 
-      ${kartaDanych({ ikona: 'osoba', tytul: 'Rodzic (Ty)', klucz: 'rodzic', zrodlo: 'Dane z rejestru PESEL',
+      ${kartaDanych({ ikona: 'osoba', tytul: 'Rodzic (Ty)', klucz: 'rodzic', zrodlo: 'Dane z Rejestru PESEL',
         wiersze: [['Imię i nazwisko', `${os.imie} ${os.nazwisko}`], ['PESEL', os.pesel]] })}
 
       <section class="karta karta-danych wyplata" aria-labelledby="dane-wyplata">
@@ -138,7 +138,7 @@ EKRANY['800-wniosek'] = {
         <p class="kwota-duza liczby">${kwota(sw.pierwszaWyplata)}</p>
         <p>Pierwsza wypłata za listopad 2026 r., liczona od dnia narodzin Zofii.</p>
         <p>Potem ${kwota(sw.kwota)} co miesiąc do ${dataSlownie(sw.okresDo)}</p>
-        <p class="drugorzedny-tekst">ZUS planuje pierwszy przelew do ${dataSlownie(sw.planowanyPrzelew)}</p>
+        <p class="drugorzedny-tekst">Zakład Ubezpieczeń Społecznych (ZUS) planuje pierwszy przelew do ${dataSlownie(sw.planowanyPrzelew)}</p>
       </section>
 
       <section class="karta karta-danych" aria-labelledby="dane-konto">
@@ -169,7 +169,7 @@ AKCJE['zglos-blad-danych'] = (klucz) => {
     tresc: () => `
       <p>${dziecko
         ? 'Dane Zofii pochodzą z aktu urodzenia. Poproś o poprawkę w Urzędzie Stanu Cywilnego w Warszawie.'
-        : 'Twoje dane pochodzą z rejestru PESEL. Poproś o poprawkę w urzędzie gminy, w której mieszkasz.'}</p>
+        : 'Twoje dane pochodzą z Rejestru PESEL. Poproś o poprawkę w urzędzie gminy, w której mieszkasz.'}</p>
       <p>Po poprawce dane zmienią się tu same. Wtedy wyślij wniosek o 800+. Zrób to do ${dataSlownie(SWIADCZENIE_800.terminWyrownania)}, aby dostać wyrównanie.</p>
       <div class="przyciski">
         <button class="przycisk glowny" data-akcja="zamknij-arkusz">Rozumiem</button>
@@ -231,12 +231,14 @@ EKRANY['800-potwierdz'] = {
     const sw = SWIADCZENIE_800;
     const blad = Formularz800.bladWysylki ? bladBlok({
       tytul: 'System ZUS chwilowo nie odpowiada.',
-      tresc: 'Twoje dane zostają na tym ekranie. Spróbuj ponownie za chwilę.'
+      tresc: 'Twoje dane zostają na tym ekranie. Spróbuj ponownie za chwilę.',
+      alarm: false
     }) : '';
     return `
       <h1 class="tytul" tabindex="-1">Potwierdź wysłanie wniosku</h1>
       <p class="podtytul">Wyślesz wniosek o 800+ do Zakładu Ubezpieczeń Społecznych (ZUS). Sprawdź, jakie dane przekażemy.</p>
       ${blad}
+      <h2 class="sekcja">Co wyślesz</h2>
       ${potwierdzenie({
         odbiorca: ZUS_NAZWA,
         kanal: 'Prosto z aplikacji do systemu ZUS. Połączenie jest szyfrowane.',
@@ -260,6 +262,7 @@ AKCJE['wyslij-800'] = (sposob) => {
     if (Stan.dane.demo.bladZus) {
       /* stan błędu z Panelu pokazu: jednorazowy, następna próba się uda */
       Formularz800.bladWysylki = true;
+      oglos('System ZUS chwilowo nie odpowiada. Twoje dane zostają na tym ekranie. Spróbuj ponownie za chwilę.');
       Stan.zmien((s) => { s.demo.bladZus = false; });
       App.render({ fokus: 'tytul' });
       $('.blad-blok')?.scrollIntoView({ block: 'nearest' });
@@ -286,12 +289,12 @@ function etapy800(sprawa) {
     { tytul: 'Wniosek wysłany', stan: 'gotowe', opis: esc(sprawa.wyslano) },
     { tytul: 'ZUS sprawdza wniosek', stan: 'trwa', opis: 'Zwykle kilka dni. ZUS ma na to do 2 miesięcy.' },
     { tytul: 'Informacja o przyznaniu', stan: 'czeka', opis: 'Wyślemy Ci powiadomienie w aplikacji.' },
-    { tytul: `Pierwszy przelew, ${kwota(sw.pierwszaWyplata)}`, stan: 'czeka', opis: `Planowany do ${sw.planowanyPrzelew}.` }
+    { tytul: `Pierwszy przelew, ${kwota(sw.pierwszaWyplata)}`, stan: 'czeka', opis: `ZUS planuje przelew do ${dataSlownie(sw.planowanyPrzelew)}` }
   ];
 }
 
 EKRANY['800-sukces'] = {
-  tytul: () => 'Wniosek wysłany',
+  tytul: () => 'Wniosek o 800+ wysłany',
   render() {
     const sprawa = Stan.dane.sprawy.find((x) => x.id === '800plus');
     if (!sprawa) return EKRANY.brak.render();

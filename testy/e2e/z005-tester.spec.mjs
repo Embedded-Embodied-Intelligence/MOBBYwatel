@@ -267,8 +267,8 @@ test('termin: aria-pressed na urzędach i dniach, nazwy przycisków godzin, obs�
   await expect(dni.nth(2)).toHaveAccessibleName(/piątek,\s4\sgrudnia\s2026\sr\.,\sbrak\swolnych\sterminów/);
   const godz = page.locator('[data-akcja=zapisz-termin-dowod]');
   await expect(godz).toHaveCount(3);
-  await expect(godz.nth(0)).toHaveAccessibleName(/^środa,\s2\sgrudnia\s2026\sr\.,\sgodz\.\s9:20,\swybrany\stermin$/);
-  await expect(godz.nth(1)).toHaveAccessibleName(/^środa,\s2\sgrudnia\s2026\sr\.,\sgodz\.\s10:05$/);
+  await expect(godz.nth(0)).toHaveAccessibleName(/^9:20, środa,\s2\sgrudnia\s2026\sr\.,\swybrany\stermin$/);
+  await expect(godz.nth(1)).toHaveAccessibleName(/^10:05, środa,\s2\sgrudnia\s2026\sr\.$/);
   for (let i = 0; i < 3; i++) {
     const widoczny = (await godz.nth(i).innerText()).trim();
     const nazwa = await godz.nth(i).getAttribute('aria-label');
@@ -595,7 +595,7 @@ test('teksty: przyciski i nagłówki z AUDYT B2 4.2–4.4; jeden główny przyci
   await expect(kartaDowodu(page)).toContainText('Wniosek złożysz tutaj w 2 minuty');
   await doWniosku(page);
   await expect(page.locator('#ekran [data-akcja=zmien-termin-dowod]')).toHaveText(/Zmień urząd lub termin/);
-  await expect(page.locator('[data-akcja=do-potwierdzenia-dowod]')).toHaveText('Sprawdź i wyślij wniosek');
+  await expect(page.locator('[data-akcja=do-potwierdzenia-dowod]')).toHaveText('Przejdź do potwierdzenia');
   await expect(page.locator('#krok-wizyta')).toContainText('Wizyta na odciski palców');
   await zrobZdjecie(page);
   await doPodsumowania(page);
