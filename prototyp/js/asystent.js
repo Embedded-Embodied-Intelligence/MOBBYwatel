@@ -94,18 +94,19 @@ const Asystent = (() => {
     const u = Stan.dane.upowaznienie;
     const kto = wImieniu();
     const karty = [];
-    if (u.zakres.includes('recepty') && kto.eRecepta) karty.push({ przycisk: { tekst: 'Pokaż kod QR w aptece', akcja: 'recepta-qr' } });
-    if (u.zakres.includes('pisma')) kto.pisma.forEach((p) => karty.push({ przycisk: { tekst: 'Otwórz pismo', akcja: 'otworz-pismo', arg: p.id } }));
+    if (u.zakres.includes('recepty') && kto.eRecepta) karty.push({ tytul: `e-Recepta: ${kto.eRecepta.lek}`, przycisk: { akcja: 'recepta-qr' } });
+    if (u.zakres.includes('pisma')) kto.pisma.forEach((p) => karty.push({ tytul: `Pismo z ${p.nadawcaDopelniacz}`, przycisk: { akcja: 'otworz-pismo', arg: p.id } }));
     return karty;
   }
 
-  /* spoza zakresu: mówi, czego nie wie, i proponuje karty spraw osoby */
+  /* spoza zakresu: mówi, czego nie wie, i proponuje karty spraw osoby; przycisk nazywa sprawę (uwagi 009) */
+  const nazwaSprawy = (k) => k.tytul.replace(/<[^>]+>/g, '').replace(/&[a-z]+;|&#\d+;/g, (e) => ({ '&amp;': '&', '&quot;': '"', '&#39;': "'" }[e] || '')).split(' — ')[0];
   function odpowiedzNieWiem() {
     const os = Stan.osoba();
     const karty = wImieniuMamy() ? kartyWImieniu() : kartyNaStart(os, Stan.dane);
     return `<p>Nie wiem tego. Pomagam w sprawach, które widzisz w aplikacji.</p>
       ${karty.length
-        ? `<p>Może chodzi Ci o jedną z nich?</p><div class="przyciski">${karty.map((k) => przycisk(k.przycisk.tekst, k.przycisk.akcja, k.przycisk.arg || '')).join('')}</div>`
+        ? `<p>Może chodzi Ci o jedną z nich?</p><div class="przyciski">${karty.map((k) => przycisk(nazwaSprawy(k), k.przycisk.akcja, k.przycisk.arg || '')).join('')}</div>`
         : '<p>Spróbuj zapytać inaczej albo wybierz jedną z podpowiedzi.</p>'}`;
   }
 

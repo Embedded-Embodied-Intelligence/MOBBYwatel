@@ -110,7 +110,7 @@ test.describe('Szuflada asystenta', () => {
     await otworz(page);
     const odp = await zapytaj(page, 'Jaka będzie jutro pogoda w Warszawie?');
     await expect(odp).toContainText('Nie wiem tego.');
-    await expect(odp.locator('[data-akcja=asystent-idz]')).toHaveText(['Sprawdź i potwierdź']);
+    await expect(odp.locator('[data-akcja=asystent-idz]')).toHaveText(['800+ dla Zofii']);
     await expect(page.locator('#asystent-wpis')).toBeFocused();
     await expect(page.locator('#asystent-wpis')).toHaveValue('');
     await zrzut(page, 'Z-008-poza-zakresem.png');

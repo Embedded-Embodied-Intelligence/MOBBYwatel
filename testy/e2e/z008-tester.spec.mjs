@@ -200,7 +200,7 @@ test.describe('Odpowiedzi zależne od stanu', () => {
     const odp = await kliknijChip(page, '800');
     await expect(odp).toContainText('ZUS sprawdza Twój wniosek');
     const naStart = await zapytaj(page, 'pogoda');
-    await expect(naStart.locator('button')).toHaveText(['Zobacz postęp sprawy']);
+    await expect(naStart.locator('button')).toHaveText(['800+ dla Zofii']);
     bezBledow(z);
   });
 
@@ -374,9 +374,9 @@ test.describe('Pytania pisane', () => {
   test('słowa kluczowe u każdej osoby; spoza zakresu = „Nie wiem tego” + karty spraw z Start', async ({ page }) => {
     const z = obserwuj(page);
     const oczek = {
-      marta: ['Sprawdź i potwierdź'],
-      kacper: ['Zobacz, kto sprawdzał'],
-      jan: ['Złóż wniosek o nowy dowód'],
+      marta: ['800+ dla Zofii'],
+      kacper: ['Urząd sprawdził Twoje dane'],
+      jan: ['Twój dowód osobisty wygasa za 48\u00a0dni'],
       halina: null,   // karty Haliny: „Upoważnij…”, „Przeczytaj pismo” (max 2 w Prościej)
       ewa: null
     };
@@ -385,7 +385,8 @@ test.describe('Pytania pisane', () => {
       await otworzZStart(page);
       const odp = await zapytaj(page, 'Jaka będzie jutro pogoda w Warszawie?');
       await expect(odp).toContainText('Nie wiem tego.');
-      const naStart = await page.evaluate(() => kartyNaStart(Stan.osoba(), Stan.dane).map((k) => k.przycisk.tekst));
+      // uwagi 009: przycisk nazywa sprawę (tytuł karty do „ — ”)
+      const naStart = await page.evaluate(() => kartyNaStart(Stan.osoba(), Stan.dane).map((k) => k.tytul.replace(/<[^>]+>/g, '').split(' — ')[0]));
       await expect(odp.locator('button')).toHaveText(naStart);
       if (oczek[os]) expect(naStart).toEqual(oczek[os]);
       await zrzut(page, `${P}poza-zakresem-${os}.png`);
@@ -501,11 +502,11 @@ test.describe('Pytania pisane', () => {
 /* ------------------------------------------------------------------------------------------------------------------ */
 test.describe('Przyciski w odpowiedziach: zamykają szufladę i prowadzą do sprawy, bez Face ID', () => {
   const PRZYPADKI = [
-    { os: 'marta', q: 'pogoda', btn: 'Sprawdź i potwierdź', h1: 'Sprawdź dane do 800+' },
+    { os: 'marta', q: 'pogoda', btn: '800+ dla Zofii', h1: 'Sprawdź dane do 800+' },
     { os: 'kacper', q: 'wiek 18', btn: 'Potwierdź tylko wiek 18+', h1: /18\slat/ },
     { os: 'kacper', q: 'dziennik', btn: 'Zobacz, kto sprawdzał', h1: /Kto sprawdzał/ },
     { os: 'halina', q: 'upoważnienie', btn: 'Upoważnij bliską osobę', h1: 'Upoważnij bliską osobę' },
-    { os: 'halina', q: 'pogoda', btn: 'Przeczytaj pismo', h1: /Decyzja/ },
+    { os: 'halina', q: 'pogoda', btn: 'Nowa decyzja z Urzędu Miasta Lublin', h1: /Decyzja/ },
     { os: 'jan', q: 'dowód', btn: 'Złóż wniosek o nowy dowód', h1: 'Wniosek o nowy dowód' }
   ];
   for (const c of PRZYPADKI) {
