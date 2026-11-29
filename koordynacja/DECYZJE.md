@@ -23,3 +23,5 @@
 | D-19 | 2026-11-29 | Filtr dziennika: „Zastrzeżenie PESEL” | Nazwa ustawowa, spójna z sekcją Prywatność |
 | D-20 | 2026-11-29 | Po cofnięciu: „Halina Wiśniewska cofnęła Twoje upoważnienie. Nie masz już dostępu do jej spraw.” | W pokazie jest tylko cofnięcie; konkret zamiast „wygasło lub…” |
 | D-21 | 2026-11-29 | Chipy asystenta zależne od osoby i kontekstu | Asystent podpowiada sprawy, które ta osoba naprawdę ma |
+| D-22 | 2026-11-29 | Baner: „Działasz w imieniu Haliny Wiśniewskiej (do 30.11.2027)” | Poprawna polszczyzna (dopełniacz) |
+| D-23 | 2026-11-29 | Przycisk: „Zgłoś to sprawdzenie do UODO” | Czasownik na początku, forma „Ty” |

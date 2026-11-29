@@ -128,7 +128,7 @@ Teksty UI, stany błędów i przejścia ekran po ekranie: **AUDYT B2**. Poniżej
 - [ ] Halina: wybór osoby (przycisk skanowania kodu bliskiej osoby + ręcznie: imię, nazwisko, PESEL z walidacją 11 cyfr i sumy kontrolnej).
 - [ ] Zakres: 3 duże kafelki-checkboxy, czas (6 mies. / 12 mies. / własna data), stała ramka „NIE pozwala na kredyty, sprzedaż mieszkania, dostęp do konta w banku”.
 - [ ] Zatwierdzenie Face ID/PIN → karta aktywnego upoważnienia, „Zobacz dziennik działań Ewy”, „Cofnij upoważnienie natychmiast” (z potwierdzeniem).
-- [ ] Przełączenie na Ewę: w Sprawach → Bliscy widzi upoważnienie od mamy; po wejściu stały, przyklejony baner „Działasz w imieniu: Halina Wiśniewska (do 30.11.2027)” + „Wróć do siebie”.
+- [ ] Przełączenie na Ewę: w Sprawach → Bliscy widzi upoważnienie od mamy; po wejściu stały, przyklejony baner „Działasz w imieniu Haliny Wiśniewskiej (do 30.11.2027)” + „Wróć do siebie”.
 - [ ] Ewa: e-recepta mamy (kod QR do apteki), pismo z UM Lublin z przyciskiem „Wyjaśnij prostym językiem” (szuflada asystenta, odpowiedź skryptowa w 3 zdaniach + termin + jedna akcja).
 - [ ] Każda czynność Ewy dopisuje wpis do dziennika widocznego u Haliny (z godziną).
 - [ ] Gdy Halina cofnie upoważnienie, Ewa widzi stan „Upoważnienie wygasło lub zostało cofnięte”.
@@ -136,7 +136,7 @@ Teksty UI, stany błędów i przejścia ekran po ekranie: **AUDYT B2**. Poniżej
 
 ### P3. Dziennik dostępu + 18+ (Kacper) — AUDYT B2, ekrany 3.1–3.3
 - [ ] „Kto sprawdzał Twoje dane”: filtry Wszystkie / Urzędy i rejestry / Zastrzeżenie PESEL; 3 wpisy z AUDYT; rozwijane szczegóły (instytucja, rejestr, zakres danych, cel, data).
-- [ ] „Nie rozpoznaję tego sprawdzenia — zgłoś” → potwierdzenie → sukces z numerem UODO/2026/11842; wpis dostaje oznaczenie „Zgłoszone”.
+- [ ] „Zgłoś to sprawdzenie do UODO” → potwierdzenie → sukces z numerem UODO/2026/11842; wpis dostaje oznaczenie „Zgłoszone”.
 - [ ] „Potwierdź tylko wiek 18+”: dwa bloki *Przekażesz wyłącznie* / *Zostaje ukryte* → Face ID → kod QR z odliczaniem 60 s, po 0 kod zamazany + „Wygeneruj nowy kod”.
 - [ ] Kod 18+ nie zawiera i nie pokazuje imienia, PESEL ani daty urodzenia.
 

@@ -57,8 +57,8 @@ Punkty kontrolne (**PK**) to miejsca, w których koordynator powinien zrobić pr
   Chipy kontekstowe, „Wyjaśnij prostym językiem” dla pisma z P2, odpowiedź poza zakresem. Asystent nigdy nie wysyła wniosków.
 
 ### Z-009 Pełny pokaz, audyt i szlif — **PK4**
-- **Status:** DO PRZEGLĄDU
-- **Notatka:** raport `raporty/010-Z-009.md`
+- **Status:** DO POPRAWY
+- **Notatka:** punkty odłożone zrobione (raport 010); zostały 3 drobne poprawki z `uwagi/010-Z-009.md`
 - **Notatka:** uwzględnij drobne punkty odłożone do Z-009 w `uwagi/` (006 pkt 1: komunikaty pokazu w panelu przy ≥ 900 px; 008 pkt 4–5: toasty nie zasłaniają akcji, łącznik niełamiący w „e-…”)
 - **Zakres:** test e2e całego 3-minutowego pokazu (AUDYT B6) od „Zacznij pokaz od nowa”; podagenci:
   `audytor-dostepnosci` i `redaktor-jezyka`; poprawki; SPEC rozdz. 9 w całości.
