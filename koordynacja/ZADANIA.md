@@ -70,7 +70,7 @@ Punkty kontrolne (**PK**) to miejsca, w których koordynator powinien zrobić pr
 - **Gotowe gdy:** człowiek potwierdzi publiczny adres https działający w oknie prywatnym.
 
 ### Z-011 Usuń pauzy i półpauzy (decyzja człowieka, PILNE)
-- **Status:** DO PRZEGLĄDU
+- **Status:** ZAAKCEPTOWANE
 - **Notatka:** raport `raporty/012-Z-011.md`
 - **Zakres (D-25):** w całym `prototyp/` nie może być znaków „—” (pauza) ani „–” (półpauza): teksty UI, `<title>`, `aria-label`, ogłoszenia,
   treść pliku .ics, dane w `dane.js`, a dla porządku także komentarze. Teraz jest ich 9 + 7.
