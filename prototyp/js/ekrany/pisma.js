@@ -50,7 +50,7 @@ EKRANY.pismo = {
     if (p && wImieniu() && !upow().dziennik.some((w) => w.pismo === p.id)) {
       setTimeout(() => {
         const kiedy = Czas.dataGodzina();
-        Stan.zmien((s) => { s.upowaznienie.dziennik.unshift({ kiedy, pismo: p.id, tekst: `${rodz(Stan.osoba(), 'przeczytała', 'przeczytał')} pismo z ${p.nadawcaDopelniacz}` }); });
+        Stan.zmien((s) => { s.upowaznienie.dziennik.unshift({ kiedy, pismo: p.id, tekst: `${Stan.osoba().imie} ${rodz(Stan.osoba(), 'przeczytała', 'przeczytał')} pismo z ${p.nadawcaDopelniacz}` }); });
       }, 0);
     }
     if (p && !wImieniu() && !czyPrzeczytane(os, p)) {   /* pismo otwarte przez Ewę zostaje nowe dla Haliny */

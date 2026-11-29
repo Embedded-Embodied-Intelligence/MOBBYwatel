@@ -69,13 +69,13 @@ function kartyStartUpow(osoba, s) {
   return [];
 }
 
-/* informacja u Ewy, gdy upoważnienie wygasło lub zostało cofnięte */
+/* informacja u Ewy po cofnięciu upoważnienia (D-20) */
 function upowCofnieteNaStart(osoba, s) {
   const u = s.upowaznienie;
   if (osoba.id !== 'ewa' || !u || u.status === 'aktywne' || u.dla !== 'ewa') return '';
   return `<div class="karta info-blok uwaga odstep-gora" role="status">
     <span class="kolko">${ikona('uwaga')}</span>
-    <p>Upoważnienie od ${esc(OSOBY[u.od].dopelniacz)} wygasło lub zostało cofnięte. Poproś ją o nadanie nowego.</p>
+    <p>${esc(OSOBY[u.od].imie)} ${esc(OSOBY[u.od].nazwisko)} ${rodz(OSOBY[u.od], 'cofnęła', 'cofnął')} Twoje upoważnienie. Nie masz już dostępu do ${rodz(OSOBY[u.od], 'jej', 'jego')} spraw.</p>
   </div>`;
 }
 
@@ -404,7 +404,7 @@ EKRANY['upow-otrzymane'] = {
     if (u.status !== 'aktywne') {
       return `<h1 class="tytul" tabindex="-1">Upoważnienie od ${esc(od.dopelniacz)}</h1>
         <div class="karta info-blok uwaga" role="status"><span class="kolko">${ikona('uwaga')}</span>
-        <p>Upoważnienie od ${esc(od.dopelniacz)} wygasło lub zostało cofnięte. Poproś ją o nadanie nowego.</p></div>`;
+        <p>${esc(od.imie)} ${esc(od.nazwisko)} ${rodz(od, 'cofnęła', 'cofnął')} Twoje upoważnienie. Nie masz już dostępu do ${rodz(od, 'jej', 'jego')} spraw.</p></div>`;
     }
     return `
       <h1 class="tytul" tabindex="-1">Upoważnienie od ${esc(od.dopelniacz)}</h1>

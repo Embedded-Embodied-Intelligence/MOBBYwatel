@@ -461,12 +461,12 @@ test.describe('Z-007 tester / Ewa 2.4', () => {
     await page.goto('./?osoba=ewa');
     await expect(baner(page)).toBeHidden();
     await expect(h1(page)).toHaveText('Dzień dobry, Ewo');
-    await expect(ekran(page)).toContainText('Upoważnienie od Haliny Wiśniewskiej wygasło lub zostało cofnięte.');
+    await expect(ekran(page)).toContainText('Halina Wiśniewska cofnęła Twoje upoważnienie.');
     await expect(ekran(page)).not.toContainText('Betaloc');
     await zrzutCalegoEkranu(page, `${P}2-4-cofniete-start.png`);
     await idzZakladka(page, 'sprawy');
     await page.locator('[data-akcja=otworz-upowaznienie][data-arg=otrzymane]').click();
-    await expect(ekran(page)).toContainText('wygasło lub zostało cofnięte');
+    await expect(ekran(page)).toContainText('cofnęła Twoje upoważnienie');
     await expect(page.locator('#ekran [data-akcja=dzialaj-w-imieniu]')).toHaveCount(0);
     const przed = (await stan(page)).upowaznienie.dziennik.length;
     await page.evaluate(() => { AKCJE['dzialaj-w-imieniu'](); AKCJE['recepta-qr'](); });
@@ -592,7 +592,7 @@ test.describe('Z-007 tester / Wspólne', () => {
     await zaladuj(page, 'halina');
     await page.locator('#ekran [data-akcja=asystent]').click();
     const chipy = page.locator('#warstwy [data-akcja=asystent-podpowiedz]');
-    await expect(chipy).toHaveText(['Wyjaśnij pismo', 'Kiedy dostanę 800+?', 'Jak złożyć odciski palców?']);
+    await expect(chipy).toHaveText(['Wyjaśnij pismo', 'Jak odebrać receptę?', 'Co obejmuje upoważnienie?']);   // D-21
     for (let i = 0; i < 3; i++) {
       await chipy.nth(i).click();
       await expect(page.locator('#warstwy .pisze')).toHaveCount(0, { timeout: 3000 });

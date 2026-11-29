@@ -228,7 +228,7 @@ test.describe('P2 / Ewa', () => {
     await page.locator('#warstwy [data-akcja=cofnij-upow-tak]').click();
     await wybierzOsobe(page, 'ewa');
     await expect(baner(page)).toBeHidden();
-    await expect(ekran(page)).toContainText('Upoważnienie od Haliny Wiśniewskiej wygasło lub zostało cofnięte. Poproś ją o nadanie nowego.');
+    await expect(ekran(page)).toContainText('Halina Wiśniewska cofnęła Twoje upoważnienie. Nie masz już dostępu do jej spraw.');
     await expect(page.locator('[data-akcja=dzialaj-w-imieniu]')).toHaveCount(0);
     await zrzut(page, 'Z-007-2-4-cofniete-ewa.png');
     bezBledow(z);

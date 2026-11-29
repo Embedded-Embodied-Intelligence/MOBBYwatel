@@ -113,6 +113,9 @@ const Asystent = (() => {
     { wzor: /800|osiemset|zofi|świadcz|swiadcz|zus|wyp[lł]at/i, odp: odpowiedz800 },
     { wzor: /pism|psim|decyz|podat|urz[aą]d miasta/i, odp: odpowiedzPismo },
     { wzor: /odci[sk]|dow[oóu]d|wizyt|termin w urz/i, odp: odpowiedzOdciski },
+    { wzor: /recept|aptek|lek[ui]?\b/i, odp: odpowiedzRecepta },
+    { wzor: /przegl[aą]d|stacj[aie] kontroli|techniczn/i, odp: odpowiedzStacja },
+    { wzor: /co obejmuje|zakres upowa/i, odp: odpowiedzZakres },
     { wzor: /18\+?|(^|[^\p{L}])wiek|pełnolet|pelnolet|alkohol|piw[oa]/iu, odp: () => `<p>Wiek 18+ potwierdzisz bez pokazywania imienia i numeru PESEL.</p>${przycisk('Potwierdź tylko wiek 18+', 'start-18plus')}` },
     { wzor: /kto (sprawdza|zagl)|dziennik|uodo|moje dane/i, odp: () => `<p>W zakładce Prywatność zobaczysz, kto sprawdzał Twoje dane w rejestrach i po co.</p>${przycisk('Zobacz, kto sprawdzał', 'start-dziennik')}` },
     { wzor: /upowa|pełnomoc|pelnomoc|córk|cork|pom[oó]c mamie/i, odp: () => (Stan.osoba().id === 'halina'
@@ -120,16 +123,102 @@ const Asystent = (() => {
       : '<p>Bliska osoba może Cię upoważnić w swojej aplikacji. Zobaczysz to w zakładce Sprawy, w części „Bliscy i upoważnienia”.</p>') }
   ];
 
-  const PODPOWIEDZI = [
-    { id: 'pismo', tekst: 'Wyjaśnij pismo', odp: odpowiedzPismo },
-    { id: '800', tekst: 'Kiedy dostanę 800+?', odp: odpowiedz800 },
-    { id: 'odciski', tekst: 'Jak złożyć odciski palców?', odp: odpowiedzOdciski }
-  ];
+  /* ---------- odpowiedzi na chipy dopasowane do osoby (D-21) ---------- */
+  function odpowiedzRecepta() {
+    if (wImieniuMamy()) {
+      const r = wImieniu().eRecepta;
+      return `<p>W aptece podaj kod ${esc(r.kod)} i numer PESEL mamy. Możesz też pokazać kod QR.</p>
+        <p>Lek ${esc(r.lek)} odbierzesz do ${dataSlownie(r.waznaDo)}</p>${przycisk('Pokaż kod QR w aptece', 'recepta-qr')}`;
+    }
+    const os = Stan.osoba();
+    return `<p>W aptece podaj kod e-recepty i swój numer PESEL. Kod masz w SMS-ie albo w aplikacji.</p>
+      <p>Bliska osoba z Twoim upoważnieniem może odebrać lek za Ciebie.</p>
+      ${os.id === 'halina' && !upowAktywne() ? przycisk('Upoważnij bliską osobę', 'start-upowaznienie') : ''}`;
+  }
 
-  /* kolejność podpowiedzi zależy od osoby (najpierw jej sprawa) */
+  function odpowiedzZakres() {
+    const u = Stan.dane.upowaznienie;
+    const aktywne = u && u.status === 'aktywne';
+    const lista = aktywne ? nazwyZakresu(u.zakres).join(', ').toLowerCase() : '';
+    const wylaczenia = '<p>Nikt z tym upoważnieniem nie weźmie kredytu, nie sprzeda mieszkania ani nie zajrzy do konta w banku.</p>';
+    if (Stan.osoba().id === 'halina') {
+      return aktywne
+        ? `<p>Ewa może pomagać Ci w sprawach: ${lista}. Upoważnienie działa do ${dataSlownie(u.do)}</p>${wylaczenia}${przycisk('Zobacz dziennik działań Ewy', 'dziennik-upow')}`
+        : `<p>Upoważnienie obejmuje tylko sprawy, które zaznaczysz: recepty, pisma urzędowe albo sprawy w gminie.</p>${wylaczenia}${przycisk('Upoważnij bliską osobę', 'start-upowaznienie')}`;
+    }
+    if (aktywne && u.dla === Stan.dane.osoba) {
+      return `<p>Mama upoważniła Cię do spraw: ${lista}. Upoważnienie działa do ${dataSlownie(u.do)}</p>${wylaczenia}
+        ${wImieniuMamy() ? '' : przycisk('Działaj w imieniu mamy', 'dzialaj-w-imieniu')}`;
+    }
+    return '<p>Nikt Cię jeszcze nie upoważnił. Gdy ktoś bliski to zrobi, zobaczysz to w zakładce Sprawy.</p>';
+  }
+
+  function odpowiedzStacja() {
+    const auto = Stan.osoba().dokumenty.find((d) => d.rodzaj === 'pojazd');
+    if (!auto) return '<p>Nie masz w aplikacji żadnego pojazdu.</p>';
+    return `<p>Badanie techniczne auta ${esc(auto.rejestracja)} jest ważne do ${dataSlownie(auto.stanTechnicznyDo)}</p>
+      <p>Umów wizytę na dowolnej stacji kontroli pojazdów. Wynik trafi do rejestru, nie musisz go nigdzie zgłaszać.</p>
+      ${przycisk('Dodaj przypomnienie do kalendarza', 'kalendarz-stacja')}`;
+  }
+
+  function odpowiedzKonto() {
+    if (Stan.dane.wniosek800 === 'wyslany') return '<p>Wniosek jest już w ZUS. Zmianę konta zgłosisz bezpośrednio w ZUS.</p>';
+    return `<p>Numer konta zmienisz we wniosku o 800+. Wybierz „Zmień konto” i wpisz 26 cyfr.</p>
+      <p>Konto musi należeć do Ciebie.</p>${przycisk('Sprawdź wniosek o 800+', 'start-800')}`;
+  }
+
+  function odpowiedzDaneZofii() {
+    return `<p>Dane Zofii pochodzą z aktu urodzenia. Jeśli się nie zgadzają, poproś o poprawkę w Urzędzie Stanu Cywilnego.</p>
+      <p>Po poprawce dane zmienią się we wniosku same. Wyślij go do ${dataSlownie(SWIADCZENIE_800.terminWyrownania)}</p>`;
+  }
+
+  const odpowiedzDziennik = () => `<p>W zakładce Prywatność zobaczysz, kto sprawdzał Twoje dane w rejestrach i po co.</p>${przycisk('Zobacz, kto sprawdzał', 'start-dziennik')}`;
+  const odpowiedz18 = () => `<p>Wiek 18+ potwierdzisz bez pokazywania imienia i numeru PESEL. Kod działa 60 sekund.</p>${przycisk('Potwierdź tylko wiek 18+', 'start-18plus')}`;
+  const odpowiedzUodo = () => `<p>Otwórz wpis w „Kto sprawdzał Twoje dane” i wybierz „Nie rozpoznaję tego sprawdzenia — zgłoś”.</p>
+    <p>Zgłoszenie trafi do Urzędu Ochrony Danych Osobowych (UODO).</p>${przycisk('Zobacz, kto sprawdzał', 'start-dziennik')}`;
+
+  function odpowiedzZdjecie() {
+    const wyslany = Stan.dane.wniosekDowod.status === 'wyslany';
+    return `<p>Zdjęcie do dowodu: twarz na wprost, jasne jednolite tło, dobra ostrość, bez cieni.</p>
+      <p>${wyslany ? 'Twój wniosek ma już dobre zdjęcie.' : 'Sprawdzimy zdjęcie we wniosku, zanim go wyślesz.'}</p>
+      ${wyslany ? '' : przycisk('Złóż wniosek o nowy dowód', 'start-dowod')}`;
+  }
+
+  function odpowiedzOdbior() {
+    const w = Stan.dane.wniosekDowod;
+    if (w.status !== 'wyslany') {
+      return `<p>Najpierw złóż wniosek i odciski palców. Dowód będzie gotowy do 30 dni po wizycie.</p>${przycisk('Złóż wniosek o nowy dowód', 'start-dowod')}`;
+    }
+    if (w.poWizycie) return odpowiedzOdciski();
+    return `<p>Dowód będzie gotowy do 30 dni po wizycie na odciski palców. Wyślemy Ci powiadomienie.</p>${przycisk('Zobacz postęp sprawy', 'otworz-sprawe', 'dowod')}`;
+  }
+
+  const PODPOWIEDZI = {
+    pismo: { tekst: 'Wyjaśnij pismo', odp: odpowiedzPismo },
+    800: { tekst: 'Kiedy dostanę 800+?', odp: odpowiedz800 },
+    odciski: { tekst: 'Jak złożyć odciski palców?', odp: odpowiedzOdciski },
+    recepta: { tekst: 'Jak odebrać receptę?', odp: odpowiedzRecepta },
+    zakres: { tekst: 'Co obejmuje upoważnienie?', odp: odpowiedzZakres },
+    stacja: { tekst: 'Jak przedłużyć badanie techniczne?', odp: odpowiedzStacja },
+    konto: { tekst: 'Jak zmienić konto do wypłaty?', odp: odpowiedzKonto },
+    daneZofii: { tekst: 'Co, jeśli dane Zofii się nie zgadzają?', odp: odpowiedzDaneZofii },
+    dziennik: { tekst: 'Kto sprawdzał moje dane?', odp: odpowiedzDziennik },
+    wiek18: { tekst: 'Jak pokazać tylko wiek 18+?', odp: odpowiedz18 },
+    uodo: { tekst: 'Jak zgłosić sprawdzenie do UODO?', odp: odpowiedzUodo },
+    zdjecie: { tekst: 'Jakie zdjęcie do dowodu?', odp: odpowiedzZdjecie },
+    odbior: { tekst: 'Kiedy odbiorę nowy dowód?', odp: odpowiedzOdbior }
+  };
+
+  /* chipy zależą od osoby i kontekstu (D-21): asystent podpowiada sprawy, które ta osoba naprawdę ma */
   function podpowiedzi() {
-    const pierwsza = { marta: '800', jan: 'odciski', halina: 'pismo', ewa: 'pismo' }[Stan.osoba().id];
-    return [...PODPOWIEDZI].sort((a, b) => (b.id === pierwsza) - (a.id === pierwsza));
+    const zestaw = wImieniuMamy() ? ['pismo', 'recepta', 'zakres'] : {
+      marta: ['800', 'konto', 'daneZofii'],
+      halina: ['pismo', 'recepta', 'zakres'],
+      ewa: ['pismo', 'stacja', 'zakres'],
+      kacper: ['dziennik', 'wiek18', 'uodo'],
+      jan: ['odciski', 'zdjecie', 'odbior']
+    }[Stan.osoba().id];
+    return zestaw.map((id) => ({ id, ...PODPOWIEDZI[id] }));
   }
 
   /* ---------- widok ---------- */
@@ -206,7 +295,7 @@ const Asystent = (() => {
   AKCJE.asystent = () => otworz();
   AKCJE['wyjasnij-pismo'] = () => otworz('Wyjaśnij pismo', odpowiedzPismo);
   AKCJE['asystent-podpowiedz'] = (id) => {
-    const p = PODPOWIEDZI.find((x) => x.id === id);
+    const p = PODPOWIEDZI[id];
     if (p) zapytaj(p.tekst, p.odp);
   };
   AKCJE['asystent-pytanie'] = (arg, form) => {

@@ -72,7 +72,10 @@ async function zapytaj(page, tekst) {
   return odpowiedzi(page).last();
 }
 
+/* D-21: chipy zależą od osoby; trzy pytania z SPEC zadajemy chipem, a gdy go nie ma — wpisując to samo pytanie */
+const PYTANIA_SPEC = { pismo: 'Wyjaśnij pismo', 800: 'Kiedy dostanę 800+?', odciski: 'Jak złożyć odciski palców?' };
 async function kliknijChip(page, id) {
+  if (!(await chip(page, id).count()) && PYTANIA_SPEC[id]) return zapytaj(page, PYTANIA_SPEC[id]);
   const przed = await odpowiedzi(page).count();
   await chip(page, id).click();
   await expect(odpowiedzi(page)).toHaveCount(przed + 1, { timeout: 3000 });
@@ -94,13 +97,16 @@ const poziomArkusza = (page) => page.evaluate(() => {
 
 /* ------------------------------------------------------------------------------------------------------------------ */
 /* Macierz: osoby × szerokości. Trzy chipy, każdy daje odpowiedź, układ, cele, zrzut. */
+const CHIPY = {
+  marta: ['Kiedy dostanę 800+?', 'Jak zmienić konto do wypłaty?', 'Co, jeśli dane Zofii się nie zgadzają?'],
+  halina: ['Wyjaśnij pismo', 'Jak odebrać receptę?', 'Co obejmuje upoważnienie?'],
+  ewa: ['Wyjaśnij pismo', 'Jak przedłużyć badanie techniczne?', 'Co obejmuje upoważnienie?'],
+  'ewa-mama': ['Wyjaśnij pismo', 'Jak odebrać receptę?', 'Co obejmuje upoważnienie?'],
+  kacper: ['Kto sprawdzał moje dane?', 'Jak pokazać tylko wiek 18+?', 'Jak zgłosić sprawdzenie do UODO?'],
+  jan: ['Jak złożyć odciski palców?', 'Jakie zdjęcie do dowodu?', 'Kiedy odbiorę nowy dowód?']
+};
 const OSOBY = [
-  { id: 'marta', pierwszy: '800' },
-  { id: 'halina', pierwszy: 'pismo' },
-  { id: 'ewa', pierwszy: 'pismo' },
-  { id: 'ewa', stan: 'upow-mama', pierwszy: 'pismo', nazwa: 'ewa-mama' },
-  { id: 'kacper', pierwszy: 'pismo' },
-  { id: 'jan', pierwszy: 'odciski' }
+  { id: 'marta' }, { id: 'halina' }, { id: 'ewa' }, { id: 'ewa', stan: 'upow-mama', nazwa: 'ewa-mama' }, { id: 'kacper' }, { id: 'jan' }
 ];
 const WIDOKI = [
   { nazwa: '390-zwykly', w: 390, h: 844, prosciej: false },
@@ -130,14 +136,13 @@ for (const o of OSOBY) {
       }
       const chipy = page.locator('#warstwy [data-akcja=asystent-podpowiedz]');
       await expect(chipy).toHaveCount(3);
-      await expect(chipy).toHaveText(
-        [{ '800': 'Kiedy dostanę 800+?', pismo: 'Wyjaśnij pismo', odciski: 'Jak złożyć odciski palców?' }[o.pierwszy],
-          ...['Wyjaśnij pismo', 'Kiedy dostanę 800+?', 'Jak złożyć odciski palców?'].filter((t) => t !== { '800': 'Kiedy dostanę 800+?', pismo: 'Wyjaśnij pismo', odciski: 'Jak złożyć odciski palców?' }[o.pierwszy])]);
+      await expect(chipy).toHaveText(CHIPY[nazwa]);
       await expect(page.locator('#warstwy [data-akcja=asystent-mikrofon]')).toBeVisible();
       await zrzut(page, `${P}${nazwa}-${v.nazwa}-otwarta.png`);
-      for (const id of ['pismo', '800', 'odciski']) {
+      // każdy chip tej osoby ma odpowiedź; trzy pytania z SPEC też (chipem albo wpisane)
+      for (const id of [...await chipy.evaluateAll((els) => els.map((e) => e.dataset.arg)), 'pismo', '800', 'odciski']) {
         const odp = await kliknijChip(page, id);
-        expect((await odp.innerText()).trim().length, `odpowiedź na chip ${id}`).toBeGreaterThan(20);
+        expect((await odp.innerText()).trim().length, `odpowiedź na ${id}`).toBeGreaterThan(20);
       }
       expect.soft(await zmierzCele(page, prosciej ? 56 : 48), 'cele dotykowe').toEqual([]);
       expect.soft([...await zmierzPoziom(page), ...await poziomArkusza(page)], 'poziome przewijanie').toEqual([]);
@@ -562,8 +567,8 @@ test.describe('Mikrofon, fokus, klawiatura, aria', () => {
     await otworzZStart(page);
     await zapytaj(page, '800');
     await expect(wpis(page)).toBeFocused();
-    await kliknijChip(page, 'odciski');
-    await expect(chip(page, 'odciski')).toBeFocused();
+    await kliknijChip(page, 'konto');
+    await expect(chip(page, 'konto')).toBeFocused();
     await page.locator('#warstwy .zamknij').click();
     await expect(arkusz(page)).toHaveCount(0);
     await expect(pole).toBeFocused();
@@ -719,7 +724,7 @@ test.describe('Wyścigi', () => {
     bezBledow(z);
   });
 
-  test('[BŁĄD] szybkie wielokrotne pytania: każde pytanie dostaje odpowiedź', async ({ page }) => {
+  test('szybkie wielokrotne pytania: każde pytanie dostaje odpowiedź', async ({ page }) => {
     const z = obserwuj(page);
     await ustaw(page, 'marta');
     await otworzZStart(page);
@@ -727,7 +732,7 @@ test.describe('Wyścigi', () => {
       await wpis(page).fill(q);
       await wpis(page).press('Enter');
     }
-    await chip(page, 'pismo').click();
+    await chip(page, 'konto').click();   // D-21: chipy Marty
     await page.waitForTimeout(1200);
     await zrzut(page, `${P}wyscig-szybkie-pytania.png`);
     await expect(moje(page)).toHaveCount(4);
@@ -736,7 +741,7 @@ test.describe('Wyścigi', () => {
     bezBledow(z);
   });
 
-  test('[BŁĄD] pisanie kolejnego pytania w trakcie „pisze…”: wpisany tekst nie znika po przyjściu odpowiedzi', async ({ page }) => {
+  test('pisanie kolejnego pytania w trakcie „pisze…”: wpisany tekst nie znika po przyjściu odpowiedzi', async ({ page }) => {
     const z = obserwuj(page);
     await ustaw(page, 'marta');
     await otworzZStart(page);

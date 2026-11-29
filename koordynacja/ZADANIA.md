@@ -51,8 +51,8 @@ Punkty kontrolne (**PK**) to miejsca, w których koordynator powinien zrobić pr
   dziennik działań, cofnięcie, stan bez upoważnienia.
 
 ### Z-008 Szuflada asystenta
-- **Status:** W TOKU
-- **Notatka:** punkty 1–3 z `uwagi/008-Z-007.md` (dziennik, cofnięcie D-20, chipy D-21)
+- **Status:** DO PRZEGLĄDU
+- **Notatka:** raport `raporty/009-Z-008.md` (punkty 1–3 z uwag 008 zrobione)
 - **Zakres:** SPEC rozdz. 6 i 7/Wspólne. Silnik skryptowy z `mockup/core.js` + `scenarios.js`, przycięty.
   Chipy kontekstowe, „Wyjaśnij prostym językiem” dla pisma z P2, odpowiedź poza zakresem. Asystent nigdy nie wysyła wniosków.
 
