@@ -84,6 +84,7 @@ const Nav = (() => {
 AKCJE.wstecz = () => Nav.wstecz();
 AKCJE.zakladka = (id) => Nav.zakladkaIdz(id);
 AKCJE['zamknij-arkusz'] = () => Arkusz.zamknij();
+AKCJE['zamknij-zaslona'] = () => Arkusz.zamknij();   /* osobna akcja: zasłona nie przejmuje klucza fokusu przycisku „Zamknij” */
 
 /* ekran zastępczy dla usług spoza pokazu: uczciwy stan zamiast pustki */
 EKRANY.brak = {

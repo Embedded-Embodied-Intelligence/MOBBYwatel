@@ -31,10 +31,10 @@ const nazwyZakresu = (ids) => UPOWAZNIENIE.zakresy.filter((z) => ids.includes(z.
 const maskaPesel = (p) => `${p.slice(0, 6)}•••${p.slice(-2)}`;
 
 /* wpis w dzienniku działań widocznym u osoby, która dała upoważnienie */
-function dopiszDoDziennika(tekst) {
+function dopiszDoDziennika(tekst, dodatkowe = {}) {
   if (!upowAktywne()) return;
   const kiedy = Czas.dataGodzina();
-  Stan.zmien((s) => { s.upowaznienie.dziennik.unshift({ kiedy, tekst }); });
+  Stan.zmien((s) => { s.upowaznienie.dziennik.unshift({ kiedy, tekst, ...dodatkowe }); });
 }
 
 /* ---------- karty na Start ---------- */

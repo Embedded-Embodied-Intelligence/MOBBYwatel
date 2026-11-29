@@ -720,3 +720,11 @@ p { margin: 0 0 var(--s3); }
 }
 .przycisk-ikona.glowny { background: var(--primary); color: var(--on-primary); box-shadow: none; }
 .kontekst p { font-size: var(--fs-body); }
+@media (min-width: 900px) {
+  .panel-pokazu .panel-komunikat { display: flex; align-items: flex-start; margin: var(--s2) 0 0; padding: var(--s2) var(--s3); border-radius: var(--radius); background: #E8F1FA; color: #0052A5; font-weight: 500; }
+  .panel-pokazu .panel-komunikat .ik-mala { flex: none; margin-top: 2px; }
+}
+/* ramki telefonu i arkusza nie da się przewinąć (pisanie w polu w trakcie animacji przesuwało całą aplikację) */
+.phone { overflow: clip; }
+.arkusz-tresc { min-height: 0; }
+.dymek { overflow-wrap: anywhere; }

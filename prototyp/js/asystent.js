@@ -4,8 +4,9 @@
 
 const Asystent = (() => {
   let rozmowa = [];        // [{ kto: 'ja' | 'asystent', html }]
-  let pisze = false;
-  let licznik = 0;
+  let oczekujace = 0;      // pytania czekające na odpowiedź („pisze…”)
+  let sesja = 0;           // numer otwarcia szuflady: odpowiedź z zamkniętej rozmowy nie trafia do nowej
+  let wpis = '';
 
   /* osoba, której sprawy dotyczy rozmowa (Halina, gdy Ewa działa w jej imieniu) */
   const ktoSprawy = () => osobaPism();
@@ -30,7 +31,7 @@ const Asystent = (() => {
       return `<p>Nie masz nowych pism, które trzeba wyjaśnić.</p><p>Gdy urząd wyśle Ci pismo, pomogę je zrozumieć.</p>`;
     }
     const mama = wImieniuMamy();
-    if (mama) dopiszDoDziennika(`${Stan.osoba().imie} ${rodz(Stan.osoba(), 'poprosiła', 'poprosił')} asystenta o wyjaśnienie pisma z ${p.nadawcaDopelniacz}`);
+    if (mama && !Stan.dane.upowaznienie.dziennik.some((w) => w.wyjasnienie === p.id)) dopiszDoDziennika(`${Stan.osoba().imie} ${rodz(Stan.osoba(), 'poprosiła', 'poprosił')} asystenta o wyjaśnienie pisma z ${p.nadawcaDopelniacz}`, { wyjasnienie: p.id });
     return `
       <p class="asystent-tytul">Pismo z ${esc(p.nadawcaDopelniacz)} prostym językiem</p>
       <ol class="wyjasnienie">
@@ -69,6 +70,11 @@ const Asystent = (() => {
     const ogolne = `<p>Odciski palców składasz w urzędzie gminy po wysłaniu wniosku o dowód. Wizyta trwa około 5 minut.</p>
       <p>Masz na to 30 dni od wysłania wniosku. Zabierz obecny dowód osobisty.</p>`;
     if (os.id !== 'jan' || wImieniuMamy()) return ogolne;
+    if (w.status === 'wyslany' && w.poWizycie) {
+      return `<p>Odciski palców już ${rodz(os, 'złożyłaś', 'złożyłeś')}. Twój nowy dowód jest gotowy do odbioru.</p>
+        <p>Odbierz go w Urzędzie Miasta Krakowa, ${esc(urzadWniosku(w).adres)}. Zabierz obecny dowód osobisty.</p>
+        ${przycisk('Zobacz postęp sprawy', 'otworz-sprawe', 'dowod')}`;
+    }
     if (w.status === 'wyslany' && w.wizyta) {
       const u = urzadDowodu(w.wizyta.urzad);
       return `<p>Złóż odciski palców ${wTerminie(w.wizyta)}. ${esc(u.nazwa)}, ${esc(u.adres)}, ${esc(u.stanowisko)}.</p>
@@ -83,10 +89,20 @@ const Asystent = (() => {
       ${przycisk('Złóż wniosek o nowy dowód', 'start-dowod')}`;
   }
 
+  /* sprawy mamy w zakresie upoważnienia (jak na jej ekranie Start) */
+  function kartyWImieniu() {
+    const u = Stan.dane.upowaznienie;
+    const kto = wImieniu();
+    const karty = [];
+    if (u.zakres.includes('recepty') && kto.eRecepta) karty.push({ przycisk: { tekst: 'Pokaż kod QR w aptece', akcja: 'recepta-qr' } });
+    if (u.zakres.includes('pisma')) kto.pisma.forEach((p) => karty.push({ przycisk: { tekst: 'Otwórz pismo', akcja: 'otworz-pismo', arg: p.id } }));
+    return karty;
+  }
+
   /* spoza zakresu: mówi, czego nie wie, i proponuje karty spraw osoby */
   function odpowiedzNieWiem() {
     const os = Stan.osoba();
-    const karty = wImieniuMamy() ? [] : kartyNaStart(os, Stan.dane);
+    const karty = wImieniuMamy() ? kartyWImieniu() : kartyNaStart(os, Stan.dane);
     return `<p>Nie wiem tego. Pomagam w sprawach, które widzisz w aplikacji.</p>
       ${karty.length
         ? `<p>Może chodzi Ci o jedną z nich?</p><div class="przyciski">${karty.map((k) => przycisk(k.przycisk.tekst, k.przycisk.akcja, k.przycisk.arg || '')).join('')}</div>`
@@ -94,10 +110,10 @@ const Asystent = (() => {
   }
 
   const REGULY = [
-    { wzor: /pism|decyz|podat|wyjaśn|wyjasn|urz[aą]d miasta/i, odp: odpowiedzPismo },
-    { wzor: /800|zofi|świadcz|swiadcz|zus|wyp[lł]at/i, odp: odpowiedz800 },
-    { wzor: /odcisk|dow[oó]d|wizyt|termin w urz/i, odp: odpowiedzOdciski },
-    { wzor: /18\+?|wiek|pełnolet|pelnolet|alkohol/i, odp: () => `<p>Wiek 18+ potwierdzisz bez pokazywania imienia i numeru PESEL.</p>${przycisk('Potwierdź tylko wiek 18+', 'start-18plus')}` },
+    { wzor: /800|osiemset|zofi|świadcz|swiadcz|zus|wyp[lł]at/i, odp: odpowiedz800 },
+    { wzor: /pism|psim|decyz|podat|urz[aą]d miasta/i, odp: odpowiedzPismo },
+    { wzor: /odci[sk]|dow[oóu]d|wizyt|termin w urz/i, odp: odpowiedzOdciski },
+    { wzor: /18\+?|(^|[^\p{L}])wiek|pełnolet|pelnolet|alkohol|piw[oa]/iu, odp: () => `<p>Wiek 18+ potwierdzisz bez pokazywania imienia i numeru PESEL.</p>${przycisk('Potwierdź tylko wiek 18+', 'start-18plus')}` },
     { wzor: /kto (sprawdza|zagl)|dziennik|uodo|moje dane/i, odp: () => `<p>W zakładce Prywatność zobaczysz, kto sprawdzał Twoje dane w rejestrach i po co.</p>${przycisk('Zobacz, kto sprawdzał', 'start-dziennik')}` },
     { wzor: /upowa|pełnomoc|pelnomoc|córk|cork|pom[oó]c mamie/i, odp: () => (Stan.osoba().id === 'halina'
       ? `<p>Bliska osoba może za Ciebie odbierać e-recepty i czytać pisma z urzędów. Nigdy nie musisz podawać jej swojego kodu PIN.</p>${przycisk('Upoważnij bliską osobę', 'start-upowaznienie')}`
@@ -117,54 +133,75 @@ const Asystent = (() => {
   }
 
   /* ---------- widok ---------- */
+  const dymek = (m) => `<li class="dymek ${m.kto === 'ja' ? 'moj-dymek' : 'asystent-dymek'}">${m.kto === 'ja' ? '<span class="niewidoczne">Ty: </span>' : '<span class="niewidoczne">Asystent: </span>'}${m.html}</li>`;
+  const DYMEK_PISZE = '<li class="dymek asystent-dymek pisze"><span class="niewidoczne">Asystent pisze</span><i></i><i></i><i></i></li>';
+
   function tresc() {
     return `
       <div class="asystent">
         <ol class="rozmowa" role="log" aria-live="polite" aria-label="Rozmowa z asystentem">
           <li class="dymek asystent-dymek"><p>Dzień dobry. Wyjaśnię Ci pismo, termin albo sprawę. Niczego nie wysyłam za Ciebie.</p></li>
-          ${rozmowa.map((m) => `<li class="dymek ${m.kto === 'ja' ? 'moj-dymek' : 'asystent-dymek'}">${m.kto === 'ja' ? `<span class="niewidoczne">Ty: </span>` : '<span class="niewidoczne">Asystent: </span>'}${m.html}</li>`).join('')}
-          ${pisze ? `<li class="dymek asystent-dymek pisze"><span class="niewidoczne">Asystent pisze</span><i></i><i></i><i></i></li>` : ''}
+          ${rozmowa.map(dymek).join('')}
+          ${oczekujace ? DYMEK_PISZE : ''}
         </ol>
         <div class="chipy" role="group" aria-label="Podpowiedzi">
           ${podpowiedzi().map((p) => `<button class="chip" data-akcja="asystent-podpowiedz" data-arg="${p.id}">${esc(p.tekst)}</button>`).join('')}
         </div>
         <form class="asystent-pole" data-formularz="asystent-pytanie" novalidate>
           <label class="niewidoczne" for="asystent-wpis">Napisz pytanie</label>
-          <input class="pole" id="asystent-wpis" autocomplete="off" placeholder="Napisz pytanie">
+          <input class="pole" id="asystent-wpis" autocomplete="off" placeholder="Napisz pytanie" value="${esc(wpis)}">
           <button class="przycisk-ikona" type="button" data-akcja="asystent-mikrofon" aria-label="Mów zamiast pisać">${ikona('mikrofon')}</button>
           <button class="przycisk-ikona glowny" type="submit" aria-label="Wyślij pytanie">${ikona('wyslij')}</button>
         </form>
       </div>`;
   }
 
-  function przewinNaDol() {
+  /* nowe wiadomości są dopisywane do tego samego regionu role=log (czytnik ogłasza każdą raz),
+     bez przerysowania szuflady (nie znika wpisywany tekst) */
+  function dopisz(m) {
+    rozmowa.push(m);
+    const ol = $('#warstwy .rozmowa');
+    if (!ol) return;
+    ol.querySelector('.pisze')?.remove();
+    ol.insertAdjacentHTML('beforeend', dymek(m));
+    const li = ol.lastElementChild;
+    twardeSpacje(li);
+    if (oczekujace) ol.insertAdjacentHTML('beforeend', DYMEK_PISZE);
+    pokaz(li, m.kto === 'asystent');
+  }
+
+  /* przewinięcie: pytanie i krótką odpowiedź pokazujemy w całości; długą odpowiedź od jej początku */
+  function pokaz(li, odPoczatku) {
     const t = $('#warstwy .arkusz-tresc');
-    if (t) t.scrollTop = t.scrollHeight;
+    if (!t || !li) return;
+    const gora = li.offsetTop - t.offsetTop - 8;
+    t.scrollTop = odPoczatku && li.offsetHeight > t.clientHeight * 0.6 ? gora : t.scrollHeight;
   }
 
   function zapytaj(pytanie, odp) {
-    const nr = ++licznik;
-    rozmowa.push({ kto: 'ja', html: `<p>${esc(pytanie)}</p>` });
-    pisze = true;
-    Arkusz.odswiez();
-    przewinNaDol();
+    const nr = sesja;
+    oczekujace++;
+    dopisz({ kto: 'ja', html: `<p>${esc(pytanie)}</p>` });
     setTimeout(() => {
-      if (nr !== licznik || !Arkusz.otwarty) return;
-      pisze = false;
+      if (nr !== sesja) return;   /* szuflada zamknięta albo otwarta od nowa: odpowiedź przepada */
+      oczekujace--;
       const regula = odp || REGULY.find((r) => r.wzor.test(pytanie))?.odp || odpowiedzNieWiem;
-      rozmowa.push({ kto: 'asystent', html: regula() });
-      Arkusz.odswiez();
-      przewinNaDol();
+      dopisz({ kto: 'asystent', html: regula() });
     }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 50 : 600);
   }
 
   function otworz(pytanie, odp) {
+    sesja++;
     rozmowa = [];
-    pisze = false;
-    Arkusz.otworz({ tytul: 'Asystent', dopisek: 'Wyjaśnia, nie wysyła wniosków', tresc });
+    oczekujace = 0;
+    wpis = '';
+    Arkusz.otworz({ tytul: 'Asystent', dopisek: 'Wyjaśnia, nie wysyła wniosków', tresc, poZamknieciu: () => { sesja++; } });
+    $('#asystent-wpis')?.focus({ preventScroll: true });
     if (pytanie) zapytaj(pytanie, odp);
-    else $('#asystent-wpis')?.focus({ preventScroll: true });
   }
+
+  /* wpisywany tekst przetrwa przerysowanie szuflady po zmianie stanu */
+  document.addEventListener('input', (e) => { if (e.target.id === 'asystent-wpis') wpis = e.target.value; });
 
   AKCJE.asystent = () => otworz();
   AKCJE['wyjasnij-pismo'] = () => otworz('Wyjaśnij pismo', odpowiedzPismo);
@@ -177,6 +214,7 @@ const Asystent = (() => {
     const pytanie = pole.value.trim();
     if (!pytanie) { pole.focus(); return; }
     pole.value = '';
+    wpis = '';
     zapytaj(pytanie);
     $('#asystent-wpis')?.focus({ preventScroll: true });
   };

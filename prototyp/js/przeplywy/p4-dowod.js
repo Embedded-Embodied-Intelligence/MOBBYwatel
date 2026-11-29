@@ -433,5 +433,5 @@ KONTROLKI_POKAZU.push((osoba) => (osoba.id !== 'jan' || Stan.dane.wniosekDowod.s
 
 AKCJE['demo-po-wizycie'] = () => {
   Stan.zmien((s) => { s.wniosekDowod.poWizycie = !s.wniosekDowod.poWizycie; });
-  komunikat(Stan.dane.wniosekDowod.poWizycie ? 'Pokaz: dowód jest gotowy do odbioru.' : 'Pokaz: dowód czeka na odciski palców.');
+  komunikatPokazu(Stan.dane.wniosekDowod.poWizycie ? 'Pokaz: dowód jest gotowy do odbioru.' : 'Pokaz: dowód czeka na odciski palców.');
 };

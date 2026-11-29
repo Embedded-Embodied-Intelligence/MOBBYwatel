@@ -100,6 +100,17 @@ function trescMenuOsoby() {
     ${przyciskiPokazu()}`;
 }
 
+/* komunikat przełącznika pokazu: przy panelu obok ramki (≥ 900 px) pokazujemy go w panelu, nie w telefonie (uwagi 006) */
+let komunikatPanelu = '';
+function komunikatPokazu(tekst) {
+  const panel = $('#panel-pokazu');
+  if (panel && getComputedStyle(panel).display !== 'none') {
+    komunikatPanelu = tekst;
+    App.render();   /* pełny render zachowuje fokus na przełączniku w panelu */
+    oglos(tekst);
+  } else komunikat(tekst);
+}
+
 function renderPanel() {
   const kontrolki = kontrolkiPokazu();
   $('#panel-pokazu').innerHTML = `
@@ -108,6 +119,7 @@ function renderPanel() {
     <h3>Osoba w pokazie</h3>
     ${listaOsob(true)}
     ${kontrolki ? `<h3>Ustawienia pokazu</h3><div class="kontrolki-pokazu">${kontrolki}</div>` : ''}
+    ${kontrolki && komunikatPanelu ? `<p class="panel-komunikat">${ikona('info', 'ik-mala')}${esc(komunikatPanelu)}</p>` : ''}
     ${przyciskiPokazu()}`;
 }
 
@@ -116,6 +128,7 @@ AKCJE['menu-osoby'] = () => Arkusz.otworz({ tytul: 'Osoba w pokazie', dopisek: '
 AKCJE['wybierz-osobe'] = (id, el) => {
   if (!OSOBY[id]) return;
   const zmiana = id !== Stan.dane.osoba;
+  komunikatPanelu = '';
   const zPanelu = !!el?.closest('#panel-pokazu');   /* sprawdzamy przed renderem, który podmienia przycisk */
   Nav.resetuj();
   Stan.zmien((s) => { s.osoba = id; s.dzialamWImieniu = null; });
@@ -126,7 +139,8 @@ AKCJE['wybierz-osobe'] = (id, el) => {
   } catch (e) { /* adres bez zmian */ }
   Arkusz.zamknij();
   /* z Panelu pokazu fokus zostaje w panelu; z arkusza przechodzi na nagłówek ekranu */
-  if (!zPanelu) $('h1', $('#ekran'))?.focus({ preventScroll: true });
+  if (zPanelu) $(`#panel-pokazu [data-akcja="wybierz-osobe"][data-arg="${id}"]`)?.focus({ preventScroll: true });
+  else $('h1', $('#ekran'))?.focus({ preventScroll: true });
   if (zmiana) komunikat(`Teraz widzisz aplikację ${OSOBY[id].dopelniacz}.`);
 };
 
@@ -142,6 +156,7 @@ AKCJE['pokaz-od-nowa'] = () => Arkusz.otworz({
 });
 
 AKCJE['pokaz-od-nowa-tak'] = () => {
+  komunikatPanelu = '';
   Nav.resetuj();
   Stan.reset();
   try { history.replaceState(null, '', location.pathname); } catch (e) { /* adres bez zmian */ }

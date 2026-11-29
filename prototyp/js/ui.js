@@ -195,7 +195,7 @@ const Arkusz = (() => {
     const fokus = pierwszy ? null : kluczFokusu(document.activeElement);
     const przewiniecie = pierwszy ? 0 : ($('.arkusz-tresc', warstwy)?.scrollTop || 0);
     warstwy.innerHTML = `<div class="warstwa${pierwszy ? '' : ' ustalona'}">
-      <div class="zaslona" data-akcja="zamknij-arkusz"></div>
+      <div class="zaslona" data-akcja="zamknij-zaslona"></div>
       <div class="arkusz" role="dialog" aria-modal="true" aria-labelledby="arkusz-nazwa">
         <div class="uchwyt" aria-hidden="true"></div>
         <div class="arkusz-naglowek">

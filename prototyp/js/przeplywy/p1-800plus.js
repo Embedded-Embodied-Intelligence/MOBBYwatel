@@ -327,4 +327,5 @@ KONTROLKI_POKAZU.push((osoba) => (osoba.id !== 'marta' || Stan.dane.wniosek800 =
 
 AKCJE['demo-blad-zus'] = () => {
   Stan.zmien((s) => { s.demo.bladZus = !s.demo.bladZus; });
+  komunikatPokazu(Stan.dane.demo.bladZus ? 'Pokaz: następna wysyłka do ZUS się nie uda.' : 'Pokaz: wysyłka do ZUS zadziała normalnie.');
 };
