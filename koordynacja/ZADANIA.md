@@ -45,19 +45,20 @@ Punkty kontrolne (**PK**) to miejsca, w których koordynator powinien zrobić pr
 - **Zakres:** SPEC 7/P3, AUDYT B2 ekrany 3.1–3.3. Generator QR i licznik możesz wziąć z `mockup/znak*.js`.
 
 ### Z-007 P2: „Pomagam mamie” (Halina ↔ Ewa) — **PK3**
-- **Status:** DO PRZEGLĄDU
+- **Status:** ZAAKCEPTOWANE
 - **Notatka:** raport `raporty/008-Z-007.md` (dopłata 6 zł z D-16 i filtr „Zastrzeżenie PESEL” z D-19 zrobione)
 - **Zakres:** SPEC 7/P2, AUDYT B2 ekrany 2.1–2.4. Najtrudniejsze zadanie: stan dzielony przez dwie persony,
   dziennik działań, cofnięcie, stan bez upoważnienia.
 
 ### Z-008 Szuflada asystenta
 - **Status:** W TOKU
+- **Notatka:** punkty 1–3 z `uwagi/008-Z-007.md` (dziennik, cofnięcie D-20, chipy D-21)
 - **Zakres:** SPEC rozdz. 6 i 7/Wspólne. Silnik skryptowy z `mockup/core.js` + `scenarios.js`, przycięty.
   Chipy kontekstowe, „Wyjaśnij prostym językiem” dla pisma z P2, odpowiedź poza zakresem. Asystent nigdy nie wysyła wniosków.
 
 ### Z-009 Pełny pokaz, audyt i szlif — **PK4**
 - **Status:** DO ZROBIENIA
-- **Notatka:** uwzględnij drobne punkty odłożone do Z-009 w `uwagi/` (m.in. 006 pkt 1: komunikaty pokazu w panelu przy ≥ 900 px)
+- **Notatka:** uwzględnij drobne punkty odłożone do Z-009 w `uwagi/` (006 pkt 1: komunikaty pokazu w panelu przy ≥ 900 px; 008 pkt 4–5: toasty nie zasłaniają akcji, łącznik niełamiący w „e-…”)
 - **Zakres:** test e2e całego 3-minutowego pokazu (AUDYT B6) od „Zacznij pokaz od nowa”; podagenci:
   `audytor-dostepnosci` i `redaktor-jezyka`; poprawki; SPEC rozdz. 9 w całości.
 

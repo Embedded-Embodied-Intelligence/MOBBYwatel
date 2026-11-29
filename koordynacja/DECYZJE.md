@@ -21,3 +21,5 @@
 | D-17 | 2026-11-28 | Etykiety potwierdzenia: Odbiorca · Jak wyślemy · Jakie dane przekażemy · Co się stanie potem | Prosty język; ta sama przejrzystość |
 | D-18 | 2026-11-28 | Jedna nazwa statusu 800+: „ZUS sprawdza wniosek”; bez obietnicy „5 dni” | Spójność; nie obiecujemy terminu, którego ZUS nie gwarantuje |
 | D-19 | 2026-11-29 | Filtr dziennika: „Zastrzeżenie PESEL” | Nazwa ustawowa, spójna z sekcją Prywatność |
+| D-20 | 2026-11-29 | Po cofnięciu: „Halina Wiśniewska cofnęła Twoje upoważnienie. Nie masz już dostępu do jej spraw.” | W pokazie jest tylko cofnięcie; konkret zamiast „wygasło lub…” |
+| D-21 | 2026-11-29 | Chipy asystenta zależne od osoby i kontekstu | Asystent podpowiada sprawy, które ta osoba naprawdę ma |
