@@ -6,7 +6,7 @@ const UODO_NAZWA = 'Urząd Ochrony Danych Osobowych (UODO)';
 const FILTRY_DZIENNIKA = [
   { id: 'wszystkie', nazwa: 'Wszystkie' },
   { id: 'urzedy', nazwa: 'Urzędy i rejestry' },
-  { id: 'pesel', nazwa: 'Blokada PESEL' }
+  { id: 'pesel', nazwa: 'Zastrzeżenie PESEL' }
 ];
 
 let filtrDziennika = 'wszystkie';

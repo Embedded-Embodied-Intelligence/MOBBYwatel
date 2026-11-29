@@ -103,7 +103,7 @@ for (const prosciej of [false, true]) {
     const filtry = page.locator('#ekran [data-akcja=filtr-dziennika]');
     await expect(page.getByRole('button', { name: /^Wszystkie\s*,\s*3$/ })).toHaveAttribute('aria-pressed', 'true');
     await expect(page.getByRole('button', { name: /^Urzędy i rejestry\s*,\s*2$/ })).toHaveAttribute('aria-pressed', 'false');
-    await expect(page.getByRole('button', { name: /^Blokada PESEL\s*,\s*1$/ })).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.getByRole('button', { name: /^Zastrzeżenie PESEL\s*,\s*1$/ })).toHaveAttribute('aria-pressed', 'false');
     await expect(page.locator('#ekran [role=group][aria-label="Pokaż wpisy"]')).toHaveCount(1);
     await zrzutCalegoEkranu(page, `${P}3-1-dziennik-${tryb}.png`);
 

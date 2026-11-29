@@ -14,12 +14,12 @@ async function doDziennika(page) {
 }
 
 test.describe('P3 / 3.1: dziennik dostępu', () => {
-  test('3 wpisy z AUDYT, filtry Wszystkie / Urzędy i rejestry / Blokada PESEL, rozwijane szczegóły', async ({ page }) => {
+  test('3 wpisy z AUDYT, filtry Wszystkie / Urzędy i rejestry / Zastrzeżenie PESEL, rozwijane szczegóły', async ({ page }) => {
     const z = obserwuj(page);
     await zaladuj(page, 'kacper');
     await doDziennika(page);
     const filtry = page.locator('#ekran [data-akcja=filtr-dziennika]');
-    await expect(filtry).toHaveText([/Wszystkie\W*3/, /Urzędy i\srejestry\W*2/, /Blokada PESEL\W*1/]);
+    await expect(filtry).toHaveText([/Wszystkie\W*3/, /Urzędy i\srejestry\W*2/, /Zastrzeżenie PESEL\W*1/]);
     await expect(filtry.first()).toHaveAttribute('aria-pressed', 'true');
     const wpisy = page.locator('#ekran .wpis-dziennika');
     await expect(wpisy).toHaveCount(3);
