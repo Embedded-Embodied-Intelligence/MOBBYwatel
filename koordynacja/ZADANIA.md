@@ -64,7 +64,7 @@ Punkty kontrolne (**PK**) to miejsca, w których koordynator powinien zrobić pr
 
 ### Z-010 Publikacja
 - **Status:** ZABLOKOWANE
-- **Notatka:** wybrano własny VPS (OVHcloud) z subdomeną (D-24); konfiguracja po stronie człowieka wg instrukcji koordynatora
+- **Notatka:** zmiana decyzji: Vercel zamiast VPS (D-26); wdrożenie robi człowiek przez `npx vercel --prod` z katalogu `prototyp/`
 - **Zakres:** workflow GitHub Actions publikujący `prototyp/` na GitHub Pages (albo instrukcja dla Netlify/Cloudflare Pages).
   Włączenie hostingu w ustawieniach robi **człowiek** — przygotuj instrukcję krok po kroku w raporcie i ustaw `ZABLOKOWANE`.
 - **Gotowe gdy:** człowiek potwierdzi publiczny adres https działający w oknie prywatnym.

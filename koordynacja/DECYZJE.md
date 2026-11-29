@@ -27,3 +27,4 @@
 | D-23 | 2026-11-29 | Przycisk: „Zgłoś to sprawdzenie do UODO” | Czasownik na początku, forma „Ty” |
 | D-24 | 2026-11-29 | Publikacja na własnym VPS (OVHcloud) z subdomeną, nginx + Let's Encrypt | Wybór człowieka; pełna kontrola, niezależne od widoczności repo |
 | D-25 | 2026-11-29 | Zero „—” i „–” w prototypie; przeredagowanie zdań, „-” tylko w zakresach | Decyzja człowieka: pauzy kojarzą się z tekstem generowanym przez AI |
+| D-26 | 2026-11-29 | Publikacja na Vercel (statyczny katalog `prototyp/`, `npx vercel --prod`) zamiast VPS (zastępuje D-24) | Szybko, bez utrzymania serwera; VPS może zniknąć |
