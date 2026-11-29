@@ -178,7 +178,7 @@ test.describe('P2 / Ewa', () => {
 
     // baner kontekstu
     await expect(baner(page)).toBeVisible();
-    await expect(baner(page)).toContainText(/Działasz w\simieniu: Halina Wiśniewska \(do\s30\.11\.2027\)/);
+    await expect(baner(page)).toContainText(/Działasz w\simieniu Haliny Wiśniewskiej \(do\s30\.11\.2027\)/);
     await expect(baner(page).locator('[data-akcja=wroc-do-siebie]')).toHaveText(/Wróć do siebie/);
     await expect(h1(page)).toHaveText('Sprawy mamy');
     await expect(ekran(page)).toContainText('Betaloc ZOK 50 mg');
@@ -266,6 +266,37 @@ test.describe('P2 / Ewa', () => {
     await expect(baner(page)).toBeHidden();
     await expect(h1(page)).toHaveText('Dzień dobry, Ewo');
     await expect(h1(page)).toBeFocused();
+    bezBledow(z);
+  });
+});
+
+test.describe('P2: komunikaty przy wejściu w kontekst (uwagi 010)', () => {
+  test('wejście w kontekst mamy: bez toastu (tylko ogłoszenie); „Wyjaśnij prostym językiem” od razu — w arkuszu brak toastu', async ({ page }) => {
+    const z = obserwuj(page);
+    await zaladuj(page, 'halina');
+    await nadajUpowaznienie(page);
+    await wybierzOsobe(page, 'ewa');
+    await page.locator('#ekran .karta-sprawy .przycisk.glowny', { hasText: 'Działaj w imieniu mamy' }).click();
+    await expect(baner(page)).toBeVisible();
+    await expect(page.locator('#ogloszenie')).toContainText('Działasz teraz w imieniu Haliny Wiśniewskiej');
+    await expect(page.locator('#komunikat')).not.toHaveClass(/widoczny/);
+    await expect(page.locator('#komunikat')).toHaveText('');
+    // od razu (bez czekania na toast) otwieramy wyjaśnienie pisma
+    await page.locator('#ekran [data-akcja=wyjasnij-pismo]').first().click();
+    await expect(page.locator('#warstwy .wyjasnienie')).toBeVisible({ timeout: 3000 });
+    await expect(page.locator('#komunikat')).not.toHaveClass(/widoczny/);
+    bezBledow(z);
+  });
+
+  test('toast widoczny przed otwarciem arkusza znika, gdy arkusz się otwiera', async ({ page }) => {
+    const z = obserwuj(page);
+    await zaladuj(page, 'marta');
+    await page.evaluate(() => komunikat('Komunikat testowy przed arkuszem.'));
+    await expect(page.locator('#komunikat')).toHaveClass(/widoczny/);
+    await page.locator('#ekran [data-akcja=asystent]').click();
+    await expect(page.locator('#warstwy [role=dialog]')).toBeVisible();
+    await expect(page.locator('#komunikat')).not.toHaveClass(/widoczny/);
+    await expect(page.locator('#komunikat')).toHaveText('');
     bezBledow(z);
   });
 });

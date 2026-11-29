@@ -298,7 +298,7 @@ test.describe('Z-007 tester / Ewa 2.4', () => {
     await nadaj(page);
     await wKontekscie(page);
     await expect(h1(page)).toBeFocused();
-    await expect(baner(page)).toContainText(/Działasz w\simieniu: Halina Wiśniewska/);
+    await expect(baner(page)).toContainText(/Działasz w\simieniu Haliny Wiśniewskiej/);
     await expect(baner(page)).toContainText('30.11.2027');
     const kontrast = await baner(page).evaluate((el) => {
       const rgb = (s) => s.match(/\d+/g).slice(0, 3).map(Number);

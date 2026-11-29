@@ -42,7 +42,7 @@ test.describe('P3 / 3.1: dziennik dostępu', () => {
     for (const t of ['Wydział Spraw Obywatelskich', 'Rejestr PESEL', 'imię, nazwisko, adres zameldowania', 'Kartę Mieszkańca', '24.11.2026, 11:08']) {
       await expect(sz).toContainText(t);
     }
-    await expect(sz.locator('[data-akcja=zglos-wpis]')).toHaveText(/Nie rozpoznaję tego sprawdzenia — zgłoś/);
+    await expect(sz.locator('[data-akcja=zglos-wpis]')).toHaveText('Zgłoś to sprawdzenie do UODO');
     await zrzut(page, 'Z-006-3-1-szczegoly.png');
     await page.keyboard.press('Enter');
     await expect(naglowek).toHaveAttribute('aria-expanded', 'false');

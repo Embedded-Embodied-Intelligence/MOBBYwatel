@@ -421,7 +421,9 @@ AKCJE['dzialaj-w-imieniu'] = () => {
   Nav.resetuj();
   Stan.zmien((s) => { s.dzialamWImieniu = upow().od; });
   App.render({ fokus: 'tytul' });
-  komunikat(`Działasz teraz w imieniu ${OSOBY[upow().od].dopelniacz}.`);
+  /* baner już to mówi: bez toastu, tylko ogłoszenie dla czytnika (uwagi 010, pkt 2); wcześniejszy toast nie zasłania banera */
+  ukryjKomunikat();
+  oglos(`Działasz teraz w imieniu ${OSOBY[upow().od].dopelniacz}.`);
 };
 
 AKCJE['wroc-do-siebie'] = () => {
@@ -439,7 +441,7 @@ function renderKontekst() {
   el.setAttribute('role', 'region');
   el.setAttribute('aria-label', 'Działanie w imieniu innej osoby');
   el.innerHTML = kto ? `
-    <p><span class="niewidoczne">Uwaga: </span>Działasz w imieniu: <b>${esc(kto.imie)} ${esc(kto.nazwisko)}</b> <span class="liczby">(do&nbsp;${esc(upow().do)})</span></p>
+    <p><span class="niewidoczne">Uwaga: </span>Działasz w imieniu <b>${esc(kto.dopelniacz)}</b> <span class="liczby">(do&nbsp;${esc(upow().do)})</span></p>
     <button class="kontekst-wroc" data-akcja="wroc-do-siebie">${ikona('cofnij')}Wróć do siebie</button>` : '';
   twardeSpacje(el);
 }

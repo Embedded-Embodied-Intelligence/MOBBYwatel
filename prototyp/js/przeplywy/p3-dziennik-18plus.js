@@ -45,7 +45,7 @@ function wpisDziennika(w) {
       ])}
       ${zgl
         ? `<p class="zgloszenie-info">${ikona('uwaga', 'ik-mala')}${rodz(Stan.osoba(), 'Zgłosiłaś', 'Zgłosiłeś')} to sprawdzenie do UODO ${dataSlownie(zgl.kiedy.split(', ')[0])} o ${esc(zgl.kiedy.split(', ')[1])}. Numer sprawy: <span class="liczby">${esc(zgl.nr)}</span>.</p>`
-        : `<button class="przycisk drugi" data-akcja="zglos-wpis" data-arg="${w.id}">Nie rozpoznaję tego sprawdzenia — zgłoś</button>`}
+        : `<button class="przycisk drugi" data-akcja="zglos-wpis" data-arg="${w.id}">Zgłoś to sprawdzenie do UODO</button>`}
     </div>
   </li>`;
 }

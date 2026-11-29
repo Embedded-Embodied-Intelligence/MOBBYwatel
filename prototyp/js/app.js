@@ -119,7 +119,7 @@ function renderPanel() {
     <h3>Osoba w pokazie</h3>
     ${listaOsob(true)}
     ${kontrolki ? `<h3>Ustawienia pokazu</h3><div class="kontrolki-pokazu">${kontrolki}</div>` : ''}
-    ${kontrolki && komunikatPanelu ? `<p class="panel-komunikat">${ikona('info', 'ik-mala')}${esc(komunikatPanelu)}</p>` : ''}
+    ${komunikatPanelu ? `<p class="panel-komunikat">${ikona('info', 'ik-mala')}${esc(komunikatPanelu)}</p>` : ''}
     ${przyciskiPokazu()}`;
   twardeSpacje($('#panel-pokazu'));
 }
@@ -142,7 +142,8 @@ AKCJE['wybierz-osobe'] = (id, el) => {
   /* z Panelu pokazu fokus zostaje w panelu; z arkusza przechodzi na nagłówek ekranu */
   if (zPanelu) $(`#panel-pokazu [data-akcja="wybierz-osobe"][data-arg="${id}"]`)?.focus({ preventScroll: true });
   else $('h1', $('#ekran'))?.focus({ preventScroll: true });
-  if (zmiana) komunikat(`Teraz widzisz aplikację ${OSOBY[id].dopelniacz}.`);
+  /* z Panelu pokazu (≥ 900 px) komunikat zostaje w panelu, a telefon pokazuje tylko produkt */
+  if (zmiana) (zPanelu ? komunikatPokazu : komunikat)(`Teraz widzisz aplikację ${OSOBY[id].dopelniacz}.`);
 };
 
 AKCJE['pokaz-od-nowa'] = () => Arkusz.otworz({

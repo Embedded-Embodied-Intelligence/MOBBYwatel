@@ -220,6 +220,7 @@ const Arkusz = (() => {
   }
 
   function otworz(opcje) {
+    ukryjKomunikat();   /* widoczny toast nie może zasłaniać treści arkusza (uwagi 010, pkt 1) */
     const powrot = kluczFokusu(document.activeElement);
     biezacy = { ...opcje, powrot };
     rysuj(true);
@@ -278,8 +279,16 @@ function oglos(tekst) {
 /* ---------- komunikat (toast + aria-live) ---------- */
 /* toast pod górnym paskiem (nie zasłania głównych przycisków), znika po 3 s; gdy otwarty jest arkusz —
    tylko ogłoszenie dla czytnika, bez toastu (uwagi 008, pkt 4) */
+let timerKomunikatu;
+function ukryjKomunikat() {
+  const k = $('#komunikat');
+  clearTimeout(timerKomunikatu);
+  if (!k) return;
+  k.classList.remove('widoczny');
+  k.textContent = '';
+}
+
 const komunikat = (() => {
-  let timer;
   return (tekst) => {
     if (Arkusz.otwarty) { oglos(tekst); return; }
     const k = $('#komunikat');
@@ -287,15 +296,16 @@ const komunikat = (() => {
     const telefon = $('#telefon');
     const skala = parseFloat(getComputedStyle(telefon).zoom) || 1;
     k.style.top = `${(nad.getBoundingClientRect().bottom - telefon.getBoundingClientRect().top) / skala + 8}px`;
-    clearTimeout(timer);
+    clearTimeout(timerKomunikatu);
     k.classList.remove('widoczny');
     k.textContent = '';
-    setTimeout(() => {
+    timerKomunikatu = setTimeout(() => {
+      if (Arkusz.otwarty) { oglos(tekst); return; }   /* arkusz otwarty w międzyczasie: tylko dla czytnika */
       k.textContent = twardeSpacjeTekst(tekst);
       k.classList.add('widoczny');
-      timer = setTimeout(() => {
+      timerKomunikatu = setTimeout(() => {
         k.classList.remove('widoczny');
-        timer = setTimeout(() => { k.textContent = ''; }, 300);
+        timerKomunikatu = setTimeout(() => { k.textContent = ''; }, 300);
       }, 3000);
     }, 60);
   };

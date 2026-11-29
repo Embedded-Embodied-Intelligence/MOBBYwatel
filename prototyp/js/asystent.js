@@ -175,7 +175,7 @@ const Asystent = (() => {
 
   const odpowiedzDziennik = () => `<p>W zakładce Prywatność zobaczysz, kto sprawdzał Twoje dane w rejestrach i po co.</p>${przycisk('Zobacz, kto sprawdzał', 'start-dziennik')}`;
   const odpowiedz18 = () => `<p>Wiek 18+ potwierdzisz bez pokazywania imienia i numeru PESEL. Kod działa 60 sekund.</p>${przycisk('Potwierdź tylko wiek 18+', 'start-18plus')}`;
-  const odpowiedzUodo = () => `<p>Otwórz wpis w „Kto sprawdzał Twoje dane” i wybierz „Nie rozpoznaję tego sprawdzenia — zgłoś”.</p>
+  const odpowiedzUodo = () => `<p>Otwórz wpis w „Kto sprawdzał Twoje dane” i wybierz „Zgłoś to sprawdzenie do UODO”.</p>
     <p>Zgłoszenie trafi do Urzędu Ochrony Danych Osobowych (UODO).</p>${przycisk('Zobacz, kto sprawdzał', 'start-dziennik')}`;
 
   function odpowiedzZdjecie() {
