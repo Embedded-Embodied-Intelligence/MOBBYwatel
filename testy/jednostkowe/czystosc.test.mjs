@@ -52,3 +52,10 @@ test('plik LICENSE wzorca jest w publikowanym katalogu', () => {
   assert.match(licencja, /MIT License/);
   assert.match(licencja, /Janusz Cieszyński/);
 });
+
+test('brak pauz i półpauz w prototypie (D-25): ani w tekstach UI, ani w danych, ani w komentarzach', () => {
+  for (const p of tekstowe) {
+    const linie = readFileSync(p, 'utf8').split('\n');
+    linie.forEach((l, i) => assert.ok(!/[—–]/.test(l), `${relative(KATALOG, p)}:${i + 1}: ${l.trim().slice(0, 120)}`));
+  }
+});

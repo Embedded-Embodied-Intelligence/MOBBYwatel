@@ -334,7 +334,7 @@ test.describe('desktop 1280×1000: Panel pokazu', () => {
     await page.locator('#warstwy [data-akcja=pokaz-od-nowa-tak]').click();
     await expect(h1(page)).toHaveText('Dzień dobry, Marto');
     await expect(h1(page)).toBeFocused();
-    await expect(karta800(page).locator('h3')).toHaveText('800+ dla Zofii — gotowe do wysłania');
+    await expect(karta800(page).locator('h3')).toHaveText('800+ dla Zofii: gotowe do wysłania');
     await expect(t).toHaveAttribute('aria-pressed', 'false');
     const s = await stan(page);
     expect(s.wniosek800).toBe('gotowy');

@@ -1,4 +1,4 @@
-/* Przepływ 1: proaktywne 800+ (Marta). AUDYT B2, ekrany 1.1–1.4.
+/* Przepływ 1: proaktywne 800+ (Marta). AUDYT B2, ekrany 1.1-1.4.
    Start → „Sprawdź dane do 800+” (dane z rejestrów tylko do odczytu, konto do zmiany, oświadczenie)
    → „Potwierdź wysłanie wniosku” (Odbiorca / Kanał / Dane / Skutek, biometria albo PIN) → sukces z osią czasu. */
 
@@ -38,7 +38,8 @@ function kartyStart800(osoba, s) {
   const dni = dniOdPokazu(sw.terminWyrownania);
   return [{
     id: '800plus', ton: 'info', ikona: 'swiadczenie', rodzaj: 'Nowe świadczenie',
-    tytul: '800+ dla Zofii — gotowe do wysłania',
+    tytul: '800+ dla Zofii: gotowe do wysłania',
+    nazwa: '800+ dla Zofii',
     tresc: `Urząd Stanu Cywilnego nadał Zofii numer PESEL. Zakład Ubezpieczeń Społecznych (ZUS) może wypłacać Ci 800 zł miesięcznie. Potwierdź wniosek do ${dataSlownie(sw.terminWyrownania)}, aby dostać wyrównanie od dnia narodzin.`,
     licznik: `${zostalo(dni)} · do ${sw.terminWyrownania}`,
     przycisk: { tekst: 'Sprawdź i potwierdź', akcja: 'start-800' },

@@ -1,4 +1,4 @@
-/* Przepływ 4: wymiana dowodu osobistego (Jan). AUDYT B2, ekrany 4.1–4.4.
+/* Przepływ 4: wymiana dowodu osobistego (Jan). AUDYT B2, ekrany 4.1-4.4.
    Start → wniosek (zdjęcie z kontrolą 3 kryteriów, podpis osobisty, wizyta na odciski) → potwierdzenie
    (Odbiorca / Kanał / Dane / Skutek, biometria albo PIN) → oś czasu dowodu, plik .ics z wizytą, „Zmień termin”. */
 
@@ -62,7 +62,7 @@ function kartyStartDowod(osoba, s) {
   return [{
     id: 'dowod', ton: 'uwaga', ikona: 'zegar', rodzaj: 'Ważny termin',
     tytul: `Twój dowód osobisty wygasa za ${dniSlownie(dni)}`,
-    tresc: `Dokument ${dowod.dowodOsobisty} straci ważność ${dataSlownie(dowod.waznyDo)} Wniosek złożysz tutaj w 2 minuty — Twoje dane są już wpisane.`,
+    tresc: `Dokument ${dowod.dowodOsobisty} straci ważność ${dataSlownie(dowod.waznyDo)} Wniosek złożysz tutaj w 2 minuty. Twoje dane są już wpisane.`,
     licznik: `${zostalo(dni)} · do ${dowod.waznyDo}`,
     przycisk: { tekst: 'Złóż wniosek o nowy dowód', akcja: 'start-dowod' }
   }];
@@ -391,7 +391,7 @@ EKRANY['dowod-sukces'] = {
     if (!sprawa) return EKRANY.brak.render();
     return `
       ${banerSukcesu({ tytul: 'Wniosek o nowy dowód wysłany', tresc: `Teraz złóż odciski palców do ${dataSlownie(WNIOSEK_DOWOD.terminOstateczny)} Numer sprawy: ${WNIOSEK_DOWOD.nrWniosku}. Nie musisz go zapisywać. Sprawa jest na Twojej liście w zakładce Sprawy.` })}
-      <h2 class="sekcja">Twój nowy dowód — postęp sprawy</h2>
+      <h2 class="sekcja">Postęp sprawy: nowy dowód osobisty</h2>
       <div class="karta">${osCzasu(etapyDowod(sprawa))}</div>
       <button class="przycisk glowny odstep-gora" data-akcja="na-start">Wróć na ekran Start</button>`;
   }

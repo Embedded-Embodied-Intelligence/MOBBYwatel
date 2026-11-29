@@ -601,7 +601,7 @@ test('teksty: przyciski i nagłówki z AUDYT B2 4.2–4.4; jeden główny przyci
   await doPodsumowania(page);
   await expect(page.locator('[data-akcja=wyslij-dowod][data-arg=biometria]')).toHaveText(/Potwierdź biometrią i\swyślij/);
   await wyslijBiometria(page);
-  await expect(ekran(page)).toContainText(/Twój nowy dowód\s—\spostęp sprawy/);
+  await expect(ekran(page)).toContainText('Postęp sprawy: nowy dowód osobisty');
   await expect(page.locator('.os-czasu > li').nth(2)).toContainText(/do 30\sdni/);
   await expect(page.locator('.os-czasu > li').nth(3)).toContainText(/(stary|obecny) dowód/);
   bezBledow(z);

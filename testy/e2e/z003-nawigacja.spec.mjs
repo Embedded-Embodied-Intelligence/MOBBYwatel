@@ -423,7 +423,7 @@ test.describe('Z-003/5: Start — karty z danych', () => {
     await zaladuj(page, 'marta');
     const karty = page.locator('#ekran .karta-sprawy');
     const pierwsza = karty.first();
-    await expect(pierwsza.locator('h3')).toHaveText('800+ dla Zofii — gotowe do wysłania');
+    await expect(pierwsza.locator('h3')).toHaveText('800+ dla Zofii: gotowe do wysłania');
     await expect(pierwsza).toContainText('76 dni');
     await expect(pierwsza).toContainText('12.02.2027');
     await expect(pierwsza.locator('.przycisk.glowny')).toHaveText('Sprawdź i potwierdź');

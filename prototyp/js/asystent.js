@@ -1,6 +1,6 @@
 /* Szuflada asystenta: pole tekstowe, chipy kontekstowe, odpowiedzi skryptowe (bez serwera i bez prawdziwego AI).
    Wzorem silnika rozmowy z mockup/core.js (say / chips / route), przycięty do spraw z pokazu.
-   Asystent tylko wyjaśnia i prowadzi do karty sprawy — nigdy sam nie wysyła wniosku i nie wywołuje Face ID. */
+   Asystent tylko wyjaśnia i prowadzi do karty sprawy. Nigdy sam nie wysyła wniosku i nie wywołuje Face ID. */
 
 const Asystent = (() => {
   let rozmowa = [];        // [{ kto: 'ja' | 'asystent', html }]
@@ -85,7 +85,7 @@ const Asystent = (() => {
       return `<p>Złóż odciski palców do ${dataSlownie(WNIOSEK_DOWOD.terminOstateczny)} Bez tego wniosek wygaśnie.</p>
         ${przycisk('Zarezerwuj termin', 'zmien-termin-dowod')}`;
     }
-    return `${ogolne}<p>Twój dowód wygasa ${dataSlownie(dowodJana().waznyDo)} Najpierw złóż wniosek — termin wizyty wybierzesz w nim.</p>
+    return `${ogolne}<p>Twój dowód wygasa ${dataSlownie(dowodJana().waznyDo)} Najpierw złóż wniosek. Termin wizyty wybierzesz w nim.</p>
       ${przycisk('Złóż wniosek o nowy dowód', 'start-dowod')}`;
   }
 
@@ -100,7 +100,8 @@ const Asystent = (() => {
   }
 
   /* spoza zakresu: mówi, czego nie wie, i proponuje karty spraw osoby; przycisk nazywa sprawę (uwagi 009) */
-  const nazwaSprawy = (k) => k.tytul.replace(/<[^>]+>/g, '').replace(/&[a-z]+;|&#\d+;/g, (e) => ({ '&amp;': '&', '&quot;': '"', '&#39;': "'" }[e] || '')).split(' — ')[0];
+  /* krótka nazwa sprawy z karty (pole `nazwa`), a gdy jej nie ma: tytuł karty bez znaczników */
+  const nazwaSprawy = (k) => k.nazwa || k.tytul.replace(/<[^>]+>/g, '').replace(/&[a-z]+;|&#\d+;/g, (e) => ({ '&amp;': '&', '&quot;': '"', '&#39;': "'" }[e] || ''));
   function odpowiedzNieWiem() {
     const os = Stan.osoba();
     const karty = wImieniuMamy() ? kartyWImieniu() : kartyNaStart(os, Stan.dane);

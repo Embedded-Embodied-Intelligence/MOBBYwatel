@@ -205,7 +205,7 @@ function tykniecie() { $('#zegar').textContent = Czas.godzina(); }
 const PELNY_EKRAN = matchMedia('(max-width: 520px), (max-height: 520px) and (pointer: coarse)');
 
 /* niskie okno laptopa: ramka maleje, żeby zmieścić się bez przewijania. Gdy ktoś powiększa stronę w przeglądarce
-   (WCAG 1.4.4), nie zmniejszamy ramki — wtedy strona się przewija */
+   (WCAG 1.4.4), nie zmniejszamy ramki, wtedy strona się przewija */
 function skaluj() {
   const telefon = $('#telefon');
   const powiekszenie = outerWidth > 0 && innerWidth > 0 ? outerWidth / innerWidth : 1;

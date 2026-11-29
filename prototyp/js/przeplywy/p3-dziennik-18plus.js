@@ -1,4 +1,4 @@
-/* Przepływ 3: dziennik dostępu do danych + potwierdzenie wieku 18+ (Kacper). AUDYT B2, ekrany 3.1–3.3.
+/* Przepływ 3: dziennik dostępu do danych + potwierdzenie wieku 18+ (Kacper). AUDYT B2, ekrany 3.1-3.3.
    Prywatność → „Kto sprawdzał Twoje dane” (filtry, rozwijane szczegóły, zgłoszenie do UODO)
    oraz „Potwierdź tylko wiek 18+” (co przekażesz / co zostaje ukryte → biometria → jednorazowy kod z odliczaniem 60 s). */
 

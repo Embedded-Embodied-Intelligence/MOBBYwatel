@@ -277,7 +277,7 @@ function oglos(tekst) {
 }
 
 /* ---------- komunikat (toast + aria-live) ---------- */
-/* toast pod górnym paskiem (nie zasłania głównych przycisków), znika po 3 s; gdy otwarty jest arkusz —
+/* toast pod górnym paskiem (nie zasłania głównych przycisków), znika po 3 s; gdy otwarty jest arkusz:
    tylko ogłoszenie dla czytnika, bez toastu (uwagi 008, pkt 4) */
 let timerKomunikatu;
 function ukryjKomunikat() {
@@ -432,7 +432,7 @@ const Weryfikacja = (() => {
     zablokuj(false);
   }
 
-  /* kod PIN w arkuszu; w pokazie każdy kod z 4–8 cyfr jest poprawny */
+  /* kod PIN w arkuszu; w pokazie każdy kod z 4-8 cyfr jest poprawny */
   let bladPinu = '';
   function pin({ przycisk, poSukcesie }) {
     bladPinu = '';

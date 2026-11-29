@@ -35,7 +35,7 @@ test.describe('P1 / 1.1: karta na Start', () => {
     const z = obserwuj(page);
     await zaladuj(page);
     const pierwsza = page.locator('#ekran .karta-sprawy').first();
-    await expect(pierwsza.locator('h3')).toHaveText('800+ dla Zofii — gotowe do wysłania');
+    await expect(pierwsza.locator('h3')).toHaveText('800+ dla Zofii: gotowe do wysłania');
     await expect(pierwsza).toContainText(/76\sdni/);
     await expect(pierwsza).toContainText('12.02.2027');
     await expect(pierwsza.locator('.przycisk.glowny')).toHaveCount(1);
@@ -301,7 +301,7 @@ test.describe('P1 / 1.3–1.4: potwierdzenie, biometria, sukces', () => {
     await page.locator('#pasek [data-akcja=menu-osoby]').click();
     await page.locator('#warstwy [data-akcja=pokaz-od-nowa]').click();
     await page.locator('#warstwy [data-akcja=pokaz-od-nowa-tak]').click();
-    await expect(karta800(page).locator('h3')).toHaveText('800+ dla Zofii — gotowe do wysłania');
+    await expect(karta800(page).locator('h3')).toHaveText('800+ dla Zofii: gotowe do wysłania');
     await idzZakladka(page, 'sprawy');
     await expect(ekran(page)).toContainText('Nie masz jeszcze spraw w toku.');
     bezBledow(z);

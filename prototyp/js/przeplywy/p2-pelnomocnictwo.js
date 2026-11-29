@@ -1,4 +1,4 @@
-/* Przepływ 2: „Pomagam mamie” (Halina → Ewa). AUDYT B2, ekrany 2.1–2.4.
+/* Przepływ 2: „Pomagam mamie” (Halina → Ewa). AUDYT B2, ekrany 2.1-2.4.
    Halina: wybór osoby (kod albo PESEL) → zakres i czas → potwierdzenie (biometria/PIN) → aktywne upoważnienie, dziennik, cofnięcie.
    Ewa: „Działaj w imieniu mamy” → baner kontekstu, e-recepta z kodem QR, pismo i wyjaśnienie; każda czynność trafia do dziennika Haliny. */
 
@@ -8,7 +8,7 @@ const OKRESY_UPOWAZNIENIA = [
   { id: 'data', nazwa: 'Do wybranej daty' }
 ];
 
-/* stan roboczy formularzy 2.1–2.2 (nie trafia do zapisu) */
+/* stan roboczy formularzy 2.1-2.2 (nie trafia do zapisu) */
 const FormularzUpow = {
   osoba: null,          // 'ewa' po zeskanowaniu kodu albo poprawnym wpisaniu danych
   imie: '', pesel: '', bladImienia: '', bladPeselu: '',

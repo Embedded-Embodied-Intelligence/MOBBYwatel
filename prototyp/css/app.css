@@ -220,7 +220,7 @@ p { margin: 0 0 var(--s3); }
 .wiersz > .ik:last-child { color: var(--text-secondary); }
 .wiersz .kolko { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--primary-tint); color: var(--primary); }
 
-/* wiersze klucz–wartość (szczegóły dokumentu, podsumowania) */
+/* wiersze klucz i wartość (szczegóły dokumentu, podsumowania) */
 .dane { margin: 0; }
 .dane > div { display: flex; justify-content: space-between; gap: var(--s4); padding: var(--s3) 0; border-top: 1px solid var(--border-subtle); }
 .dane > div:first-child { border-top: 0; }

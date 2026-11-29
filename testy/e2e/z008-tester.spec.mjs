@@ -386,7 +386,7 @@ test.describe('Pytania pisane', () => {
       const odp = await zapytaj(page, 'Jaka będzie jutro pogoda w Warszawie?');
       await expect(odp).toContainText('Nie wiem tego.');
       // uwagi 009: przycisk nazywa sprawę (tytuł karty do „ — ”)
-      const naStart = await page.evaluate(() => kartyNaStart(Stan.osoba(), Stan.dane).map((k) => k.tytul.replace(/<[^>]+>/g, '').split(' — ')[0]));
+      const naStart = await page.evaluate(() => kartyNaStart(Stan.osoba(), Stan.dane).map((k) => k.nazwa || k.tytul.replace(/<[^>]+>/g, '')));
       await expect(odp.locator('button')).toHaveText(naStart);
       if (oczek[os]) expect(naStart).toEqual(oczek[os]);
       await zrzut(page, `${P}poza-zakresem-${os}.png`);
