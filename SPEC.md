@@ -33,7 +33,8 @@ a obywatel widzi, kto zaglądał do jego danych. Asystent AI pomaga, ale nie jes
    (na desktopie pod ramką) i w ekranie „O prototypie”. Nie zasłania UI.
 7. **Sterowanie pokazem poza produktem.** Wybór osoby, reset, „O prototypie” i przełączniki stanów demo są w Panelu pokazu:
    na desktopie (≥ 900 px) obok ramki telefonu, na telefonie w arkuszu otwieranym awatarem. W UI aplikacji nie ma słowa „Osoba:” (D-14).
-8. **Prosty język** w każdym tekście UI (AUDYT B4): forma „Ty”, strona czynna, zdania 8–14 słów, najpierw termin/kwota/akcja.
+8. **Bez pauz i półpauz** („—”, „–”) w całym prototypie (D-25). Zdanie przeredaguj; zwykły łącznik „-” tylko w zakresach i słowach złożonych.
+9. **Prosty język** w każdym tekście UI (AUDYT B4): forma „Ty”, strona czynna, zdania 8–14 słów, najpierw termin/kwota/akcja.
 
 ## 3. Co bierzemy z wzorca, co wyrzucamy
 

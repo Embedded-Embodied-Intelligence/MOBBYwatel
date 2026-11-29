@@ -68,3 +68,18 @@ Punkty kontrolne (**PK**) to miejsca, w których koordynator powinien zrobić pr
 - **Zakres:** workflow GitHub Actions publikujący `prototyp/` na GitHub Pages (albo instrukcja dla Netlify/Cloudflare Pages).
   Włączenie hostingu w ustawieniach robi **człowiek** — przygotuj instrukcję krok po kroku w raporcie i ustaw `ZABLOKOWANE`.
 - **Gotowe gdy:** człowiek potwierdzi publiczny adres https działający w oknie prywatnym.
+
+### Z-011 Usuń pauzy i półpauzy (decyzja człowieka, PILNE)
+- **Status:** DO ZROBIENIA
+- **Zakres (D-25):** w całym `prototyp/` nie może być znaków „—” (pauza) ani „–” (półpauza): teksty UI, `<title>`, `aria-label`, ogłoszenia,
+  treść pliku .ics, dane w `dane.js`, a dla porządku także komentarze. Teraz jest ich 9 + 7.
+  1. **Najpierw przeredaguj zdanie** tak, żeby myślnik nie był potrzebny: dwukropek, kropka, przecinek albo nawias.
+     Przykłady: „800+ dla Zofii — gotowe do wysłania” → „800+ dla Zofii: gotowe do wysłania”; „Twój nowy dowód — postęp sprawy” → „Postęp sprawy: nowy dowód osobisty”;
+     „Najpierw złóż wniosek — termin wizyty wybierzesz w nim.” → „Najpierw złóż wniosek. Termin wizyty wybierzesz w nim.”;
+     `<title>`: „mObywatel: prototyp konkursowy”.
+  2. Zwykły łącznik „-” tylko tam, gdzie pasuje naturalnie: zakresy („4-8 cyfr”, „ekrany 1.1-1.4”), słowa złożone.
+  3. Cytat z pisma (`dane.js`): „ustawy z dnia 29 sierpnia 1997 r. Ordynacja podatkowa” (bez myślnika).
+  4. `asystent.js` `nazwaSprawy()` dzieli tytuł po „ — ”. Zmień logikę razem z tytułami (np. osobne pole z krótką nazwą sprawy), żeby przyciski
+     w odpowiedzi „poza zakresem” nadal pokazywały „800+ dla Zofii”.
+  5. **Test czystości:** dopisz do `jednostkowe/czystosc.test.mjs` zakaz „—” i „–” we wszystkich plikach `prototyp/`.
+- **Gotowe gdy:** `grep -rn '[—–]' prototyp/` nic nie zwraca, testy jednostkowe i e2e przechodzą, zrzuty pokazu odświeżone, redaktor przeczytał zmienione zdania.

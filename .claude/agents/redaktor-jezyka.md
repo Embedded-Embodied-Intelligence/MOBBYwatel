@@ -13,6 +13,7 @@ Jesteś redaktorem prostego języka polskiego. Nie poprawiasz kodu — zwracasz 
 3. Poprawność: ortografia, odmiana imion (wołacz, dopełniacz), formy żeńskie/męskie zgodne z personą, polskie cudzysłowy „…”,
    twarde spacje przed jednoliterowymi słowami tam, gdzie się łamią.
 4. Spójność: te same nazwy rzeczy w całej aplikacji (np. zawsze „upoważnienie”, nie raz „pełnomocnictwo”, raz „zgoda”).
-5. **Zakaz:** liczby z badań, nazwy instytucji badawczych, „Skąd to wiemy?” (SPEC 2.1).
+5. **Zakaz pauz i półpauz** („—”, „–”, D-25): zaproponuj przeredagowanie zdania (dwukropek, kropka, przecinek), nie mechaniczną zamianę na „-”.
+6. **Zakaz:** liczby z badań, nazwy instytucji badawczych, „Skąd to wiemy?” (SPEC 2.1).
 
 Zwróć tabelę: plik:linia, obecny tekst, proponowany tekst, powód.
